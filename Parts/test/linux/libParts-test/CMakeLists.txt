@@ -11,9 +11,9 @@
 # their undefined symbols are resolved by the program that loads them. The
 # test program is linked the way the rehearsal player (mle-players) is: with
 # the Runtime Engine, Coin, SoXt, FreeImage, libivroles and the modules of the
-# roles, media references, sets and stage, and also the image media reference,
-# which the tests of the media references use as a base class; the other
-# modules (the actors and the 2D image role) are loaded by mlLoadDSO.
+# roles, media references, sets and stage, and also the image media reference
+# and the 2D image role, which the tests use as base classes; the other
+# modules (the actors) are loaded by mlLoadDSO.
 
 cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 
@@ -94,8 +94,8 @@ foreach(var COIN_LIBRARY SOXT_LIBRARY FREEIMAGE_LIBRARY COIN_INCLUDE_DIR XT_LIBR
 endforeach()
 
 # The parts that the program is linked with, as the rehearsal player is, and
-# MleImageMediaRef, which the media reference tests derive from.
-set(PARTS_LINKED ivroles Mle3dRole Mle2dRole Mle3dColorMapMediaRef
+# MleImageMediaRef and Mle2dImgRole, which the tests derive from.
+set(PARTS_LINKED ivroles Mle3dRole Mle2dRole Mle2dImgRole Mle3dColorMapMediaRef
   Mle3dModelMediaRef Mle3dTextureMapMediaRef MleImageMediaRef Mle3dSet Mle2dSet
   MleIvStage)
 foreach(part ${PARTS_LINKED})
@@ -122,6 +122,7 @@ add_compile_definitions(
   MLE_NOT_CARRIER_DLL
   MLE_NOT_2DROLE_DLL
   MLE_NOT_3DROLE_DLL
+  MLE_NOT_2DIMAGEROLE_DLL
   MLE_NOT_2DSET_DLL
   MLE_NOT_3DSET_DLL
   MLE_NOT_IVSTAGE_DLL
@@ -151,6 +152,7 @@ set(PARTS_TESTS
   libpartstest/fixtures.cxx
   libpartstest/testModules.cxx
   libpartstest/testMediaRefs.cxx
+  libpartstest/testImageRole.cxx
   ${PARTS_LOADERS_DIR}/loadSet.cxx)
 if (PARTS_FLAVOR STREQUAL "runtime")
   list(APPEND PARTS_TESTS title/runtime/mltables.cxx)

@@ -77,7 +77,7 @@ struct PartClass
 
 static const PartClass kParts[] = {
     { "Mle3dRole", "Mle3dRole", ROLE, true, "_Z18_mlCreateMle3dRoleP8MleActor" },
-    { "Mle2dImgRole", "Mle2dImgRole", ROLE, false, "_Z21_mlCreateMle2dImgRoleP8MleActor" },
+    { "Mle2dImgRole", "Mle2dImgRole", ROLE, true,  "_Z21_mlCreateMle2dImgRoleP8MleActor" },
     { "Mle3dColorMapMediaRef", "Mle3dColorMapMediaRef", MEDIAREF, true, "_Z30_mlCreateMle3dColorMapMediaRefv" },
     { "Mle3dModelMediaRef", "Mle3dModelMediaRef", MEDIAREF, true, "_Z27_mlCreateMle3dModelMediaRefv" },
     { "Mle3dTextureMapMediaRef", "Mle3dTextureMapMediaRef", MEDIAREF, true, "_Z32_mlCreateMle3dTextureMapMediaRefv" },

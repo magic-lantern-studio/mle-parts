@@ -65,11 +65,10 @@ Mle2dRole::Mle2dRole(MleActor *actor)
 
 Mle2dRole::~Mle2dRole(void)
 {
-    Mle2dSet *theSet;
-
-    // Call set to detach itself from the set link list.
-    theSet = Mle2dSet::cast(m_set);
-    theSet->detach(this);
+    // Call set to detach itself from the set link list. A role that was
+    // made when there was no current set is not in one.
+    if (m_set != NULL)
+        Mle2dSet::cast(m_set)->detach(this);
 }
 
 

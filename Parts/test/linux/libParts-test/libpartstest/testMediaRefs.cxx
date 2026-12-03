@@ -56,7 +56,6 @@
 #include <Inventor/nodes/SoSeparator.h>
 
 // Include Magic Lantern header files.
-#include "mle/mlMalloc.h"
 #include "mle/imagmref.h"
 #include "mle/3dmodelm.h"
 #include "mle/3dcomapm.h"
@@ -66,35 +65,9 @@
 #endif
 
 #include "fixtures.h"
+#include "testmediaref.h"
 
 namespace {
-
-/**
- * A media reference of class T whose references are added by the test, as
- * load() adds them from a workprint or a playprint.
- */
-template <class T>
-class TestMediaRef : public T
-{
-  public:
-    /** Add a reference to the file, after the others. */
-    void addReference(const std::string &file)
-    {
-        MleMediaLoadReference *ref =
-            (MleMediaLoadReference *)mlMalloc(sizeof(MleMediaLoadReference));
-        ref->flags = 0;
-        ref->bufsiz = file.size();
-        ref->buffer = (char *)mlMalloc(file.size() + 1);
-        strcpy(ref->buffer, file.c_str());
-        ref->next = NULL;
-
-        MleMediaLoadReference **last = &this->m_references;
-        while (*last != NULL)
-            last = &(*last)->next;
-        *last = ref;
-        this->m_numReferences++;
-    }
-};
 
 /** The test media, and files made from them for each run. */
 class MediaRefTest : public ::testing::Test
@@ -264,6 +237,20 @@ TEST_F(MediaRefTest, AModelIsRead)
     ASSERT_TRUE(root->isOfType(SoSeparator::getClassTypeId()));
     EXPECT_EQ(((SoSeparator *)root)->getNumChildren(), 4);
     model->unref();
+}
+
+// As SoDB::readAll gives it, the model is not referenced: the caller refs
+// it, or adds it to a node that does.
+TEST_F(MediaRefTest, AModelIsReadWithNoReference)
+{
+    SoSeparator *model = readModel(media("twoshapes.iv"));
+    ASSERT_NE(model, nullptr);
+    EXPECT_EQ(model->getRefCount(), 0);
+    SoSeparator *parent = new SoSeparator;
+    parent->ref();
+    parent->addChild(model);
+    EXPECT_EQ(model->getRefCount(), 1);
+    parent->unref();
 }
 
 TEST_F(MediaRefTest, AModelThatIsNotThereIsNotRead)

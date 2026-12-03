@@ -112,16 +112,43 @@ Mle2dImgRole::screenLocation(MlVector2 &pos)
 void
 Mle2dImgRole::load(MlMediaRef img)
 {
-    MleImageMediaRef *imageMediaRef;
+    // Load the media reference, read its image, and delete it.
+    MleMediaRef *imageMediaRef = mlLoadMediaRef(img, NULL);
+    if (imageMediaRef == NULL)
+        return;
+    load(imageMediaRef);
+    delete imageMediaRef;
+}
+
+
+void
+Mle2dImgRole::load(MleMediaRef *img)
+{
     int width, height;
     MlScalar min[2], max[2];
 
-    imageMediaRef = (MleImageMediaRef *) mlLoadMediaRef(img, NULL);
-    imageMediaRef->read(inImg);
-    MLE_ASSERT(inImg);
+    // Read the image. If it cannot be read, the role keeps the image it has.
+    FIBITMAP *image = NULL;
+    if (img == NULL || ! ((MleImageMediaRef *) img)->read(image))
+        return;
+    FIBITMAP *converted = FreeImage_ConvertTo32Bits(image);
+    if (converted == NULL)
+    {
+        FreeImage_Unload(image);
+        return;
+    }
+
+    // Release the image loaded before.
+    if (imageData)
+        mlFree(imageData);
+    if (imageOp)
+        FreeImage_Unload(imageOp);
+    if (inImg)
+        FreeImage_Unload(inImg);
+    inImg = image;
+    imageOp = converted;
 
     // Obtain the image data.
-	imageOp = FreeImage_ConvertTo32Bits(inImg);
     width = FreeImage_GetWidth(imageOp);
     height = FreeImage_GetHeight(imageOp);
     imageData = (unsigned char *) mlMalloc(width * height * 4);
@@ -140,12 +167,6 @@ Mle2dImgRole::load(MlMediaRef img)
     max[0] = screenPosition[0] + mlLongToScalar(width) - ML_SCALAR_ONE;
     max[1] = screenPosition[1] + mlLongToScalar(height) - ML_SCALAR_ONE;
     setBounds(min, max);
-}
-
-void
-Mle2dImgRole::load(MleMediaRef *img)
-{
-	// Todo: load image media reference from provided reference.
 }
 
 void

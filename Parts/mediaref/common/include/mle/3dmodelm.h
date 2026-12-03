@@ -77,6 +77,10 @@ class MLE_3DMODELMEDIAREF_API Mle3dModelMediaRef : public MleMediaRef
 
     /**
 	 * Reads the 3D model media reference.
+	 *
+	 * @return The model, an SoSeparator, or NULL if it cannot be read.
+	 * As SoDB::readAll gives it, the model is not referenced: the caller
+	 * must ref it, or add it to a node that does, and unref it when done.
      */
     void *read();
 
