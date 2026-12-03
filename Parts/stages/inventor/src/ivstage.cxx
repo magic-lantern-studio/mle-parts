@@ -192,14 +192,18 @@ static void _processXtEvents()
 #endif /* Qt */
 #endif /* __linux__ */
 
-#if defined(MLE_REHEARSAL)
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#if defined(MLE_DIGITAL_WORKPRINT)
 void
 MleIvStage::initClass(void)
 {
     mleRegisterStageClass(MleIvStage, MleStage);
     mleRegisterStageMember(MleIvStage, size, MlVector2);
 }
+#endif /* MLE_DIGITAL_WORKPRINT */
 
+#if defined(MLE_REHEARSAL)
 void
 MleIvStage::resolveEdit(const char * /*property*/)
 {

@@ -1,0 +1,370 @@
+name: Continuous Integration Build (Ubuntu 24.04)
+
+# Build the Linux parts in the order they need each other: props, mediaref,
+# roles, sets, stages and actors. Each part is a job that needs the job of the
+# part before and starts from its artifact, so every part of a run is built
+# from the same commit and against the parts built from it. (The parts were
+# six workflows that each downloaded the newest artifact of the part before;
+# workflow_run cannot chain more than three workflows, so they are jobs of
+# one workflow.) The artifact of each part holds everything built before it,
+# and the actors artifact holds all of it.
+on:
+  workflow_dispatch:  # Allow manual triggers
+  push:
+    branches: [ "master" ]
+
+env:
+  MLE_ROOT: ${{ github.workspace }}/MagicLantern
+  # Coin and SoXt are built from the Magic Lantern forks and installed here.
+  COIN_ROOT: ${{ github.workspace }}/coin_install
+  SOXT_ROOT: ${{ github.workspace }}/soxt_install
+
+jobs:
+  # Coin and SoXt, built from the Magic Lantern forks. The installed files are
+  # cached until a fork changes, and passed to the other jobs as an artifact.
+  inventor:
+    name: Coin and SoXt
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake freeglut3-dev \
+            libx11-dev libxt-dev libxmu-dev libxi-dev libxpm-dev libmotif-dev
+
+      - name: Checkout Coin
+        id: coin
+        uses: actions/checkout@v4
+        with:
+          repository: magic-lantern-studio/coin
+          ref: magiclantern
+          submodules: recursive
+          path: coin
+
+      - name: Checkout SoXt
+        id: soxt
+        uses: actions/checkout@v4
+        with:
+          repository: magic-lantern-studio/soxt
+          ref: magiclantern
+          submodules: recursive
+          path: soxt
+
+      - name: Cache Coin
+        id: coin-cache
+        uses: actions/cache@v4
+        with:
+          path: coin_install
+          key: coin-ubuntu-24.04-${{ steps.coin.outputs.commit }}
+
+      - name: Build Coin
+        if: steps.coin-cache.outputs.cache-hit != 'true'
+        run: |
+          cmake -S coin -B coin_build -G "Unix Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$COIN_ROOT" \
+            -DCOIN_BUILD_DOCUMENTATION=OFF \
+            -DCOIN_BUILD_TESTS=OFF
+          cmake --build coin_build --parallel 4
+          cmake --install coin_build
+
+      - name: Cache SoXt
+        id: soxt-cache
+        uses: actions/cache@v4
+        with:
+          path: soxt_install
+          key: soxt-ubuntu-24.04-${{ steps.soxt.outputs.commit }}-${{ steps.coin.outputs.commit }}
+
+      - name: Build SoXt
+        if: steps.soxt-cache.outputs.cache-hit != 'true'
+        run: |
+          cmake -S soxt -B soxt_build -G "Unix Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$SOXT_ROOT" \
+            -DCMAKE_PREFIX_PATH="$COIN_ROOT" \
+            -DSOXT_BUILD_DOCUMENTATION=OFF \
+            -DSOXT_BUILD_TESTS=OFF
+          cmake --build soxt_build --parallel 4
+          cmake --install soxt_build
+
+      - name: Check the installed headers
+        run: |
+          ls "$COIN_ROOT/include/Inventor/SoDB.h"
+          ls "$SOXT_ROOT/include/Inventor/Xt/viewers/SoXtFullViewer.h"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coin-soxt-ubuntu-24.04
+          path: |
+            coin_install
+            soxt_install
+
+  # The props part has no compiled code and no dependencies on other Magic
+  # Lantern libraries. It installs the property header files and workprints.
+  props:
+    name: Ubuntu 24.04 Build (props)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure and install props
+        run: |
+          cmake -S Parts/props/linux -B build/props -G "Unix Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$MLE_ROOT"
+          cmake --build build/props
+          cmake --install build/props
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-props-ubuntu-24.04
+          path: ${{ env.MLE_ROOT }}
+
+  mediaref:
+    name: Ubuntu 24.04 Build (mediaref, ${{ matrix.build_type }})
+    needs: [ inventor, props ]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [ Release, Debug ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libfreeimage-dev
+
+      - name: Download Coin and SoXt
+        uses: actions/download-artifact@v4
+        with:
+          name: coin-soxt-ubuntu-24.04
+
+      # The newest mle-core-mlert artifact has the mle-core-mlert,
+      # mle-core-dpp, mle-core-dwp, mle-core-math and mle-core-util libraries
+      # and headers.
+      - name: Download mle-core-mlert artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download \
+            --repo magic-lantern-studio/mle-core-mlert \
+            --name mle-core-mlert-ubuntu-24.04-${{ matrix.build_type }} \
+            --dir "$MLE_ROOT"
+
+      - name: Download props
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-props-ubuntu-24.04
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build and install media references
+        run: |
+          for variant in rehearsal inventor runtime; do
+            build=build/ivmref-$variant
+            cmake -S Parts/mediaref/inventor/build/linux/ivmref-$variant -B "$build" \
+              -G "Unix Makefiles" \
+              -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+              -DCMAKE_INSTALL_PREFIX="$MLE_ROOT" \
+              -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT"
+            cmake --build "$build" --parallel 4
+            cmake --install "$build"
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-mediaref-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+  roles:
+    name: Ubuntu 24.04 Build (roles, ${{ matrix.build_type }})
+    needs: mediaref
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [ Release, Debug ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libfreeimage-dev \
+            libx11-dev libxt-dev libxmu-dev libxi-dev libxpm-dev libmotif-dev
+
+      - name: Download Coin and SoXt
+        uses: actions/download-artifact@v4
+        with:
+          name: coin-soxt-ubuntu-24.04
+
+      - name: Download mediaref
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-mediaref-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build and install roles
+        run: |
+          for variant in rehearsal inventor runtime; do
+            build=build/ivrole-$variant
+            cmake -S Parts/roles/inventor/build/linux/ivrole-$variant -B "$build" \
+              -G "Unix Makefiles" \
+              -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+              -DCMAKE_INSTALL_PREFIX="$MLE_ROOT" \
+              -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+            cmake --build "$build" --parallel 4
+            cmake --install "$build"
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-roles-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+  sets:
+    name: Ubuntu 24.04 Build (sets, ${{ matrix.build_type }})
+    needs: roles
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [ Release, Debug ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libfreeimage-dev \
+            libx11-dev libxt-dev libxmu-dev libxi-dev libxpm-dev libmotif-dev
+
+      - name: Download Coin and SoXt
+        uses: actions/download-artifact@v4
+        with:
+          name: coin-soxt-ubuntu-24.04
+
+      - name: Download roles
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-roles-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build and install sets
+        run: |
+          for variant in rehearsal inventor runtime; do
+            build=build/ivset-$variant
+            cmake -S Parts/sets/inventor/build/ivset-$variant -B "$build" \
+              -G "Unix Makefiles" \
+              -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+              -DCMAKE_INSTALL_PREFIX="$MLE_ROOT" \
+              -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+            cmake --build "$build" --parallel 4
+            cmake --install "$build"
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-sets-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+  stages:
+    name: Ubuntu 24.04 Build (stages, ${{ matrix.build_type }})
+    needs: sets
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [ Release, Debug ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libfreeimage-dev \
+            libx11-dev libxt-dev libxmu-dev libxi-dev libxpm-dev libmotif-dev
+
+      - name: Download Coin and SoXt
+        uses: actions/download-artifact@v4
+        with:
+          name: coin-soxt-ubuntu-24.04
+
+      - name: Download sets
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-sets-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build and install stages
+        run: |
+          for variant in rehearsal inventor runtime; do
+            build=build/ivstage-$variant
+            cmake -S Parts/stages/inventor/build/linux/ivstage-$variant -B "$build" \
+              -G "Unix Makefiles" \
+              -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+              -DCMAKE_INSTALL_PREFIX="$MLE_ROOT" \
+              -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+            cmake --build "$build" --parallel 4
+            cmake --install "$build"
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-stages-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+  actors:
+    name: Ubuntu 24.04 Build (actors, ${{ matrix.build_type }})
+    needs: stages
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [ Release, Debug ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libfreeimage-dev libx11-dev libxt-dev
+
+      - name: Download stages
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-stages-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build and install actors
+        run: |
+          for variant in rehearsal inventor runtime; do
+            build=build/ivactor_$variant
+            cmake -S Parts/actors/inventor/build/linux/ivactor_$variant -B "$build" \
+              -G "Unix Makefiles" \
+              -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+              -DCMAKE_INSTALL_PREFIX="$MLE_ROOT" \
+              -DCMAKE_PREFIX_PATH="$MLE_ROOT"
+            cmake --build "$build" --parallel 4
+            cmake --install "$build"
+          done
+          ls -R "$MLE_ROOT/lib"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-actors-ubuntu-24.04-${{ matrix.build_type }}
+          path: ${{ env.MLE_ROOT }}

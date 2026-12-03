@@ -50,14 +50,18 @@
 MLE_ACTOR_SOURCE(Mle2dImgActor, MleActor);
 
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 void
 Mle2dImgActor::initClass(void)
 {
     mleRegisterActorClass(Mle2dImgActor, MleActor);
 
     mleRegisterActorMember(Mle2dImgActor, position, MlVector2);
-    mleRegisterActorMember(Mle2dImgActor, image, MlMediaRef);
+    // The workprint datatype of a media reference is MediaRef (MlMediaRef is
+    // the type of the member).
+    mleRegisterActorMember(Mle2dImgActor, image, MediaRef);
     mleRegisterActorMember(Mle2dImgActor, displayState, int);
 
     //
@@ -66,7 +70,7 @@ Mle2dImgActor::initClass(void)
     //
     mleRegisterActorMemberDataset(Mle2dImgActor, position, MLE_PROP_DATASET_TRANSFORM);
 }
-#endif /* MLE_REHEARSAL */
+#endif /* MLE_DIGITAL_WORKPRINT */
 
 
 Mle2dImgActor::Mle2dImgActor(void)

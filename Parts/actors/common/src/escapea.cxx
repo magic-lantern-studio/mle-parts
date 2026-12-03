@@ -53,13 +53,15 @@
 MLE_ACTOR_SOURCE(MleEscapeActor, MleActor);
 
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 void
 MleEscapeActor::initClass(void)
 {
     mleRegisterActorClass(MleEscapeActor, MleActor);
 }
-#endif /* MLE_REHEARSAL */
+#endif /* MLE_DIGITAL_WORKPRINT */
 
 
 MleEscapeActor::MleEscapeActor(void)

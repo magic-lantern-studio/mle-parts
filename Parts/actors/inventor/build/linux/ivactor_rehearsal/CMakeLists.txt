@@ -97,6 +97,8 @@ function(add_actor name source)
 endfunction()
 
 add_actor(Mle2dImageActor ${ACTORS_COMMON}/src/2dimga.cxx)
+# The library is named for its class, Mle2dImgActor, which mlLoadDSO looks for.
+set_target_properties(Mle2dImageActor PROPERTIES OUTPUT_NAME Mle2dImgActor)
 target_compile_definitions(Mle2dImageActor PRIVATE
   MLE_NOT_2DROLE_DLL
   MLE_NOT_2DIMAGEROLE_DLL

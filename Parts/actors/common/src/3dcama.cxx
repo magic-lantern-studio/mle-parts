@@ -82,7 +82,9 @@ Mle3dCameraActor::Mle3dCameraActor()
 }
 
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 void Mle3dCameraActor::initClass()
 {
 	// Register the actor class.
@@ -104,7 +106,7 @@ void Mle3dCameraActor::initClass()
 	mleRegisterActorMemberDataset(Mle3dCameraActor,position,MLE_PROP_DATASET_TRANSFORM);
 	mleRegisterActorMemberDataset(Mle3dCameraActor,orientation,MLE_PROP_DATASET_TRANSFORM);
 }
-#endif /* MLE_REHEARSAL */
+#endif /* MLE_DIGITAL_WORKPRINT */
 
 #ifdef MLE_REHEARSAL
 void

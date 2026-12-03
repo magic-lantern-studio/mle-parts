@@ -1,0 +1,70 @@
+name: Unit Tests (Ubuntu 24.04)
+
+# Build and run the unit tests of the parts (Parts/test/linux/libParts-test)
+# for each flavor and build type, after the Ubuntu build has completed
+# successfully, against the parts built by that run (the actors artifact has
+# the Core libraries and all the parts) and its Coin and SoXt.
+on:
+  workflow_run:
+    workflows: [ "Continuous Integration Build (Ubuntu 24.04)" ]
+    types: [ completed ]
+    branches: [ main, master ]
+  workflow_dispatch:  # Allow manual triggers
+
+env:
+  MLE_ROOT: ${{ github.workspace }}/MagicLantern
+  COIN_ROOT: ${{ github.workspace }}/coin_install
+  SOXT_ROOT: ${{ github.workspace }}/soxt_install
+
+jobs:
+  unit-tests:
+    name: Ubuntu 24.04 Unit Tests (${{ matrix.flavor }}, ${{ matrix.build_type }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [ runtime, rehearsal, inventor ]
+        build_type: [ Release, Debug ]
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      # Test the same commit that was built.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      # xvfb gives the tests of the stage a display.
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libgtest-dev libfreeimage-dev \
+            libx11-dev libxt-dev libxmu-dev libxi-dev libxpm-dev libmotif-dev xvfb
+
+      # The artifacts of the build run that started this one (or of the
+      # newest build, when started by hand).
+      - name: Download the parts and Coin and SoXt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          gh run download $RUN_ID \
+            --repo ${{ github.repository }} \
+            --name mle-parts-actors-ubuntu-24.04-${{ matrix.build_type }} \
+            --dir "$MLE_ROOT"
+          gh run download $RUN_ID \
+            --repo ${{ github.repository }} \
+            --name coin-soxt-ubuntu-24.04 \
+            --dir .
+          ls "$MLE_ROOT/lib/${{ matrix.flavor }}"
+
+      - name: Build unit tests
+        run: |
+          cmake -S Parts/test/linux/libParts-test -B build/test -G "Unix Makefiles" \
+            -DPARTS_FLAVOR=${{ matrix.flavor }} \
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
+          cmake --build build/test --parallel 4
+
+      - name: Run unit tests
+        run: xvfb-run -a ctest --test-dir build/test --output-on-failure

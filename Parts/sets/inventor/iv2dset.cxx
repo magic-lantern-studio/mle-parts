@@ -53,7 +53,9 @@
 MLE_SET_SOURCE(Mle2dSet, MleSet);
 
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 
 void
 Mle2dSet::initClass(void)
@@ -64,7 +66,7 @@ Mle2dSet::initClass(void)
     mleRegisterSetMember(Mle2dSet, size, MlVector2);
 }
 
-#endif	/* MLE_REHEARSAL */
+#endif	/* MLE_DIGITAL_WORKPRINT */
 
 
 Mle2dSet::Mle2dSet(void)

@@ -105,6 +105,8 @@ function(add_mediaref name source)
 endfunction()
 
 add_mediaref(Mle2dImageMediaRef ../../../../inventor/MleIv2dImageMediaRef.cxx)
+# The library is named for its class, MleImageMediaRef, which mlLoadDSO looks for.
+set_target_properties(Mle2dImageMediaRef PROPERTIES OUTPUT_NAME MleImageMediaRef)
 add_mediaref(Mle3dModelMediaRef ../../../../inventor/MleIv3dModelMediaRef.cxx)
 add_mediaref(Mle3dColorMapMediaRef ../../../../inventor/MleIv3dColorMapMediaRef.cxx)
 add_mediaref(Mle3dTextureMapMediaRef ../../../../inventor/MleIv3dTextureMapMediaRef.cxx)
