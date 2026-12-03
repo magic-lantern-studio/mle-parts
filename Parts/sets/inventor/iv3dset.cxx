@@ -124,16 +124,28 @@ Mle3dSet::Mle3dSet(void)
 	m_lightRot->rotation.setValue(getCamera()->orientation.getValue());
 	
 	// Add a sensor on camera so headlight points same dir as camera.
-	SoFieldSensor *sensor = 
+	m_cameraSensor =
 	    new SoFieldSensor((SoSensorCB *) cameraCB, this);
-	sensor->attach(&getCamera()->orientation);
-	sensor->setPriority(0);
+	m_cameraSensor->attach(&getCamera()->orientation);
+	m_cameraSensor->setPriority(0);
 #endif /* MLE_DIGITAL_WORKPRINT */
 
 	// Attach the Set scene graph to the stage
 	//   This is a stage-specific protocol, not a base class feature
     //MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
     //stage->addSet(NULL, this);
+}
+
+Mle3dSet::~Mle3dSet(void)
+{
+#ifdef MLE_DIGITAL_WORKPRINT
+	// The sensor must not call back into a deleted set.
+	delete m_cameraSensor;
+#endif /* MLE_DIGITAL_WORKPRINT */
+
+	// The attached roles hold a reference to the root, so their graphs
+	// outlive it until they are deleted.
+	m_root->unref();
 }
 
 void
@@ -517,6 +529,8 @@ Mle3dSet::intersectScreenCoordinates(int x, int y, MlScalar* coord)
     {
 		coord[0] = coord[1] = coord[2] = ML_SCALAR_ZERO;
     }
+
+    delete pickAction;
 }
 
 #endif	/* MLE_REHEARSAL */

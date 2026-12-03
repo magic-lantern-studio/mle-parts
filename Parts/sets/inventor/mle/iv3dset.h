@@ -74,6 +74,10 @@ class MLE_3DSET_API Mle3dSet : public MleSet
 
     Mle3dSet(void);
 
+    // Deletes the scene graph of the set (and, in workprint, the sensor
+    // of its camera). Roles that are still attached keep their own graphs.
+    virtual ~Mle3dSet(void);
+
     virtual void init(void);
     
     virtual void attach(MleRole *parent,MleRole *child);
@@ -175,6 +179,9 @@ class MLE_3DSET_API Mle3dSet : public MleSet
 #ifdef MLE_DIGITAL_WORKPRINT
 
     SoRotation *m_lightRot;
+
+    // Keeps the headlight pointing where the camera does.
+    SoFieldSensor *m_cameraSensor;
 
     static void cameraCB(Mle3dSet *set, SoFieldSensor *);
 

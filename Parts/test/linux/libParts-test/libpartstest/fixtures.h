@@ -65,6 +65,23 @@ class DirectorTest : public ::testing::Test
  * How a child process ended.
  */
 // The status of a child whose function threw an exception.
+class MleIvStage;
+
+/**
+ * A title with its stage (an MleIvStage of 640 x 480, which opens a window;
+ * offscreen in rehearsal), for the tests that need one. These tests need a
+ * display (Xvfb in CI); their fixtures are named ...DisplayTest, so that
+ * "ctest -E Display" leaves them out.
+ */
+class StageTest : public DirectorTest
+{
+  protected:
+    MleIvStage *m_stage;
+
+    virtual void SetUp();
+    virtual void TearDown();
+};
+
 const int kChildThrew = 125;
 
 struct ChildResult

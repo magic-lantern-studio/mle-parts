@@ -185,6 +185,9 @@ class MLE_IVSTAGE_API MleIvStage : public MleStage
      */
     void operator delete[](void* p);
     
+    // The size of the stage, in pixels (in every flavor: the sets use it).
+    virtual void getSize(int *width,int *height);
+
 #if defined(MLE_REHEARSAL)
 
     virtual void init(void);
@@ -215,8 +218,6 @@ class MLE_IVSTAGE_API MleIvStage : public MleStage
 #endif /* __linux__ */
 
     virtual int setSize(int width,int height);
-
-    virtual void getSize(int *width,int *height);
 
 #if defined(__linux__) || defined(__APPLE__)
 #if defined(MLE_SOQT)

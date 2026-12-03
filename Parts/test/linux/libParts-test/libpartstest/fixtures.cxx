@@ -54,6 +54,8 @@
 #endif /* MLE_DIGITAL_WORKPRINT */
 
 #include "fixtures.h"
+// After gtest: it includes Xlib, whose macros (None, Bool) gtest also uses.
+#include "mle/ivstage.h"
 
 void DirectorTest::SetUp()
 {
@@ -76,6 +78,24 @@ void DirectorTest::TearDown()
     g_theTitle = NULL;
     g_theActorPhase = g_thePostActorPhase = g_thePreRolePhase = NULL;
     g_theRolePhase = g_theSetPhase = g_theStagePhase = NULL;
+}
+
+
+void StageTest::SetUp()
+{
+    DirectorTest::SetUp();
+    m_stage = new MleIvStage;
+#if defined(MLE_REHEARSAL)
+    // A rehearsal stage is made in init, after it is configured.
+    m_stage->setOffscreen(TRUE);
+    m_stage->init();
+#endif
+}
+
+void StageTest::TearDown()
+{
+    delete m_stage;
+    DirectorTest::TearDown();
 }
 
 

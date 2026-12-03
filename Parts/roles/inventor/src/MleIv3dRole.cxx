@@ -89,7 +89,10 @@ Mle3dRole::~Mle3dRole()
 		// Remove ourselves from our parent, and let go of the root:
 		// this should bring refcount to zero and delete it.
 		if ( m_ivParent )
+		{
 			m_ivParent->removeChild(m_root);
+			m_ivParent->unref();
+		}
 		m_root->unref();
     }
 }

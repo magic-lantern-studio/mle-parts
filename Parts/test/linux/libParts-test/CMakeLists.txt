@@ -84,10 +84,15 @@ find_library(COIN_LIBRARY NAMES Coin)
 find_library(SOXT_LIBRARY NAMES SoXt)
 find_library(FREEIMAGE_LIBRARY NAMES freeimage)
 find_path(COIN_INCLUDE_DIR Inventor/SoDB.h)
+find_path(SOXT_INCLUDE_DIR Inventor/Xt/SoXt.h)
 find_library(XT_LIBRARY NAMES Xt)
-foreach(var COIN_LIBRARY SOXT_LIBRARY FREEIMAGE_LIBRARY COIN_INCLUDE_DIR XT_LIBRARY)
+# Motif (which SoXt uses) must be loaded before Xt: it replaces the vendor
+# shell of Xt, and with Xt first SoXt fails with an X error (BadWindow).
+find_library(XM_LIBRARY NAMES Xm)
+foreach(var COIN_LIBRARY SOXT_LIBRARY FREEIMAGE_LIBRARY COIN_INCLUDE_DIR SOXT_INCLUDE_DIR
+    XM_LIBRARY XT_LIBRARY)
   if (NOT ${var})
-    message(FATAL_ERROR "${var} not found: install Coin, SoXt, FreeImage and Xt, "
+    message(FATAL_ERROR "${var} not found: install Coin, SoXt, FreeImage, Motif and Xt, "
       "and give their prefix in CMAKE_PREFIX_PATH")
   endif()
   message(STATUS "Using ${${var}}")
@@ -160,6 +165,8 @@ set(PARTS_TESTS
   libpartstest/testImageRole.cxx
   libpartstest/testRole3d.cxx
   libpartstest/testCarriers.cxx
+  libpartstest/testSet3d.cxx
+  libpartstest/testSet2d.cxx
   ${PARTS_LOADERS_DIR}/loadSet.cxx)
 if (PARTS_FLAVOR STREQUAL "runtime")
   list(APPEND PARTS_TESTS title/runtime/mltables.cxx)
@@ -182,6 +189,7 @@ target_include_directories(partstest PRIVATE
   ${CMAKE_CURRENT_BINARY_DIR}/loaders
   $ENV{MLE_ROOT}/include
   ${COIN_INCLUDE_DIR}
+  ${SOXT_INCLUDE_DIR}
   $<TARGET_PROPERTY:GTest::gtest,INTERFACE_INCLUDE_DIRECTORIES>)
 target_compile_definitions(partstest PRIVATE
   PARTS_FLAVOR="${PARTS_FLAVOR}"
@@ -201,6 +209,7 @@ target_link_libraries(exampleProgram
   ${SOXT_LIBRARY}
   ${COIN_LIBRARY}
   ${FREEIMAGE_LIBRARY}
+  ${XM_LIBRARY}
   ${XT_LIBRARY}
   X11::X11
   GTest::gtest

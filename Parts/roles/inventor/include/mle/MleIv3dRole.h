@@ -110,7 +110,14 @@ class MLE_3DROLE_API Mle3dRole : public MleRole
     // new root in the place of the old one. NULL if we have none.
     SoGroup *m_ivParent;
 
-    void setIvParent(SoGroup *p) { m_ivParent = p; }
+    // The role holds a reference to its parent, so that a role deleted
+    // after its set (or its parent role) can still remove itself from it.
+    void setIvParent(SoGroup *p)
+    {
+        if (p) p->ref();
+        if (m_ivParent) m_ivParent->unref();
+        m_ivParent = p;
+    }
     
 #if defined(MLE_REHEARSAL)
 

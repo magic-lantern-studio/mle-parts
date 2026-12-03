@@ -730,8 +730,11 @@ MleIvStage::initPlatform(void)
 #endif /* MLE_REHEARSAL */
 #endif /* _WINDOWS */
 
-    // Provide users with the render area widget.
+    // Provide users with the render area widget. A display with no overlay
+    // planes (Mesa, Xvfb) has no overlay widget: give the normal one.
     data->m_widget = m_viewer->getOverlayWidget();
+    if (data->m_widget == NULL)
+        data->m_widget = m_viewer->getNormalWidget();
 #if defined(_WINDOWS)
     data->m_widget = m_viewer->getGLWidget();
 #endif /* _WINDOWS */
@@ -1190,10 +1193,21 @@ MleIvStage::setProperty(MleObject *object, const char *name, unsigned char *valu
     }
 }
 
+void
+MleIvStage::getSize(int *width,int *height)
+{
+    SbVec2s size = m_viewer->getSize();
+
+    *width = size[0];
+    *height = size[1];
+}
+
+
 //////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 // Everything below this point is for rehearsal only /////////////////
+
 #if defined(MLE_REHEARSAL)
 
 void
@@ -1247,15 +1261,6 @@ MleIvStage::setSize(int width,int height)
     m_viewer->setSize(SbVec2s(width,height));
 
     return 0;    // Signifies success.
-}
-
-void
-MleIvStage::getSize(int *width,int *height)
-{
-    SbVec2s size = m_viewer->getSize();
-
-    *width = size[0];
-    *height = size[1];
 }
 
 void

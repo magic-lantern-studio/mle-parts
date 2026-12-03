@@ -159,6 +159,11 @@ Mle2dSet::detach(MleRole *curRole)
     MLE_ASSERT(curRole);
     role = Mle2dRole::cast(curRole);
 
+    // A role that is not in the list (never attached, or detached
+    // already) has nothing to detach.
+    if ((role != m_headRole) && (role->m_prev == NULL))
+        return;
+
     if (role == m_headRole)
 	{
 		if (m_headRole->m_next)
@@ -171,6 +176,7 @@ Mle2dSet::detach(MleRole *curRole)
 		if (role->m_next)
 			role->m_next->m_prev = role->m_prev;
     }
+    role->m_prev = role->m_next = NULL;
 }
 
 
