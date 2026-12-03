@@ -81,7 +81,7 @@ static const PartClass kParts[] = {
     { "Mle3dColorMapMediaRef", "Mle3dColorMapMediaRef", MEDIAREF, true, "_Z30_mlCreateMle3dColorMapMediaRefv" },
     { "Mle3dModelMediaRef", "Mle3dModelMediaRef", MEDIAREF, true, "_Z27_mlCreateMle3dModelMediaRefv" },
     { "Mle3dTextureMapMediaRef", "Mle3dTextureMapMediaRef", MEDIAREF, true, "_Z32_mlCreateMle3dTextureMapMediaRefv" },
-    { "MleImageMediaRef", "MleImageMediaRef", MEDIAREF, false, "_Z25_mlCreateMleImageMediaRefv" },
+    { "MleImageMediaRef", "MleImageMediaRef", MEDIAREF, true,  "_Z25_mlCreateMleImageMediaRefv" },
     { "Mle3dSet", "Mle3dSet", SET, true, "_Z17_mlCreateMle3dSetv" },
     { "Mle2dSet", "Mle2dSet", SET, true, "_Z17_mlCreateMle2dSetv" },
     { "MleIvStage", "MleIvStage", STAGE, true, "_Z19_mlCreateMleIvStagev" },

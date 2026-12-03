@@ -1,0 +1,10 @@
+#Inventor V2.1 ascii
+
+# A model for the unit tests of the parts: a separator with a material,
+# a cube and a translated sphere (four children of the root).
+Separator {
+    Material { diffuseColor 0.8 0.2 0.2 }
+    Cube { width 2 height 1 depth 1 }
+    Translation { translation 3 0 0 }
+    Sphere { radius 0.5 }
+}

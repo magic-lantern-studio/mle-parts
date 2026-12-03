@@ -76,7 +76,7 @@ void Mle3dModelMediaRef::init(void)
 void* Mle3dModelMediaRef::read()
 {
     // Declare local variables.
-    char *buffer = m_references->buffer;
+    char *buffer = (m_references != NULL) ? m_references->buffer : NULL;
 
     // Check flags to see if the reference is internal/external.
 

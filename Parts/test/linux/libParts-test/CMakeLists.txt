@@ -11,8 +11,9 @@
 # their undefined symbols are resolved by the program that loads them. The
 # test program is linked the way the rehearsal player (mle-players) is: with
 # the Runtime Engine, Coin, SoXt, FreeImage, libivroles and the modules of the
-# roles, media references, sets and stage; the other modules (the actors, the
-# 2D image role and the image media reference) are loaded by mlLoadDSO.
+# roles, media references, sets and stage, and also the image media reference,
+# which the tests of the media references use as a base class; the other
+# modules (the actors and the 2D image role) are loaded by mlLoadDSO.
 
 cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 
@@ -92,9 +93,11 @@ foreach(var COIN_LIBRARY SOXT_LIBRARY FREEIMAGE_LIBRARY COIN_INCLUDE_DIR XT_LIBR
   message(STATUS "Using ${${var}}")
 endforeach()
 
-# The parts that the program is linked with, as the rehearsal player is.
+# The parts that the program is linked with, as the rehearsal player is, and
+# MleImageMediaRef, which the media reference tests derive from.
 set(PARTS_LINKED ivroles Mle3dRole Mle2dRole Mle3dColorMapMediaRef
-  Mle3dModelMediaRef Mle3dTextureMapMediaRef Mle3dSet Mle2dSet MleIvStage)
+  Mle3dModelMediaRef Mle3dTextureMapMediaRef MleImageMediaRef Mle3dSet Mle2dSet
+  MleIvStage)
 foreach(part ${PARTS_LINKED})
   if (part STREQUAL "ivroles")
     set(file lib${part}${PARTS_POSTFIX}.so)
@@ -147,6 +150,7 @@ set(PARTS_TESTS
   libpartstest/libpartstest.cxx
   libpartstest/fixtures.cxx
   libpartstest/testModules.cxx
+  libpartstest/testMediaRefs.cxx
   ${PARTS_LOADERS_DIR}/loadSet.cxx)
 if (PARTS_FLAVOR STREQUAL "runtime")
   list(APPEND PARTS_TESTS title/runtime/mltables.cxx)
@@ -173,7 +177,8 @@ target_include_directories(partstest PRIVATE
 target_compile_definitions(partstest PRIVATE
   PARTS_FLAVOR="${PARTS_FLAVOR}"
   PARTS_LIB_DIR="${PARTS_LIB_DIR}"
-  PARTS_POSTFIX="${PARTS_POSTFIX}")
+  PARTS_POSTFIX="${PARTS_POSTFIX}"
+  PARTS_TEST_MEDIA="${CMAKE_CURRENT_SOURCE_DIR}/media")
 
 # The unit test runner. --no-as-needed keeps the libraries that only the
 # modules use (Coin, SoXt, FreeImage), as a title does.

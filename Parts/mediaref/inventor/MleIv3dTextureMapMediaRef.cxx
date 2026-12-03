@@ -77,8 +77,11 @@ void Mle3dTextureMapMediaRef::init(void)
 void* Mle3dTextureMapMediaRef::read()
 {
     // Declare local variables.
-    char *buffer = m_references->buffer;
+    char *buffer = (m_references != NULL) ? m_references->buffer : NULL;
     void* result = NULL;
+
+    if (m_converter == NULL)
+        return result;
 
     // Check flags to see if the reference is internal/external.
 

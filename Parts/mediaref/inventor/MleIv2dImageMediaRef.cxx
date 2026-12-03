@@ -98,7 +98,12 @@ fif_TellProc(fi_handle handle)
 
 MleImageMediaRef::MleImageMediaRef()
 {
-	// Do nothing.
+	// Initialize the I/O function pointers. A title does not call init(),
+	// and read() gives them to FreeImage.
+	m_io.read_proc = fif_ReadProc;
+	m_io.write_proc = fif_WriteProc;
+	m_io.seek_proc = fif_SeekProc;
+	m_io.tell_proc = fif_TellProc;
 }
 
 MleImageMediaRef::~MleImageMediaRef()
@@ -113,12 +118,8 @@ void MleImageMediaRef::init(void)
 	FreeImage_Initialise(TRUE);
 	// Set the error handler.
 	FreeImage_SetOutputMessage(FreeImageErrorHandler);
-	// Initialize the I/O function pointers.
-	m_io.read_proc = fif_ReadProc;
-	m_io.write_proc = fif_WriteProc;
-	m_io.seek_proc = fif_SeekProc;
-	m_io.tell_proc = fif_TellProc;
 #endif /* 0 */
+	// The I/O function pointers are initialized by the constructor.
 }
 
 MlBoolean
@@ -127,9 +128,12 @@ MleImageMediaRef::read(FIBITMAP *&inImg)
     // Declare local variables
     char *filename;
     MlBoolean status = FALSE;
-    char *buffer = m_references->buffer;
+    char *buffer = (m_references != NULL) ? m_references->buffer : NULL;
 
-    if (buffer) 
+    // No image unless one is read.
+    inImg = NULL;
+
+    if (buffer && m_converter)
 	{
 		// Invoke the converter to prepare the local file.
 		m_converter->setReference(buffer);
@@ -138,8 +142,6 @@ MleImageMediaRef::read(FIBITMAP *&inImg)
 		// TRUE return means we downloaded successfully to buffer.
 		if (m_converter->getFile())
 		{
-			inImg = NULL;
-
 			// Open the image file and return the file image handle.
 			FILE *file;
 
