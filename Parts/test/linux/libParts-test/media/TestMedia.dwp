@@ -1,0 +1,51 @@
+#DWP 1.0 ascii
+# The media references that the tests load by name (mlLoadMediaRef). The
+# tests set PARTS_TEST_MEDIA to the directory of the test media.
+( MediaRef testImage MleImageMediaRef
+	( MediaRefSource
+		( Media 0 image $PARTS_TEST_MEDIA/image4x3.png )
+	)
+	( MediaRefTarget 0
+		( Media 0 image $PARTS_TEST_MEDIA/image4x3.png )
+	)
+)
+( MediaRef missingImage MleImageMediaRef
+	( MediaRefSource
+		( Media 0 image $PARTS_TEST_MEDIA/missing.png )
+	)
+	( MediaRefTarget 0
+		( Media 0 image $PARTS_TEST_MEDIA/missing.png )
+	)
+)
+( MediaRef testModel Mle3dModelMediaRef
+	( MediaRefSource
+		( Media 0 geometry $PARTS_TEST_MEDIA/twoshapes.iv )
+	)
+	( MediaRefTarget 0
+		( Media 0 geometry $PARTS_TEST_MEDIA/twoshapes.iv )
+	)
+)
+( MediaRef missingModel Mle3dModelMediaRef
+	( MediaRefSource
+		( Media 0 geometry $PARTS_TEST_MEDIA/missing.iv )
+	)
+	( MediaRefTarget 0
+		( Media 0 geometry $PARTS_TEST_MEDIA/missing.iv )
+	)
+)
+( MediaRef testColorMap Mle3dColorMapMediaRef
+	( MediaRefSource
+		( Media 0 colormap $PARTS_TEST_MEDIA/image4x3.png )
+	)
+	( MediaRefTarget 0
+		( Media 0 colormap $PARTS_TEST_MEDIA/image4x3.png )
+	)
+)
+( MediaRef testTextureMap Mle3dTextureMapMediaRef
+	( MediaRefSource
+		( Media 0 texture $PARTS_TEST_MEDIA/image4x3.png )
+	)
+	( MediaRefTarget 0
+		( Media 0 texture $PARTS_TEST_MEDIA/image4x3.png )
+	)
+)

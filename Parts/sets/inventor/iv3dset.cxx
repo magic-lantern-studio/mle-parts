@@ -162,17 +162,12 @@ Mle3dSet::attach(MleRole *p,MleRole *c)
 	{
 		// It's a role.
 		parent->addChild(child);
-#ifdef MLE_REHEARSAL
-		child->setIvParent(parent->getRoot());
-#endif /* MLE_REHEARSAL */
 	}
 	else
 	{
 		// It's the set.
 		m_root->addChild(child->getRoot());
-#ifdef MLE_REHEARSAL
 		child->setIvParent(m_root);
-#endif /* MLE_REHEARSAL */
 	}
 }
 

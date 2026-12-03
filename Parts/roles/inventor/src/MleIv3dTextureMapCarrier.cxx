@@ -60,8 +60,6 @@ int Mle3dTextureMapCarrier::set(MleRole *role, MlMediaRef textureMap)
 
     if (textureMap != MLE_NO_MEDIA)
     {
-		char* registryKey = mlGenRegistryKeyFromMedia(textureMap);
-
         SoTexture2* texture = NULL;
         Mle3dTextureMapMediaRef* mediaRef = 
             (Mle3dTextureMapMediaRef*)mlLoadMediaRef(textureMap,NULL);
@@ -70,6 +68,8 @@ int Mle3dTextureMapCarrier::set(MleRole *role, MlMediaRef textureMap)
 			// Do nothing now.
         }
 
+        // The media reference is not kept.
+        delete mediaRef;
     }
 
    return result;

@@ -59,8 +59,6 @@ int Mle3dColorMapCarrier::set(MleRole *role, MlMediaRef colorMapMedia)
 
     if (colorMapMedia != MLE_NO_MEDIA)
     {
-	    char *registryKey = mlGenRegistryKeyFromMedia(colorMapMedia);
-
         void *colorMap = NULL;
         {
 			Mle3dColorMapMediaRef *mediaRef = 
@@ -70,9 +68,12 @@ int Mle3dColorMapCarrier::set(MleRole *role, MlMediaRef colorMapMedia)
             {
 				// Do nothing for now.
             }
+
+            // The media reference is not kept.
+            delete mediaRef;
         }
             
-        if (! colorMap)
+        if (colorMap)
         {
 			// Do nothing.
             result = TRUE;

@@ -54,8 +54,8 @@ int Mle3dTransformCarrier::set(MleRole* role, MlTransform transform)
 {
     int result=FALSE;
 
-    SoSeparator *root = Mle3dRole::cast(role)->getRoot();
-    if (root)
+    SoSeparator *root = Mle3dRole::rootOf(role);
+    if (root && root->getNumChildren() > 0)
     {
 		SbMatrix ivmat;
 		// Only filling in 3x4 of 4x4, so make it identity to start.
@@ -87,8 +87,8 @@ int Mle3dTransformCarrier::get(MleRole* delegate, MlTransform& transform)
 { 
     int result=FALSE;
 
-    SoSeparator *root = Mle3dRole::cast(delegate)->getRoot();
-    if (root)
+    SoSeparator *root = Mle3dRole::rootOf(delegate);
+    if (root && root->getNumChildren() > 0)
     {
 		SoTransform *ivTransformNode = (SoTransform *) root->getChild(0);
 		if (!ivTransformNode ||

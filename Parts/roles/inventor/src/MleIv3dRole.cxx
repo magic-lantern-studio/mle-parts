@@ -73,6 +73,7 @@ Mle3dRole::Mle3dRole(MleActor *actor, int nodeType)
  : MleRole(actor)
 {
     m_root = NULL;
+    m_ivParent = NULL;
     setNodeType(nodeType);
 }
 
@@ -83,17 +84,23 @@ Mle3dRole::~Mle3dRole()
     {
 #if defined(MLE_REHEARSAL)
 		g_pickRegistry.remove(m_root);
-
-		// Remove ourselves from our parent - this should bring
-		// refcount to zero and delete us.
-		m_ivParent->removeChild(m_root);
 #endif /* MLE_REHEARSAL */
+
+		// Remove ourselves from our parent, and let go of the root:
+		// this should bring refcount to zero and delete it.
+		if ( m_ivParent )
+			m_ivParent->removeChild(m_root);
+		m_root->unref();
     }
 }
 
 int Mle3dRole::setNodeType(int nodeType)
 {
+    // A role that has a root already gets a new one.
+    SoSeparator *oldRoot = m_root;
+
     m_root = new SoSeparator;
+    m_root->ref();
 
     SoTransform *xform = new SoTransform;
     m_root->addChild(xform);
@@ -127,6 +134,23 @@ int Mle3dRole::setNodeType(int nodeType)
     g_pickRegistry.set(m_root,this);
 #endif /* MLE_REHEARSAL */
 
+    if ( oldRoot )
+    {
+#if defined(MLE_REHEARSAL)
+		g_pickRegistry.remove(oldRoot);
+#endif /* MLE_REHEARSAL */
+
+		// Put the new root in the place of the old one, and let go of
+		// the old one.
+		if ( m_ivParent )
+		{
+			int index = m_ivParent->findChild(oldRoot);
+			if ( index >= 0 )
+				m_ivParent->replaceChild(index, m_root);
+		}
+		oldRoot->unref();
+    }
+
     return TRUE; 
 }
 
@@ -140,6 +164,7 @@ Mle3dRole::addChild(Mle3dRole *child)
 		SoGroup::getClassTypeId()));
 
     ((SoGroup *)m_root)->addChild(child->getRoot());
+    child->setIvParent(m_root);
 }
 
 void*

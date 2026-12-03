@@ -57,10 +57,27 @@
 
 #include <mle/3dcamc.h>
 
+
+// The 3D set, or NULL for no set and, in a workprint flavor (where a set
+// knows its class), for a set that is not a 3D set. In the runtime flavor the
+// set must be a 3D set.
+static Mle3dSet *getSet(MleSet *f)
+{
+	if (f == NULL)
+		return NULL;
+#if defined(MLE_DIGITAL_WORKPRINT)
+	if (! f->isa("Mle3dSet"))
+		return NULL;
+#endif /* MLE_DIGITAL_WORKPRINT */
+	return (Mle3dSet *)f;
+}
+
 int
 Mle3dCameraCarrier::setPosition(MleSet *f,const MlVector3 *position)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -77,7 +94,9 @@ Mle3dCameraCarrier::setPosition(MleSet *f,const MlVector3 *position)
 MlVector3
 Mle3dCameraCarrier::getPosition(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return MlVector3(ML_SCALAR_ZERO,ML_SCALAR_ZERO,ML_SCALAR_ZERO);
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -96,7 +115,9 @@ Mle3dCameraCarrier::getPosition(MleSet *f)
 int
 Mle3dCameraCarrier::setOrientation(MleSet *f,const MlRotation *orientation)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -116,7 +137,9 @@ Mle3dCameraCarrier::setOrientation(MleSet *f,const MlRotation *orientation)
 MlRotation
 Mle3dCameraCarrier::getOrientation(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return MlRotation(ML_SCALAR_ZERO,ML_SCALAR_ZERO,ML_SCALAR_ZERO,ML_SCALAR_ONE);
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -138,7 +161,9 @@ Mle3dCameraCarrier::getOrientation(MleSet *f)
 int
 Mle3dCameraCarrier::setNearClipping(MleSet *f,MlScalar nearPlane)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -152,7 +177,9 @@ Mle3dCameraCarrier::setNearClipping(MleSet *f,MlScalar nearPlane)
 MlScalar
 Mle3dCameraCarrier::getNearClipping(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return ML_SCALAR_ZERO;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -163,7 +190,9 @@ Mle3dCameraCarrier::getNearClipping(MleSet *f)
 int
 Mle3dCameraCarrier::setFarClipping(MleSet *f,MlScalar farPlane)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -177,7 +206,9 @@ Mle3dCameraCarrier::setFarClipping(MleSet *f,MlScalar farPlane)
 MlScalar
 Mle3dCameraCarrier::getFarClipping(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return ML_SCALAR_ZERO;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -188,7 +219,9 @@ Mle3dCameraCarrier::getFarClipping(MleSet *f)
 int
 Mle3dCameraCarrier::setAspectRatio(MleSet *f,MlScalar aspect)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Aspect ratio handled thru set - zero has special treatment.
 	set->setCameraAspect(aspect);
@@ -199,7 +232,9 @@ Mle3dCameraCarrier::setAspectRatio(MleSet *f,MlScalar aspect)
 MlScalar
 Mle3dCameraCarrier::getAspectRatio(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return ML_SCALAR_ZERO;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -210,7 +245,9 @@ Mle3dCameraCarrier::getAspectRatio(MleSet *f)
 int
 Mle3dCameraCarrier::setPerspectiveFieldOfView(MleSet *f,MlScalar fov)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -243,7 +280,9 @@ Mle3dCameraCarrier::setPerspectiveFieldOfView(MleSet *f,MlScalar fov)
 MlScalar
 Mle3dCameraCarrier::getPerspectiveFieldOfView(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return ML_SCALAR_ZERO;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -259,7 +298,9 @@ Mle3dCameraCarrier::getPerspectiveFieldOfView(MleSet *f)
 int
 Mle3dCameraCarrier::setOrthographicViewHeight(MleSet *f,MlScalar height)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return -1;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();
@@ -292,7 +333,9 @@ Mle3dCameraCarrier::setOrthographicViewHeight(MleSet *f,MlScalar height)
 MlScalar
 Mle3dCameraCarrier::getOrthographicViewHeight(MleSet *f)
 {
-	Mle3dSet *set = Mle3dSet::cast(f);
+	Mle3dSet *set = getSet(f);
+	if (set == NULL)
+		return ML_SCALAR_ZERO;
 
 	// Get the Inventor camera.
 	SoCamera *camera = set->getCamera();

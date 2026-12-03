@@ -88,14 +88,31 @@ class MLE_3DROLE_API Mle3dRole : public MleRole
     int setNodeType(int nodeType);
 
     SoSeparator *getRoot(void) const { return m_root; }
-    
-#if defined(MLE_REHEARSAL)
 
-    // Our inventor parent, set by Set, used for deleting our
-    // scenegraph on destruction.
+    /**
+     * The root of a 3D role, for the carriers: NULL for no role and, in a
+     * workprint flavor (where a role knows its class), for a role that is
+     * not a 3D role. In the runtime flavor the role must be a 3D role.
+     */
+    static SoSeparator *rootOf(MleRole *role)
+    {
+        if (role == NULL)
+            return NULL;
+#if defined(MLE_DIGITAL_WORKPRINT)
+        if (! role->isa("Mle3dRole"))
+            return NULL;
+#endif /* MLE_DIGITAL_WORKPRINT */
+        return ((Mle3dRole *) role)->m_root;
+    }
+
+    // Our inventor parent, set by Set or by the parent role, used for
+    // removing our scenegraph from it on destruction, and for putting a
+    // new root in the place of the old one. NULL if we have none.
     SoGroup *m_ivParent;
 
     void setIvParent(SoGroup *p) { m_ivParent = p; }
+    
+#if defined(MLE_REHEARSAL)
 
     // Pick registry.
     //   This dictionary is maintained at rehearsal time for roles
@@ -135,6 +152,8 @@ class MLE_3DROLE_API Mle3dRole : public MleRole
 
   protected:
 
+	// The root of the scenegraph of the role, which the role holds a
+	// reference to.
 	SoSeparator *m_root;
 };
 

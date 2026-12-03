@@ -64,7 +64,7 @@ int Mle3dModelCarrier::set(MleRole *role, MlMediaRef model)
 { 
     int result=FALSE;
     
-    SoSeparator* root = Mle3dRole::cast(role)->getRoot();
+    SoSeparator* root = Mle3dRole::rootOf(role);
     if (root)
     {	
 		// Remove any old scene graph, then
@@ -80,20 +80,22 @@ int Mle3dModelCarrier::set(MleRole *role, MlMediaRef model)
 			
 			if (geometryMedia)
 			{
-				char* name = mlGenRegistryKeyFromMedia(model);
-				SoNode* model = (SoNode*)geometryMedia->read();
-				if (model)
+				SoNode* graph = (SoNode*)geometryMedia->read();
+				if (graph)
 				{
 					// Add the actor to the scene graph.
-					root->addChild(model);
+					root->addChild(graph);
     
 					result=TRUE;
 				}
 #ifdef MLE_REHEARSAL
 				else
 					fprintf(stderr,
-					   "MleIv3dModelCarrier::Error -- Could not read model from MediaRef %s.\n",name);
+					   "MleIv3dModelCarrier::Error -- Could not read model from MediaRef %s.\n",model);
 #endif
+
+				// The media reference is not kept.
+				delete geometryMedia;
 			}
 #ifdef MLE_REHEARSAL
 			else

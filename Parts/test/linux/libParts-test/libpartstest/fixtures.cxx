@@ -39,6 +39,20 @@
 
 #include <malloc.h>
 
+#ifdef MLE_DIGITAL_WORKPRINT
+#include <stdlib.h>
+#include "mle/DwpInput.h"
+#include "mle/DwpItem.h"
+#include "mle/DwpLoad.h"
+#include "mle/imagmref.h"
+#include "mle/3dmodelm.h"
+#include "mle/3dcomapm.h"
+#include "mle/3dtexmpm.h"
+#ifdef MLE_REHEARSAL
+#include "mle/player.h"
+#endif
+#endif /* MLE_DIGITAL_WORKPRINT */
+
 #include "fixtures.h"
 
 void DirectorTest::SetUp()
@@ -120,3 +134,55 @@ std::string partsLibraryPath(const char *name)
 {
     return std::string(PARTS_LIB_DIR) + "/" + name + PARTS_POSTFIX + ".so";
 }
+
+
+#ifdef MLE_DIGITAL_WORKPRINT
+
+static MleDwpItem *readTestWorkprint()
+{
+    std::string path = std::string(PARTS_TEST_MEDIA) + "/TestMedia.dwp";
+    MleDwpInput in;
+    if (in.openFile((char *)path.c_str()) != 0)
+        return NULL;
+    return MleDwpItem::readAll(&in);
+}
+
+#ifdef MLE_REHEARSAL
+// The rehearsal player gives the loader a workprint for each request, which
+// the loader deletes.
+static MleDwpItem *giveTestWorkprint(const char *)
+{
+    return readTestWorkprint();
+}
+#else
+static MleDwpItem *g_testWorkprint = NULL;
+#endif
+
+void openTestWorkprint()
+{
+    setenv("PARTS_TEST_MEDIA", PARTS_TEST_MEDIA, 1);
+    MleImageMediaRef::initClass();
+    Mle3dModelMediaRef::initClass();
+    Mle3dColorMapMediaRef::initClass();
+    Mle3dTextureMapMediaRef::initClass();
+#ifdef MLE_REHEARSAL
+    mlInitPlayer();
+    mlAddGetWorkprintMediaRef(giveTestWorkprint);
+#else
+    g_testWorkprint = readTestWorkprint();
+    mlSetWorkprint(g_testWorkprint);
+#endif
+}
+
+void closeTestWorkprint()
+{
+#ifdef MLE_REHEARSAL
+    mlClosePlayer();
+#else
+    mlSetWorkprint(NULL);
+    delete g_testWorkprint;
+    g_testWorkprint = NULL;
+#endif
+}
+
+#endif /* MLE_DIGITAL_WORKPRINT */

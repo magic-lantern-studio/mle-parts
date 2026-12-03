@@ -37,7 +37,6 @@
 // not in a set (the 2D set needs a stage).
 
 // Include system header files.
-#include <stdlib.h>
 #include <string>
 
 // Include Google Test header files.
@@ -48,15 +47,6 @@
 #include "mle/MleSet.h"
 #include "mle/imagmref.h"
 #include "mle/2dimgd.h"
-#ifdef MLE_DIGITAL_WORKPRINT
-#include "mle/DwpInput.h"
-#include "mle/DwpItem.h"
-#include "mle/DwpLoad.h"
-#include "mle/MleLoad.h"
-#ifdef MLE_REHEARSAL
-#include "mle/player.h"
-#endif
-#endif
 
 #include "fixtures.h"
 #include "testmediaref.h"
@@ -149,6 +139,24 @@ TEST_F(ImageRoleTest, NoMediaReferenceLeavesTheRoleAsItWas)
     EXPECT_EQ(m_role->getImageData(), nullptr);
 }
 
+TEST_F(ImageRoleTest, TheScreenLocationMovesTheBoundsOfTheImage)
+{
+    load(media("image4x3.png"));
+    MlVector2 position(ML_SCALAR(10), ML_SCALAR(20));
+    m_role->screenLocation(position);
+    expectBounds(10, 20, 13, 22);
+}
+
+TEST_F(ImageRoleTest, AScreenLocationGivenBeforeTheImageIsUsedForIt)
+{
+    MlVector2 position(ML_SCALAR(5), ML_SCALAR(6));
+    m_role->screenLocation(position);
+    // No image yet: the bounds are those of a 2D role.
+    expectBounds(0, 0, 639, 479);
+    load(media("image4x3.png"));
+    expectBounds(5, 6, 8, 8);
+}
+
 TEST_F(ImageRoleTest, AnImageIsLoadedAgainWithNoGrowthOfTheHeap)
 {
     load(media("image4x3.png"));
@@ -160,53 +168,19 @@ TEST_F(ImageRoleTest, AnImageIsLoadedAgainWithNoGrowthOfTheHeap)
 
 #ifdef MLE_DIGITAL_WORKPRINT
 
-MleDwpItem *readWorkprint()
-{
-    MleDwpInput in;
-    if (in.openFile((char *)(std::string(PARTS_TEST_MEDIA) + "/ImageRoleTest.dwp").c_str()) != 0)
-        return NULL;
-    return MleDwpItem::readAll(&in);
-}
-
-#ifdef MLE_REHEARSAL
-// The rehearsal player gives the loader a workprint for each request, which
-// the loader deletes.
-MleDwpItem *giveWorkprint(const char *)
-{
-    return readWorkprint();
-}
-#endif
-
 /** The media references are loaded by name from a workprint. */
 class ImageRoleWorkprintTest : public ImageRoleTest
 {
   protected:
-    MleDwpItem *m_root;
-
     virtual void SetUp()
     {
         ImageRoleTest::SetUp();
-        setenv("PARTS_TEST_MEDIA", PARTS_TEST_MEDIA, 1);
-        MleImageMediaRef::initClass();
-        m_root = NULL;
-#ifdef MLE_REHEARSAL
-        mlInitPlayer();
-        mlAddGetWorkprintMediaRef(giveWorkprint);
-#else
-        m_root = readWorkprint();
-        ASSERT_NE(m_root, nullptr);
-        mlSetWorkprint(m_root);
-#endif
+        openTestWorkprint();
     }
 
     virtual void TearDown()
     {
-#ifdef MLE_REHEARSAL
-        mlClosePlayer();
-#else
-        mlSetWorkprint(NULL);
-        delete m_root;
-#endif
+        closeTestWorkprint();
         ImageRoleTest::TearDown();
     }
 };

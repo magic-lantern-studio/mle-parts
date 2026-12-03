@@ -104,4 +104,18 @@ const long kHeapNoise = 16384;
  */
 std::string partsLibraryPath(const char *name);
 
+#ifdef MLE_DIGITAL_WORKPRINT
+/**
+ * Makes mlLoadMediaRef find the media references of the test workprint
+ * (media/TestMedia.dwp), as a title does: the title sets the workprint, or in
+ * rehearsal the player gives it for each request. Sets PARTS_TEST_MEDIA, which
+ * the file names of the workprint use, and registers the classes of the media
+ * references.
+ */
+void openTestWorkprint();
+
+/** Undoes openTestWorkprint. */
+void closeTestWorkprint();
+#endif /* MLE_DIGITAL_WORKPRINT */
+
 #endif /* __PARTS_FIXTURES_H_ */

@@ -124,6 +124,11 @@ add_compile_definitions(
   MLE_NOT_3DROLE_DLL
   MLE_NOT_2DIMAGEROLE_DLL
   MLE_NOT_2DSET_DLL
+  MLE_NOT_3DCAMERACARRIER_DLL
+  MLE_NOT_3DCOLORMAPCARRIER_DLL
+  MLE_NOT_3DMODELCARRIER_DLL
+  MLE_NOT_3DTEXTUREMAPCARRIER_DLL
+  MLE_NOT_3DTRANSFORMCARRIER_DLL
   MLE_NOT_3DSET_DLL
   MLE_NOT_IVSTAGE_DLL
   MLE_NOT_3DMODELMEDIAREF_DLL
@@ -153,6 +158,8 @@ set(PARTS_TESTS
   libpartstest/testModules.cxx
   libpartstest/testMediaRefs.cxx
   libpartstest/testImageRole.cxx
+  libpartstest/testRole3d.cxx
+  libpartstest/testCarriers.cxx
   ${PARTS_LOADERS_DIR}/loadSet.cxx)
 if (PARTS_FLAVOR STREQUAL "runtime")
   list(APPEND PARTS_TESTS title/runtime/mltables.cxx)
