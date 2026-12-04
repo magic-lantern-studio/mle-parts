@@ -51,16 +51,17 @@
 #include "mle/MleSet.h"
 #include "mle/MleScheduler.h"
 #include "mle/Mle2dSet.h"
+#include "mle/Mle2dSetInterface.h"
 
 
 class MleRole;
-class Mle2dRole;
+class Mle2dRoleInterface;
 
 
 /**
  * @brief Class definition for Inventor 2D Set.
  */
-class MLE_2DSET_API Mle2dSet: public MleSet 
+class MLE_2DSET_API Mle2dSet: public Mle2dSetInterface 
 {
 
     MLE_SET_HEADER(Mle2dSet);
@@ -169,7 +170,7 @@ class MLE_2DSET_API Mle2dSet: public MleSet
     // roles attached to this set.  Similiarly, the last role
     // in this list always appear in the top layer.
     //
-    Mle2dRole *m_headRole;
+    Mle2dRoleInterface *m_headRole;
 };
 
 

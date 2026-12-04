@@ -55,7 +55,7 @@
 #include "mle/3dtexmpm.h"
 
 
-MLE_MEDIAREF_SOURCE(Mle3dTextureMapMediaRef,MleMediaRef);
+MLE_MEDIAREF_SOURCE(Mle3dTextureMapMediaRef,Mle3dTextureMapMediaRefInterface);
 
 
 Mle3dTextureMapMediaRef::Mle3dTextureMapMediaRef()

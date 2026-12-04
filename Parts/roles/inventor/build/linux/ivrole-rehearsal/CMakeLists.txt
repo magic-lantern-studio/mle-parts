@@ -109,22 +109,6 @@ include_directories(
 
 set(ROLES_SRC ../../../src)
 
-# The carrier library, libivroles. Like the autotools build, it is not linked
-# against the Magic Lantern libraries.
-add_library(ivroles SHARED
-  ${ROLES_SRC}/MleIv3dCameraCarrier.cxx
-  ${ROLES_SRC}/MleIv3dColorMapCarrier.cxx
-  ${ROLES_SRC}/MleIv3dModelCarrier.cxx
-  ${ROLES_SRC}/MleIv3dTextureMapCarrier.cxx
-  ${ROLES_SRC}/MleIv3dTransformCarrier.cxx)
-set_target_properties(ivroles PROPERTIES VERSION 1.0.0 SOVERSION 1)
-target_compile_definitions(ivroles PRIVATE
-  MLE_NOT_3DMODELCARRIER_DLL
-  MLE_NOT_3DCOLORMAPCARRIER_DLL
-  MLE_NOT_3DTEXTUREMAPCARRIER_DLL
-  MLE_NOT_3DTRANSFORMCARRIER_DLL
-  MLE_NOT_3DCAMERACARRIER_DLL)
-
 # Add a role module named <name>, built from <source>. The module is not
 # linked against the Magic Lantern libraries; the symbols are resolved by the
 # player that loads it.
@@ -145,10 +129,6 @@ target_compile_definitions(Mle2dImgRole PRIVATE
   MLE_NOT_CARRIER_DLL
   MLE_NOT_IVSTAGE_DLL
   MLE_NOT_2DIMAGEACTOR_DLL)
-target_include_directories(Mle2dImgRole PRIVATE
-  ${PARTS_ROOT}/sets/inventor/include
-  ${PARTS_ROOT}/stages/inventor/include
-  ${PARTS_ROOT}/actors/common/include)
 
 add_role(Mle3dRole ${ROLES_SRC}/MleIv3dRole.cxx)
 target_compile_definitions(Mle3dRole PRIVATE
@@ -156,7 +136,7 @@ target_compile_definitions(Mle3dRole PRIVATE
   MLE_NOT_CARRIER_DLL)
 
 # Debug builds are not optimized
-foreach(target ivroles Mle2dRole Mle2dImgRole Mle3dRole)
+foreach(target Mle2dRole Mle2dImgRole Mle3dRole)
   target_compile_definitions(${target} PRIVATE $<$<CONFIG:Debug>:MLE_DEBUG>)
   target_compile_options(${target} PRIVATE $<$<CONFIG:Debug>:-O0>)
   install(TARGETS ${target}
@@ -206,7 +186,13 @@ install(
     ../../../../common/include/mle/Mle3dTransformCarrier.h
     ../../../../common/include/mle/Mle3dCameraCarrier.h
     ../../../../common/include/mle/paletted.h
+    ../../../../common/include/mle/Mle2dRoleInterface.h
+    ../../../../common/include/mle/Mle2dImgRoleInterface.h
+    ../../../../common/include/mle/Mle2dSetInterface.h
+    ../../../../common/include/mle/Mle3dRoleInterface.h
+    ../../../../common/include/mle/Mle3dSetInterface.h
     ../../../include/mle/MleIv3dRole.h
+    ../../../include/mle/MleIv3dRoleInterface.h
   DESTINATION
     include/mle)
 

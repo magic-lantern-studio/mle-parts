@@ -1,18 +1,17 @@
 /** @defgroup MleParts Magic Lantern Parts */
 
 /**
- * @file MleIv3dColorMapCarrier.cxx
+ * @file MleIvStageInterface.h
  * @ingroup MleParts
  *
- * This file contains the class implementaation for setting a color map
- * on a Role targeting the Inventor platform.
+ * The interface of the stage of Inventor.
  */
 
 // COPYRIGHT_BEGIN
 //
 // The MIT License (MIT)
 //
-// Copyright (c) 2000-2025 Wizzer Works
+// Copyright (c) 2026 Wizzer Works
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -41,47 +40,40 @@
 //
 // COPYRIGHT_END
 
-// Include Inventor header files.
-#include <Inventor/nodes/SoSeparator.h>
+#ifndef __MLE_IVSTAGEINTERFACE_H_
+#define __MLE_IVSTAGEINTERFACE_H_
 
-// Include Magic Lantern Runtime Engine header files.
-#include "mle/MleLoad.h"
+#include "mle/MleStage.h"
 
-// Include Magic Lantern header files.
-#include "mle/MleIv3dRole.h"
-#include "mle/3dcomapm.h"
-#include "mle/3dcomapc.h"
+class MleSet;
+class SoCamera;
 
-
-int Mle3dColorMapCarrier::set(MleRole *role, MlMediaRef colorMapMedia)
+/**
+ * @brief The interface of the stage of Inventor: what the sets of Inventor
+ * ask of it, beyond MleStage (addSet and removeSet): in rehearsal, that
+ * the camera of a set moved.
+ *
+ * It is only a header: a part that uses it needs no library of the part
+ * that implements it (a virtual function needs no symbol to be linked), so
+ * that the parts can be loaded in any order as DSOs or DLLs.
+ */
+class MleIvStageInterface : public MleStage
 {
-	int result = FALSE;
+    MLE_STAGE_INTERFACE_HEADER(MleIvStageInterface, MleStage);
 
-    if (colorMapMedia != MLE_NO_MEDIA)
-    {
-        void *colorMap = NULL;
-        {
-			Mle3dColorMapMediaRef *mediaRef = 
-              (Mle3dColorMapMediaRef *)mlLoadMediaRef(colorMapMedia,NULL);
+  public:
 
-            if (mediaRef && (colorMap = mediaRef->read()))
-            {
-				// Do nothing for now.
-            }
+    virtual ~MleIvStageInterface(void) {}
 
-            // The media reference is not kept.
-            delete mediaRef;
-        }
-            
-        if (colorMap)
-        {
-			// Do nothing.
-            result = TRUE;
-        }
-        else
-            fprintf(stderr,"MleIv3dColorMapCarrier::Warning -- Could not load color map media\n");
-    }
+#ifdef MLE_REHEARSAL
+    /**
+     * @brief Called by a set when its camera moves.
+     *
+     * @param set The set.
+     * @param camera The Inventor camera of the set.
+     */
+    virtual void setCameraMoved(MleSet *set, SoCamera *camera) = 0;
+#endif /* MLE_REHEARSAL */
+};
 
-    return result;
-}
-
+#endif /* __MLE_IVSTAGEINTERFACE_H_ */

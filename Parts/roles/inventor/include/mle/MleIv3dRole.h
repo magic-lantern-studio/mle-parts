@@ -56,20 +56,19 @@
 
 // Include Magic Lantern Player header files.
 #include "mle/MleRole.h"
+#include "mle/MleIv3dRoleInterface.h"
 
 // Include Magic Lantern parts header files.
 #include "mle/3dnodetp.h"
 #include "mle/Mle3dRole.h"
 
 
-#if defined(MLE_REHEARSAL)
-#include "mle/DwpDict.h"
-#endif /* MLE_REHEARSAL */
 
 class SoSeparator;
+class MlTransform;
 
 
-class MLE_3DROLE_API Mle3dRole : public MleRole
+class MLE_3DROLE_API Mle3dRole : public MleIv3dRoleInterface
 {
     MLE_ROLE_HEADER(Mle3dRole);
 
@@ -82,28 +81,19 @@ class MLE_3DROLE_API Mle3dRole : public MleRole
 
     virtual void init() { /* Do nothing extra. */ }
     
-    virtual void addChild(Mle3dRole *child);
+    virtual void addChild(MleIv3dRoleInterface *child);
 
     // XXX - should this be a private API?
     int setNodeType(int nodeType);
 
-    SoSeparator *getRoot(void) const { return m_root; }
+    virtual SoSeparator *getRoot(void) const { return m_root; }
 
-    /**
-     * The root of a 3D role, for the carriers: NULL for no role and, in a
-     * workprint flavor (where a role knows its class), for a role that is
-     * not a 3D role. In the runtime flavor the role must be a 3D role.
-     */
-    static SoSeparator *rootOf(MleRole *role)
-    {
-        if (role == NULL)
-            return NULL;
-#if defined(MLE_DIGITAL_WORKPRINT)
-        if (! role->isa("Mle3dRole"))
-            return NULL;
-#endif /* MLE_DIGITAL_WORKPRINT */
-        return ((Mle3dRole *) role)->m_root;
-    }
+    // The functions of the carriers of a 3D role (Mle3dRoleInterface).
+    virtual int setTransform(const MlTransform &transform);
+    virtual int getTransform(MlTransform &transform);
+    virtual int setModel(MlMediaRef model);
+    virtual int setColorMap(MlMediaRef colorMap);
+    virtual int setTextureMap(MlMediaRef textureMap);
 
     // Our inventor parent, set by Set or by the parent role, used for
     // removing our scenegraph from it on destruction, and for putting a
@@ -112,23 +102,13 @@ class MLE_3DROLE_API Mle3dRole : public MleRole
 
     // The role holds a reference to its parent, so that a role deleted
     // after its set (or its parent role) can still remove itself from it.
-    void setIvParent(SoGroup *p)
+    virtual void setIvParent(SoGroup *p)
     {
         if (p) p->ref();
         if (m_ivParent) m_ivParent->unref();
         m_ivParent = p;
     }
     
-#if defined(MLE_REHEARSAL)
-
-    // Pick registry.
-    //   This dictionary is maintained at rehearsal time for roles
-    //   to enable picking on themselves.  It is indexed by an Inventor
-    //   node pointer and returns a role pointer.
-    static MleDwpDict g_pickRegistry;
-
-#endif /* MLE_REHEARSAL */
-
     /**
      * Override operator new.
      *

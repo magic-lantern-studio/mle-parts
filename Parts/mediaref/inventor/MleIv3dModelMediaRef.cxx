@@ -55,7 +55,7 @@
 #include "mle/3dmodelm.h"
 
 
-MLE_MEDIAREF_SOURCE(Mle3dModelMediaRef,MleMediaRef);
+MLE_MEDIAREF_SOURCE(Mle3dModelMediaRef,Mle3dModelMediaRefInterface);
 
 
 Mle3dModelMediaRef::Mle3dModelMediaRef()

@@ -46,12 +46,13 @@
 // Include Runtime Engine header files.
 #include "mle/MleMediaRef.h"
 #include "mle/Mle3dTextureMapMediaRef.h"
+#include "mle/Mle3dTextureMapMediaRefInterface.h"
 
 
 /**
  * @brief A Media Reference loader for texture maps.
  */
-class MLE_3DTEXTUREMAPMEDIAREF_API Mle3dTextureMapMediaRef : public MleMediaRef
+class MLE_3DTEXTUREMAPMEDIAREF_API Mle3dTextureMapMediaRef : public Mle3dTextureMapMediaRefInterface
 {
     MLE_MEDIAREF_HEADER(Mle3dTextureMapMediaRef);
     
@@ -75,7 +76,7 @@ class MLE_3DTEXTUREMAPMEDIAREF_API Mle3dTextureMapMediaRef : public MleMediaRef
     /**
 	 * Read texture map data from the media reference.
      */
-    void *read(void);
+    virtual void *read(void);
 
     /**
      * Override operator new.

@@ -47,12 +47,13 @@
 // Include Magic Lantern Runtime Engine header files.
 #include "mle/MleMediaRef.h"
 #include "mle/Mle3dModelMediaRef.h"
+#include "mle/Mle3dModelMediaRefInterface.h"
 
 
 /**
  * @brief 3D Model Media Reference.
  */
-class MLE_3DMODELMEDIAREF_API Mle3dModelMediaRef : public MleMediaRef
+class MLE_3DMODELMEDIAREF_API Mle3dModelMediaRef : public Mle3dModelMediaRefInterface
 {
     MLE_MEDIAREF_HEADER(Mle3dModelMediaRef);
     
@@ -82,7 +83,7 @@ class MLE_3DMODELMEDIAREF_API Mle3dModelMediaRef : public MleMediaRef
 	 * As SoDB::readAll gives it, the model is not referenced: the caller
 	 * must ref it, or add it to a node that does, and unref it when done.
      */
-    void *read();
+    virtual void *read(void);
 
     /**
      * Override operator new.

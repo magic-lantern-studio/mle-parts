@@ -44,25 +44,37 @@
 #define __MLE_3DTRANSC_H_
 
 // Include Magic Lantern header files.
-#include "mle/Mle3dTransformCarrier.h"
-
-class MleRole;
-class MlTransform;
+#include "mle/Mle3dRoleInterface.h"
+#include "math/transfrm.h"
 
 /**
  * @brief A 3D transform carrier.
  *
- * This class manages a transform on a Mle3dRole.
+ * This class manages a transform on a 3D role. Each function returns
+ * FALSE for no role and, in a workprint flavor, for a role that is not a
+ * 3D role.
  *
- * @see Mle3dRole
+ * The carrier is only a header: it forwards to the 3D role through
+ * Mle3dRoleInterface, so that a part that uses it needs no library of the
+ * roles.
+ *
+ * @see Mle3dRoleInterface
  */
-class MLE_3DTRANSFORMCARRIER_API Mle3dTransformCarrier
+class Mle3dTransformCarrier
 {
   public:
 
-    static int set(MleRole *role, MlTransform transform);
+    static int set(MleRole *role, MlTransform transform)
+    {
+        Mle3dRoleInterface *r = Mle3dRoleInterface::of(role);
+        return r ? r->setTransform(transform) : FALSE;
+    }
 
-    static int get(MleRole *role, MlTransform &transform);
+    static int get(MleRole *role, MlTransform &transform)
+    {
+        Mle3dRoleInterface *r = Mle3dRoleInterface::of(role);
+        return r ? r->getTransform(transform) : FALSE;
+    }
 };
 
 #endif /* __MLE_3DTRANSC_H_ */

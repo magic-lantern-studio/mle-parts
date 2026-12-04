@@ -44,7 +44,7 @@
 
 // Include Magic Lantern Parts header files.
 #include "mle/2dimga.h"
-#include "mle/2dimgd.h"
+#include "mle/Mle2dImgRoleInterface.h"
 
 
 MLE_ACTOR_SOURCE(Mle2dImgActor, MleActor);
@@ -94,7 +94,7 @@ Mle2dImgActor::~Mle2dImgActor(void)
 void
 Mle2dImgActor::init(void)
 {
-    Mle2dImgRole *role = Mle2dImgRole::cast(getRole());
+    Mle2dImgRoleInterface *role = Mle2dImgRoleInterface::cast(getRole());
 
     //
     // Push initial data got from the workprint to the role.
@@ -110,7 +110,7 @@ Mle2dImgActor::init(void)
 void
 Mle2dImgActor::resolveEdit(const char *property)
 {
-    Mle2dImgRole *role = Mle2dImgRole::cast(getRole());
+    Mle2dImgRoleInterface *role = Mle2dImgRoleInterface::cast(getRole());
 
     if (! property || strcmp(property, "position") == 0)
 	    role->screenLocation(position);
@@ -125,7 +125,7 @@ Mle2dImgActor::resolveEdit(const char *property)
 void
 Mle2dImgActor::setPosition(MlVector2 &pos)
 {
-    Mle2dImgRole *role = Mle2dImgRole::cast(getRole());
+    Mle2dImgRoleInterface *role = Mle2dImgRoleInterface::cast(getRole());
 
     //
     // Update position property and push the update to the role.
@@ -138,7 +138,7 @@ Mle2dImgActor::setPosition(MlVector2 &pos)
 void
 Mle2dImgActor::setImage(MlMediaRef img)
 {
-    Mle2dImgRole *role = Mle2dImgRole::cast(getRole());
+    Mle2dImgRoleInterface *role = Mle2dImgRoleInterface::cast(getRole());
 
     //
     // Update image property and push the update to the role.
@@ -152,7 +152,7 @@ Mle2dImgActor::setImage(MlMediaRef img)
 void
 Mle2dImgActor::setImage(MleMediaRef *img)
 {
-    Mle2dImgRole *role = Mle2dImgRole::cast(getRole());
+    Mle2dImgRoleInterface *role = Mle2dImgRoleInterface::cast(getRole());
 
     //
     // Update image property and push the update to the role.
@@ -166,7 +166,7 @@ Mle2dImgActor::setImage(MleMediaRef *img)
 void
 Mle2dImgActor::setVisible(int state)
 {
-    Mle2dImgRole *role = Mle2dImgRole::cast(getRole());
+    Mle2dImgRoleInterface *role = Mle2dImgRoleInterface::cast(getRole());
 
     //
     // Update displayState property and push the update to the role.

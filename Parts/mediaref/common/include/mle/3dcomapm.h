@@ -46,6 +46,7 @@
 // Include Runtime Engine header files.
 #include "mle/MleMediaRef.h"
 #include "mle/Mle3dColorMapMediaRef.h"
+#include "mle/Mle3dColorMapMediaRefInterface.h"
 
 
 // XXX - This mediaref is an anachronism and should be done away with.
@@ -59,7 +60,7 @@
  *
  * This class implements a Media Reference loader for colormap tables.
  */
-class MLE_3DCOLORMAPMEDIAREF_API Mle3dColorMapMediaRef : public MleMediaRef
+class MLE_3DCOLORMAPMEDIAREF_API Mle3dColorMapMediaRef : public Mle3dColorMapMediaRefInterface
 {
     MLE_MEDIAREF_HEADER(Mle3dColorMapMediaRef);
     
@@ -86,7 +87,7 @@ class MLE_3DCOLORMAPMEDIAREF_API Mle3dColorMapMediaRef : public MleMediaRef
     /**
 	 * Reads the colormap data from the media reference.
      */
-    void *read(void);
+    virtual void *read(void);
 
     /**
      * Override operator new.

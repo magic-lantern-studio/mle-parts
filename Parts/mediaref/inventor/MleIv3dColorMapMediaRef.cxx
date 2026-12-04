@@ -52,7 +52,7 @@
 #include "mle/3dcomapm.h"
 
 
-MLE_MEDIAREF_SOURCE(Mle3dColorMapMediaRef,MleMediaRef);
+MLE_MEDIAREF_SOURCE(Mle3dColorMapMediaRef,Mle3dColorMapMediaRefInterface);
 
 
 Mle3dColorMapMediaRef::Mle3dColorMapMediaRef()

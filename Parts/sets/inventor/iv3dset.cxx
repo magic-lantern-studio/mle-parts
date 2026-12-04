@@ -71,10 +71,10 @@
 
 #include "mle/MleStageFuncs.h"
 #include "mle/iv3dset.h"
-#include "mle/MleIv3dRole.h"
-#include "mle/ivstage.h"
+#include "mle/MleIv3dRoleInterface.h"
+#include "mle/MleIvStageInterface.h"
 
-MLE_SET_SOURCE(Mle3dSet,MleSet);
+MLE_SET_SOURCE(Mle3dSet,MleIv3dSetInterface);
 
 #ifdef MLE_DIGITAL_WORKPRINT
 void
@@ -85,6 +85,17 @@ Mle3dSet::initClass(void)
 	// Set properties go here.
 }
 #endif /* MLE_DIGITAL_WORKPRINT */
+
+#ifdef MLE_REHEARSAL
+// Tell the stage, if it is a stage of Inventor, that the camera of a set
+// moved, so that it can sync its camera.
+static void cameraMoved(Mle3dSet *set, SoCamera *camera)
+{
+    MleStage *stage = MleStage::g_theStage;
+    if (stage != NULL && stage->isa("MleIvStageInterface"))
+        MleIvStageInterface::cast(stage)->setCameraMoved(set, camera);
+}
+#endif /* MLE_REHEARSAL */
 
 Mle3dSet::Mle3dSet(void)
 {
@@ -143,6 +154,10 @@ Mle3dSet::~Mle3dSet(void)
 	delete m_cameraSensor;
 #endif /* MLE_DIGITAL_WORKPRINT */
 
+	// The stage must not keep a deleted set.
+	if (MleStage::g_theStage != NULL)
+		MleStage::g_theStage->removeSet(this);
+
 	// The attached roles hold a reference to the root, so their graphs
 	// outlive it until they are deleted.
 	m_root->unref();
@@ -154,9 +169,8 @@ Mle3dSet::init()
     // Attach the Set scene graph to the stage
     //   This is a stage-specific protocol, not a base class feature
     MleStage *stage = MleStage::g_theStage;
-    //MleIvStage *ivstage = MleIvStage::cast(MleStage::g_theStage);
-    MleIvStage *ivstage = MleIvStage::cast(stage);
-    ivstage->addSet(NULL, this);
+    if (stage != NULL)
+        stage->addSet(NULL, this);
 }
 
 void
@@ -166,8 +180,8 @@ Mle3dSet::attach(MleRole *p,MleRole *c)
 	MLE_ASSERT(c);
 
 	// Cast pointers to Inventor roles.
-	Mle3dRole *parent = p ? Mle3dRole::cast(p) : NULL;
-	Mle3dRole *child  = Mle3dRole::cast(c);
+	MleIv3dRoleInterface *parent = p ? MleIv3dRoleInterface::cast(p) : NULL;
+	MleIv3dRoleInterface *child  = MleIv3dRoleInterface::cast(c);
 
 	// See if we are attaching to another role or to the set.
 	if ( parent )
@@ -240,8 +254,7 @@ int Mle3dSet :: setCameraTransform(MlTransform *t)
 
 #ifdef MLE_REHEARSAL
     // Notify stage so it can sync its camera.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
-    stage->setCameraMoved(this, getCamera());
+    cameraMoved(this, getCamera());
 #endif /* MLE_REHEARSAL */
 
     return 0;
@@ -280,8 +293,7 @@ Mle3dSet::setCameraPosition(const MlVector3 *position)
 
 #ifdef MLE_REHEARSAL
     // Notify stage so it can sync its camera.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
-    stage->setCameraMoved(this, camera);
+    cameraMoved(this, camera);
 #endif /* MLE_REHEARSAL */
 	return 0;
 }
@@ -316,8 +328,7 @@ Mle3dSet::setCameraOrientation(const MlRotation *orientation)
 
 #ifdef MLE_REHEARSAL
     // Notify stage so it can sync its camera.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
-    stage->setCameraMoved(this, camera);
+    cameraMoved(this, camera);
 #endif /* MLE_REHEARSAL */
 
     // Any input is allowable, so return success.
@@ -347,8 +358,7 @@ Mle3dSet::setCameraNearClipping(MlScalar nearPlane)
 
 #ifdef MLE_REHEARSAL
     // Notify stage so it can sync its camera.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
-    stage->setCameraMoved(this, camera);
+    cameraMoved(this, camera);
 #endif /* MLE_REHEARSAL */
     
 	return 0;	// This means success.
@@ -373,8 +383,7 @@ Mle3dSet::setCameraFarClipping(MlScalar farPlane)
 
 #ifdef MLE_REHEARSAL
     // Notify stage so it can sync its camera.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
-    stage->setCameraMoved(this, camera);
+    cameraMoved(this, camera);
 #endif /* MLE_REHEARSAL */
 
 	return 0;	// This means success.
@@ -410,8 +419,7 @@ Mle3dSet::setCameraAspect(MlScalar aspect)
 
 #ifdef MLE_REHEARSAL
     // Notify stage so it can sync its camera.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
-    stage->setCameraMoved(this, camera);
+    cameraMoved(this, camera);
 #endif /* MLE_REHEARSAL */
 
     return 0;	// This means success.
@@ -424,6 +432,98 @@ Mle3dSet::getCameraAspect(void)
 	SoCamera *camera = getCamera();
 
 	return mlFloatToScalar(camera->aspectRatio.getValue());
+}
+
+int
+Mle3dSet::setCameraPerspectiveFieldOfView(MlScalar fov)
+{
+	// Get the camera.
+	SoCamera *camera = getCamera();
+
+	// Set the switch to the perspective camera.
+	m_cameraSwitch->whichChild.setValue(0);
+
+	// Get the perspective camera.
+	SoPerspectiveCamera *pcamera = (SoPerspectiveCamera *)getCamera();
+
+	// If there has been a change, move state.
+	if ( pcamera != camera )
+	{
+		pcamera->position = camera->position;
+		pcamera->orientation = camera->orientation;
+		pcamera->nearDistance = camera->nearDistance;
+		pcamera->farDistance = camera->farDistance;
+		pcamera->aspectRatio = camera->aspectRatio;
+	}
+
+	// Now set the field of view.
+	pcamera->heightAngle.setValue(mlScalarToFloat(fov));
+#ifdef MLE_REHEARSAL
+    // Notify stage so it can sync its camera.
+    cameraMoved(this, pcamera);
+#endif /* MLE_REHEARSAL */
+
+	return 0;	// This means success.
+}
+
+MlScalar
+Mle3dSet::getCameraPerspectiveFieldOfView(void)
+{
+	// Get the camera.
+	SoCamera *camera = getCamera();
+
+	// If it is not a perspective camera, return 0.
+	if ( camera->isOfType(SoPerspectiveCamera::getClassTypeId()) )
+		return mlFloatToScalar(
+			((SoPerspectiveCamera *)camera)->heightAngle.getValue());
+	else
+		return ML_SCALAR(0);
+}
+
+int
+Mle3dSet::setCameraOrthographicViewHeight(MlScalar height)
+{
+	// Get the camera.
+	SoCamera *camera = getCamera();
+
+	// Set the switch to the orthographic camera.
+	m_cameraSwitch->whichChild.setValue(1);
+
+	// Get the orthographic camera.
+	SoOrthographicCamera *ocamera = (SoOrthographicCamera *)getCamera();
+
+	// If there has been a change, move state.
+	if ( ocamera != camera )
+	{
+		ocamera->position = camera->position;
+		ocamera->orientation = camera->orientation;
+		ocamera->nearDistance = camera->nearDistance;
+		ocamera->farDistance = camera->farDistance;
+		ocamera->aspectRatio = camera->aspectRatio;
+	}
+
+	// Now set the view height.
+	ocamera->height.setValue(mlScalarToFloat(height));
+#ifdef MLE_REHEARSAL
+    // Notify stage so it can sync its camera.
+    cameraMoved(this, ocamera);
+#endif /* MLE_REHEARSAL */
+
+	return 0;	// This means success.
+}
+
+MlScalar
+Mle3dSet::getCameraOrthographicViewHeight(void)
+{
+	// Get the camera.
+	SoCamera *camera = getCamera();
+
+	// If it is not an orthographic camera, return 0.
+	if ( camera->isOfType(SoOrthographicCamera::getClassTypeId()) )
+		return mlFloatToScalar(
+			((SoOrthographicCamera *)camera)->height.getValue());
+	else
+		return ML_SCALAR(0);
 }
 
 #ifdef MLE_DIGITAL_WORKPRINT
@@ -501,9 +601,6 @@ void
 Mle3dSet::intersectScreenCoordinates(int x, int y, MlScalar* coord)
 {
     MLE_ASSERT(m_root);
-
-    // Get the stage.
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
 
     // Call inventor to do the intersection.
 

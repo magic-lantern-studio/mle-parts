@@ -48,25 +48,34 @@
 // Include Magic Lantern header files.
 #include "mle/MleMediaRef.h"
 
-#include "mle/Mle3dColorMapCarrier.h"
+#include "mle/Mle3dRoleInterface.h"
 
-class MleRole;
 
 /**
  * @brief 3D Color Map property carrier.
  *
  * This sets a colormap on a Mle3dRole.
  *
- * @see Mle3dRole
+ * The carrier is only a header: it forwards to the 3D role through
+ * Mle3dRoleInterface, so that a part that uses it needs no library of the
+ * roles.
+ *
+ * @see Mle3dRoleInterface
  */
-class MLE_3DCOLORMAPCARRIER_API Mle3dColorMapCarrier
+class Mle3dColorMapCarrier
 {
   public:
- 
+
 	/**
-	 * Passes a colormap to a Mle3dRole.
+	 * Passes a colormap to a 3D role.
+	 * Returns FALSE for no role and, in a workprint flavor,
+	 * for a role that is not a 3D role.
 	 */
-    static int set(MleRole *role, MlMediaRef colorMap);
+    static int set(MleRole *role, MlMediaRef colorMap)
+    {
+        Mle3dRoleInterface *r = Mle3dRoleInterface::of(role);
+        return r ? r->setColorMap(colorMap) : FALSE;
+    }
 };
 
 #endif /* __MLE_3DCOMAPC_H_ */

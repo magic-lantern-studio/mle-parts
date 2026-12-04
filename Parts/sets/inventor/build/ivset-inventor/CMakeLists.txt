@@ -128,6 +128,7 @@ install(
     ../../mle/iv3dset.h
     ../../mle/Mle2dSet.h
     ../../mle/Mle3dSet.h
+    ../../mle/MleIv3dSetInterface.h
   DESTINATION
     include/mle)
 

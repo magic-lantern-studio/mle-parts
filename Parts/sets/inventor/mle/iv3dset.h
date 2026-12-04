@@ -47,6 +47,7 @@
 // Include Magic Lantern Runtime header files.
 #include "mle/MleSet.h"
 #include "mle/Mle3dSet.h"
+#include "mle/MleIv3dSetInterface.h"
 
 class SbVec2s;
 class SoSeparator;
@@ -66,7 +67,7 @@ class MlTransform;
 // two classes MUST HAVE THE SAME VIRTUAL TABLES. This will be fixed
 // after beta (bug #374766), but for now beware!
 
-class MLE_3DSET_API Mle3dSet : public MleSet
+class MLE_3DSET_API Mle3dSet : public MleIv3dSetInterface
 {
     MLE_SET_HEADER(Mle3dSet);
 
@@ -134,6 +135,10 @@ class MLE_3DSET_API Mle3dSet : public MleSet
     virtual int setCameraAspect(MlScalar aspect);
 
     virtual MlScalar getCameraAspect(void);
+    virtual int setCameraPerspectiveFieldOfView(MlScalar fov);
+    virtual MlScalar getCameraPerspectiveFieldOfView(void);
+    virtual int setCameraOrthographicViewHeight(MlScalar height);
+    virtual MlScalar getCameraOrthographicViewHeight(void);
         
 #ifdef MLE_REHEARSAL
 
@@ -161,9 +166,9 @@ class MLE_3DSET_API Mle3dSet : public MleSet
 
 #endif /* MLE_REHEARSAL */
 
-    SoSeparator *getRoot(void) const { return m_root; }
+    virtual SoSeparator *getRoot(void) const { return m_root; }
 
-    SoCamera *getCamera(void) const;
+    virtual SoCamera *getCamera(void) const;
 
     SoSwitch *getCameraSwitch(void) const { return m_cameraSwitch; }
 

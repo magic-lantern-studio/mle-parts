@@ -121,6 +121,10 @@ install(
     ../../../../common/include/mle/Mle3dColorMapMediaRef.h
     ../../../../common/include/mle/Mle3dModelMediaRef.h
     ../../../../common/include/mle/Mle3dTextureMapMediaRef.h
+    ../../../../common/include/mle/Mle3dColorMapMediaRefInterface.h
+    ../../../../common/include/mle/Mle3dModelMediaRefInterface.h
+    ../../../../common/include/mle/Mle3dTextureMapMediaRefInterface.h
+    ../../../../common/include/mle/MleImageMediaRefInterface.h
   DESTINATION
     include/mle)
 

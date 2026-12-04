@@ -55,17 +55,16 @@
 // Include Magic Lantern header files.
 #include "mle/MleLoad.h"
 #include "mle/mlMalloc.h"
-#include "mle/imagmref.h"
-#include "mle/ivstage.h"
-#include "mle/2dimga.h"
+#include "mle/MleStage.h"
+#include "mle/MleImageMediaRefInterface.h"
 #include "mle/2dimgd.h"
 
 
-MLE_ROLE_SOURCE(Mle2dImgRole, Mle2dRole);
+MLE_ROLE_SOURCE(Mle2dImgRole, Mle2dImgRoleInterface);
 
 
 Mle2dImgRole::Mle2dImgRole(MleActor *actor)
- : Mle2dRole(actor)
+ : Mle2dImgRoleInterface(actor)
 {
     screenPosition.setValue(ML_SCALAR(0), ML_SCALAR(0));
     displayState = FALSE;
@@ -129,7 +128,7 @@ Mle2dImgRole::load(MleMediaRef *img)
 
     // Read the image. If it cannot be read, the role keeps the image it has.
     FIBITMAP *image = NULL;
-    if (img == NULL || ! ((MleImageMediaRef *) img)->read(image))
+    if (img == NULL || ! ((MleImageMediaRefInterface *) img)->read(image))
         return;
     FIBITMAP *converted = FreeImage_ConvertTo32Bits(image);
     if (converted == NULL)
@@ -189,7 +188,7 @@ Mle2dImgRole::draw(void *)
 		imageHeight = FreeImage_GetHeight(imageOp);
 
 #if defined(MLE_REHEARSAL)
-		MleIvStage::g_theStage->getSize(&stageWidth, &stageHeight);
+		MleStage::g_theStage->getSize(&stageWidth, &stageHeight);
 #elif defined(__linux__) || defined(_WINDOWS)
 		// Todo: need to fix this for non-rehearsal stage.
 		stageWidth = 640;

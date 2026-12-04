@@ -124,6 +124,7 @@ install(
   FILES
     ../../../include/mle/MleIvStage.h
     ../../../include/mle/ivstage.h
+    ../../../include/mle/MleIvStageInterface.h
   DESTINATION
     include/mle)
 

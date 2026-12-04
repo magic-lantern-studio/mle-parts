@@ -10,10 +10,10 @@
 # The libraries of the parts are modules: they are linked with no library and
 # their undefined symbols are resolved by the program that loads them. The
 # test program is linked the way the rehearsal player (mle-players) is: with
-# the Runtime Engine, Coin, SoXt, FreeImage, libivroles and the modules of the
-# roles, media references, sets and stage, and also the image media reference
-# and the 2D image role, which the tests use as base classes; the other
-# modules (the actors) are loaded by mlLoadDSO.
+# the Runtime Engine, Coin, SoXt, FreeImage and the modules of the roles,
+# media references, sets and stage, and also the image media reference and
+# the 2D image role, which the tests use as base classes; the other modules
+# (the actors) are loaded by mlLoadDSO. (The carriers are only headers.)
 
 cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 
@@ -100,15 +100,11 @@ endforeach()
 
 # The parts that the program is linked with, as the rehearsal player is, and
 # MleImageMediaRef and Mle2dImgRole, which the tests derive from.
-set(PARTS_LINKED ivroles Mle3dRole Mle2dRole Mle2dImgRole Mle3dColorMapMediaRef
+set(PARTS_LINKED Mle3dRole Mle2dRole Mle2dImgRole Mle3dColorMapMediaRef
   Mle3dModelMediaRef Mle3dTextureMapMediaRef MleImageMediaRef Mle3dSet Mle2dSet
   MleIvStage)
 foreach(part ${PARTS_LINKED})
-  if (part STREQUAL "ivroles")
-    set(file lib${part}${PARTS_POSTFIX}.so)
-  else()
-    set(file ${part}${PARTS_POSTFIX}.so)
-  endif()
+  set(file ${part}${PARTS_POSTFIX}.so)
   if (NOT EXISTS ${PARTS_LIB_DIR}/${file})
     message(FATAL_ERROR "Could not find ${PARTS_LIB_DIR}/${file}. "
       "Install the props, mediaref, roles, sets, stages and actors of mle-parts into MLE_ROOT first.")

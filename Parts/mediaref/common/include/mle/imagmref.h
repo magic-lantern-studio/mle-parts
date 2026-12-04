@@ -48,6 +48,7 @@
 #include "mle/mlTypes.h"
 #include "mle/MleMediaRef.h"
 #include "mle/Mle2dImageMediaRef.h"
+#include "mle/MleImageMediaRefInterface.h"
 
 // Use FreeImage library.
 #include <FreeImage.h>
@@ -56,7 +57,7 @@
 /**
  * @brief This class implements a Media Reference loader for a still image.
  */
-class MLE_2DIMAGEMEDIAREF_API MleImageMediaRef : public MleMediaRef
+class MLE_2DIMAGEMEDIAREF_API MleImageMediaRef : public MleImageMediaRefInterface
 {
     MLE_MEDIAREF_HEADER(MleImageMediaRef);
 
@@ -90,7 +91,7 @@ class MLE_2DIMAGEMEDIAREF_API MleImageMediaRef : public MleMediaRef
      * @param inImg A reference to a pointer to the FreeImage bitmap.
      * @return TRUE if successful, FALSE otherwise.
 	 */
-    MlBoolean read(FIBITMAP *&inImg);
+    virtual MlBoolean read(FIBITMAP *&inImg);
 
     /**
      * Override operator new.

@@ -44,7 +44,7 @@
 #define __MLE_2DROLE_H_
 
 // Include Magic Lantern Runtime Engine header files.
-#include "mle/MleRole.h"
+#include "mle/Mle2dRoleInterface.h"
 #include "mle/Mle2dRole.h"
 
 // Include Magic Lantern Math header files.
@@ -52,7 +52,6 @@
 
 // External declarations.
 class MleActor;
-class Mle2dSet;
 
 
 /**
@@ -66,7 +65,7 @@ class Mle2dSet;
  * @see Mle2dSet
  */
 
-class MLE_2DROLE_API Mle2dRole : public MleRole 
+class MLE_2DROLE_API Mle2dRole : public Mle2dRoleInterface
 {
 
     MLE_ROLE_HEADER(Mle2dRole);
@@ -148,10 +147,6 @@ class MLE_2DROLE_API Mle2dRole : public MleRole
 
   protected:
 
-    friend class Mle2dSet;
-
-    Mle2dRole		*m_prev;
-    Mle2dRole		*m_next;
     MlScalar		m_bBoxMin[2];
     MlScalar		m_bBoxMax[2];
 };

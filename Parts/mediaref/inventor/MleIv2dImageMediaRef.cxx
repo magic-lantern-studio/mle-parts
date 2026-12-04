@@ -52,7 +52,7 @@
 #include "mle/mlMalloc.h"
 
 
-MLE_MEDIAREF_SOURCE(MleImageMediaRef,MleMediaRef);
+MLE_MEDIAREF_SOURCE(MleImageMediaRef,MleImageMediaRefInterface);
 
 /**
  * FreeImage error handler.

@@ -50,27 +50,26 @@
 #include <Inventor/nodes/SoTransform.h>
 #include <Inventor/nodes/SoPerspectiveCamera.h>
 #include <Inventor/nodes/SoDirectionalLight.h>
+#include <Inventor/nodes/SoTexture2.h>
 
 // Include Magic Lantern math header files.
 #include "math/transfrm.h"
 
 // Include Magic Lantern parts header files.
-#include "mle/3dtransc.h"
+#include "mle/MleLoad.h"
+#include "mle/MleActor.h"
 #include "mle/MleIv3dRole.h"
+#include "mle/Mle3dModelMediaRefInterface.h"
+#include "mle/Mle3dColorMapMediaRefInterface.h"
+#include "mle/Mle3dTextureMapMediaRefInterface.h"
 
 #include "mle/mlMalloc.h"
 
 
-MLE_ROLE_SOURCE(Mle3dRole,MleRole);
-
-// Declare picking registry.
-#if defined(MLE_REHEARSAL)
-MleDwpDict Mle3dRole::g_pickRegistry;
-#endif /* MLE_REHEARSAL */
-
+MLE_ROLE_SOURCE(Mle3dRole,MleIv3dRoleInterface);
 
 Mle3dRole::Mle3dRole(MleActor *actor, int nodeType)
- : MleRole(actor)
+ : MleIv3dRoleInterface(actor)
 {
     m_root = NULL;
     m_ivParent = NULL;
@@ -130,7 +129,7 @@ int Mle3dRole::setNodeType(int nodeType)
 			break;
     }
     
-    Mle3dTransformCarrier::set(this,MlTransform::identity());
+    setTransform(MlTransform::identity());
 
 #if defined(MLE_REHEARSAL)
     // Default is to set picking on.
@@ -159,7 +158,7 @@ int Mle3dRole::setNodeType(int nodeType)
 
 
 void
-Mle3dRole::addChild(Mle3dRole *child)
+Mle3dRole::addChild(MleIv3dRoleInterface *child)
 {
     MLE_ASSERT(m_root);
     MLE_ASSERT(child);
@@ -168,6 +167,203 @@ Mle3dRole::addChild(Mle3dRole *child)
 
     ((SoGroup *)m_root)->addChild(child->getRoot());
     child->setIvParent(m_root);
+}
+
+// The carriers of a 3D role.
+
+int
+Mle3dRole::setTransform(const MlTransform &transform)
+{
+    int result=FALSE;
+    if (m_root && m_root->getNumChildren() > 0)
+    {
+		SbMatrix ivmat;
+		// Only filling in 3x4 of 4x4, so make it identity to start.
+		ivmat.makeIdentity();
+		for (int i = 0; i < 4; i++)
+		{
+			for (int j = 0; j < 3; j++)
+				ivmat[i][j] = mlScalarToFloat(transform[i][j]);
+		}
+		// First child is always transform.
+		SoTransform *ivTransformNode = (SoTransform *) m_root->getChild(0);
+		if (!ivTransformNode ||
+			!ivTransformNode->isOfType(SoTransform::getClassTypeId()))
+		{
+			fprintf(stderr,"MleIv3dTransformCarrier::Error--first child isn't xform\n");
+			return FALSE;
+		}
+		ivTransformNode->setMatrix(ivmat);
+		result=TRUE;
+    }
+    return result;
+}
+
+int
+Mle3dRole::getTransform(MlTransform &transform)
+{ 
+    int result=FALSE;
+    if (m_root && m_root->getNumChildren() > 0)
+    {
+		SoTransform *ivTransformNode = (SoTransform *) m_root->getChild(0);
+		if (!ivTransformNode ||
+			!ivTransformNode->isOfType(SoTransform::getClassTypeId()))
+		{
+			fprintf(stderr,"MleIv3dTransformCarrier::Error--first child isn't xform\n");
+			return FALSE;
+		}
+		SbVec3f translation = ivTransformNode->translation.getValue();
+		MlVector3 mlTranslation(mlFloatToScalar(translation[0]), 
+			mlFloatToScalar(translation[1]), 
+			mlFloatToScalar(translation[2]));
+		SbRotation rot = ivTransformNode->rotation.getValue();
+		float q0, q1, q2, q3;
+		rot.getValue(q0, q1, q2, q3);
+		MlRotation mlRot(mlFloatToScalar(q0), mlFloatToScalar(q1), 
+			 mlFloatToScalar(q2), mlFloatToScalar(q3));
+		SbVec3f scale = ivTransformNode->scaleFactor.getValue();
+		MlVector3 mlScaleFactor(mlFloatToScalar(scale[0]), 
+			mlFloatToScalar(scale[1]), 
+			mlFloatToScalar(scale[2]));
+		SbRotation scaleOrientation = 
+			ivTransformNode->scaleOrientation.getValue();
+		scaleOrientation.getValue(q0, q1, q2, q3);
+		MlRotation mlScaleOrientation(mlFloatToScalar(q0), 
+			mlFloatToScalar(q1), 
+			mlFloatToScalar(q2), 
+			mlFloatToScalar(q3));
+		SbVec3f center = ivTransformNode->center.getValue();
+		MlVector3 mlCenter(mlFloatToScalar(center[0]), 
+			mlFloatToScalar(center[1]), 
+			mlFloatToScalar(center[2]));
+		transform.setTransform(mlTranslation, mlRot, mlScaleFactor,
+			mlScaleOrientation, mlCenter);
+		result = TRUE;
+	}
+    return result;
+}
+
+// The media reference of a reference of a workprint, by the interface that
+// it is asked for: NULL if there is none, or (in a workprint flavor, where
+// a media reference knows its class) if it is not of that interface.
+static MleMediaRef *loadMediaRef(MlMediaRef ref, const char *interfaceName)
+{
+    MleMediaRef *mediaRef = (MleMediaRef *) mlLoadMediaRef(ref, NULL);
+#if defined(MLE_DIGITAL_WORKPRINT)
+    if (mediaRef != NULL && ! mediaRef->isa(interfaceName))
+    {
+        delete mediaRef;
+        return NULL;
+    }
+#endif /* MLE_DIGITAL_WORKPRINT */
+    return mediaRef;
+}
+
+int
+Mle3dRole::setModel(MlMediaRef model)
+{ 
+    int result=FALSE;
+    
+    if (m_root)
+    {	
+		// Remove any old scene graph, then
+		// remove all kids except initial xform.
+		while (m_root->getNumChildren() > 1)
+		    m_root->removeChild(1);
+
+		// Load the new model.
+		if (model != MLE_NO_MEDIA)
+		{ 
+			Mle3dModelMediaRefInterface* geometryMedia=
+			    (Mle3dModelMediaRefInterface*)loadMediaRef(model,"Mle3dModelMediaRefInterface");
+			
+			if (geometryMedia)
+			{
+				SoNode* graph = (SoNode*)geometryMedia->read();
+				if (graph)
+				{
+					// Add the actor to the scene graph.
+					m_root->addChild(graph);
+    
+					result=TRUE;
+				}
+#ifdef MLE_REHEARSAL
+				else
+					fprintf(stderr,
+					   "MleIv3dModelCarrier::Error -- Could not read model from MediaRef %s.\n",model);
+#endif
+
+				// The media reference is not kept.
+				delete geometryMedia;
+			}
+#ifdef MLE_REHEARSAL
+			else
+			{
+			    fprintf(stderr,
+				    "MleIv3dModelCarrier::Error -- Could not read model "
+				    "from MediaRef \"%s\" for actor \"%s\".\n",
+				    model, getActor()->getName());
+			}
+#endif
+		}
+    }
+
+    return result;
+}
+
+int
+Mle3dRole::setColorMap(MlMediaRef colorMapMedia)
+{
+	int result = FALSE;
+
+    if (colorMapMedia != MLE_NO_MEDIA)
+    {
+        void *colorMap = NULL;
+        {
+			Mle3dColorMapMediaRefInterface *mediaRef = 
+              (Mle3dColorMapMediaRefInterface *)loadMediaRef(colorMapMedia,"Mle3dColorMapMediaRefInterface");
+
+            if (mediaRef && (colorMap = mediaRef->read()))
+            {
+				// Do nothing for now.
+            }
+
+            // The media reference is not kept.
+            delete mediaRef;
+        }
+            
+        if (colorMap)
+        {
+			// Do nothing.
+            result = TRUE;
+        }
+        else
+            fprintf(stderr,"MleIv3dColorMapCarrier::Warning -- Could not load color map media\n");
+    }
+
+    return result;
+}
+
+int
+Mle3dRole::setTextureMap(MlMediaRef textureMap)
+{
+	int result = FALSE;
+
+    if (textureMap != MLE_NO_MEDIA)
+    {
+        SoTexture2* texture = NULL;
+        Mle3dTextureMapMediaRefInterface* mediaRef = 
+            (Mle3dTextureMapMediaRefInterface*)loadMediaRef(textureMap,"Mle3dTextureMapMediaRefInterface");
+        if (mediaRef && (texture = (SoTexture2*)mediaRef->read()))
+        { 
+			// Do nothing now.
+        }
+
+        // The media reference is not kept.
+        delete mediaRef;
+    }
+
+   return result;
 }
 
 void*

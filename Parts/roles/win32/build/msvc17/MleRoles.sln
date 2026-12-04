@@ -4,6 +4,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.14.36202.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Mle2dImageRole", "Mle2dImageRole.vcxproj", "{FFF5400C-0F23-4781-A36A-CBA00021B96F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{81ADEFA3-178E-4862-B1DA-7B8F96298577} = {81ADEFA3-178E-4862-B1DA-7B8F96298577}
+	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Mle2dRole", "Mle2dRole.vcxproj", "{81ADEFA3-178E-4862-B1DA-7B8F96298577}"
 EndProject
@@ -14,6 +17,9 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Mle2dRole_tools", "Mle2dRole_tools.vcxproj", "{D48616F8-77F8-4F36-9B3D-273C169F4297}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Mle2dImageRole_tools", "Mle2dImageRole_tools.vcxproj", "{4D40F2AA-43D5-434D-90C6-CC98A47EA99A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{81ADEFA3-178E-4862-B1DA-7B8F96298577} = {81ADEFA3-178E-4862-B1DA-7B8F96298577}
+	EndProjectSection
 EndProject
 Project("{B7DD6F7E-DEF8-4E67-B5B7-07EF123DB6F0}") = "role_wix_package", "role_wix_package\role_wix_package.wixproj", "{6FBE9F3E-F82F-492A-8046-FC2EA39495A6}"
 EndProject

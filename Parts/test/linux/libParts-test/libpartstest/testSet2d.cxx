@@ -65,7 +65,7 @@ class TestRole2d : public Mle2dRole
     TestRole2d(MleActor *actor, const char *name) : Mle2dRole(actor), m_name(name) {}
     virtual void draw(void *) { g_drawn += m_name; }
     const char *name() const { return m_name; }
-    Mle2dRole *next() const { return m_next; }
+    Mle2dRoleInterface *next() const { return m_next; }
 
     void setBox(float x0, float y0, float x1, float y1)
     {
@@ -82,7 +82,7 @@ class TestRole2d : public Mle2dRole
 class TestSet2d : public Mle2dSet
 {
   public:
-    Mle2dRole *head() const { return m_headRole; }
+    Mle2dRoleInterface *head() const { return m_headRole; }
 };
 
 class Set2dDisplayTest : public StageTest
@@ -123,7 +123,7 @@ class Set2dDisplayTest : public StageTest
     std::string order() const
     {
         std::string names;
-        for (Mle2dRole *role = m_set->head(); role != NULL;
+        for (Mle2dRoleInterface *role = m_set->head(); role != NULL;
              role = ((TestRole2d *)role)->next())
             names += ((TestRole2d *)role)->name();
         return names;

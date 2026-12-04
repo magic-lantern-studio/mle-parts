@@ -291,6 +291,36 @@ TEST_F(Set3dDisplayTest, TheStageHasTheRootOfTheSet)
     EXPECT_EQ(m_set->getRoot()->getRefCount(), 2);
 }
 
+TEST_F(Set3dDisplayTest, ADeletedSetIsTakenOffTheStage)
+{
+    Mle3dSet *set = new Mle3dSet;
+    set->init();
+    SoSeparator *root = set->getRoot();
+    root->ref();
+    EXPECT_EQ(root->getRefCount(), 3);
+    delete set;
+    EXPECT_EQ(root->getRefCount(), 1);
+    root->unref();
+    // The other set is still on the stage.
+    EXPECT_EQ(m_set->getRoot()->getRefCount(), 2);
+}
+
+TEST_F(Set3dDisplayTest, ASetThatWasNotAddedIsDeleted)
+{
+    delete new Mle3dSet;
+    EXPECT_EQ(m_set->getRoot()->getRefCount(), 2);
+}
+
+#if defined(MLE_DIGITAL_WORKPRINT)
+// The stage and the camera carrier reach a set through its interfaces.
+TEST_F(Set3dDisplayTest, TheSetIsOfItsInterfaces)
+{
+    EXPECT_TRUE(m_set->isa("MleIv3dSetInterface"));
+    EXPECT_TRUE(m_set->isa("Mle3dSetInterface"));
+    EXPECT_TRUE(m_set->isa("MleSet"));
+}
+#endif
+
 #if defined(MLE_DIGITAL_WORKPRINT)
 TEST_F(Set3dDisplayTest, AnAspectOfZeroIsTheAspectOfTheStage)
 {

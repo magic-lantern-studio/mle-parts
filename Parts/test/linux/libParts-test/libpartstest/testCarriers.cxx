@@ -31,7 +31,7 @@
 //
 // COPYRIGHT_END
 
-// The carriers of libivroles: the transform, model, color map and texture
+// The carriers (only headers): the transform, model, color map and texture
 // map of a 3D role, and the camera of a 3D set. A media reference is loaded
 // by name from the test workprint, so the model, color map and texture map
 // are tested with media in the workprint flavors; in the runtime flavor (where

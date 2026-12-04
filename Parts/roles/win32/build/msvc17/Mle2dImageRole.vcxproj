@@ -119,7 +119,7 @@
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>mlertd.lib;Mle2dImageMediaRefd.lib;Mle2dRoled.lib;Mle2dSetd.lib;DWPd.lib;mlmathd.lib;coin4d.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mlertd.lib;Mle2dRoled.lib;DWPd.lib;mlmathd.lib;coin4d.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dImageRole\Mle2dImageRoled.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\rehearsal;$(COINDIR)\lib;$(FREEIMAGEDIR)/x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -172,7 +172,7 @@ xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\work
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>Mle2dImageMediaRefd.lib;Mle2dRoled.lib;Mle2dSetd.lib;mlertd.lib;playprintd.lib;mlmathd.lib;mlutild.lib;coin4d.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>Mle2dRoled.lib;mlertd.lib;playprintd.lib;mlmathd.lib;mlutild.lib;coin4d.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dImageRole\Mle2dImageRoled.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\runtime\cdecl;$(COINDIR)\lib;$(FREEIMAGEDIR)/x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -224,7 +224,7 @@ xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\work
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>mlert.lib;Mle2dImageMediaRef.lib;Mle2dRole.lib;Mle2dSet.lib;DWP.lib;mlmath.lib;coin4.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mlert.lib;Mle2dRole.lib;DWP.lib;mlmath.lib;coin4.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dImageRole\Mle2dImageRole.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\rehearsal;$(COINDIR)\lib;$(FREEIMAGEDIR)/x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -275,7 +275,7 @@ xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\work
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>Mle2dImageMediaRef.lib;Mle2dRole.lib;Mle2dSet.lib;mlert.lib;playprint.lib;mlmath.lib;mlutil.lib;coin4.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>Mle2dRole.lib;mlert.lib;playprint.lib;mlmath.lib;mlutil.lib;coin4.lib;FreeImage.lib;odbc32.lib;odbccp32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dImageRole\Mle2dImageRole.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\runtime\cdecl;$(COINDIR)\lib;$(FREEIMAGEDIR)/x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>

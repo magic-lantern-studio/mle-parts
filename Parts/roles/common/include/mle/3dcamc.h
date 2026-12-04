@@ -48,18 +48,21 @@
 #include "math/vector.h"
 #include "math/rotation.h"
 
-#include "mle/Mle3dCameraCarrier.h"
-
-class MleSet;
+#include "mle/Mle3dSetInterface.h"
 
 /**
  * @brief A camera interface to a Set.
  *
  * This class defines an interface used to modify the camera on a
- * Mle3dSet.  It is not strictly an object, merely a name scoping
+ * 3D set.  It is not strictly an object, merely a name scoping
  * mechanism for functions.
+ *
+ * The carrier is only a header: it forwards to the 3D set through
+ * Mle3dSetInterface, so that a part that uses it needs no library of the
+ * sets. For no set and, in a workprint flavor, for a set that is not a 3D
+ * set, a set function returns -1 and a get function zero.
  */
-class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
+class Mle3dCameraCarrier
 {
   public:
 
@@ -72,11 +75,21 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	// setPosition() requests the Set to move the camera to the
 	//   indicated point.  Zero is returned if the operation was
 	//   successful.
-	static int setPosition(MleSet *set,const MlVector3 *position);
+	static int setPosition(MleSet *set,const MlVector3 *position)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraPosition(position) : -1;
+	}
 
 	// getPosition() retrieves the current camera position from
 	//   the Set.
-	static MlVector3 getPosition(MleSet *set);
+	static MlVector3 getPosition(MleSet *set)
+	{
+		MlVector3 position(ML_SCALAR_ZERO,ML_SCALAR_ZERO,ML_SCALAR_ZERO);
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		if (s) s->getCameraPosition(&position);
+		return position;
+	}
 
 	// orientation
 
@@ -85,13 +98,23 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	//   as a rotation from the default orientation, which is
 	//   pointing in the -Z direction with Y up.  Zero is returned
 	//   if the operation is successful.
-	static int setOrientation(MleSet *set,const MlRotation *orientation);
+	static int setOrientation(MleSet *set,const MlRotation *orientation)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraOrientation(orientation) : -1;
+	}
 
 	// getOrientation() retrieves the current camera orientation
 	//   from the Set.  The orientation is returned as a rotation
 	//   from the default orientation, which is pointing in the -Z
 	//   direction with Y up.
-	static MlRotation getOrientation(MleSet *set);
+	static MlRotation getOrientation(MleSet *set)
+	{
+		MlRotation orientation(ML_SCALAR_ZERO,ML_SCALAR_ZERO,ML_SCALAR_ZERO,ML_SCALAR_ONE);
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		if (s) s->getCameraOrientation(&orientation);
+		return orientation;
+	}
 
 	// clipping
 
@@ -103,7 +126,11 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	//   plane value.  The allowed ratio of far clipping plane to
 	//   near clipping plane will be limited by the z buffer resolution
 	//   of the graphics system (if it is a depth buffer implementation).
-	static int setNearClipping(MleSet *set,MlScalar clipping);
+	static int setNearClipping(MleSet *set,MlScalar clipping)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraNearClipping(clipping) : -1;
+	}
 
 	// setFarClipping() requests the Set to change the location
 	//   of the far clipping plane of the camera.  Zero is returned
@@ -113,15 +140,27 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	//   The allowed ratio of far clipping plane to near clipping
 	//   plane will be limited by the z buffer resolution of the
 	//   graphics system (if it is a depth buffer implementation).
-	static int setFarClipping(MleSet *set,MlScalar clipping);
+	static int setFarClipping(MleSet *set,MlScalar clipping)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraFarClipping(clipping) : -1;
+	}
 
 	// getNearClipping() retrieves the current near clipping plane
 	//   distance.
-	static MlScalar getNearClipping(MleSet *set);
+	static MlScalar getNearClipping(MleSet *set)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->getCameraNearClipping() : ML_SCALAR_ZERO;
+	}
 
 	// getFarClipping() retrieves the current far clipping plane
 	//   distance.
-	static MlScalar getFarClipping(MleSet *set);
+	static MlScalar getFarClipping(MleSet *set)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->getCameraFarClipping() : ML_SCALAR_ZERO;
+	}
 
 	// aspect ratio
 
@@ -131,10 +170,18 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	//
 	//   Setting an aspect ratio of zero has a special meaning, which
 	//   is to take the aspect from the set shape.
-	static int setAspectRatio(MleSet *set,MlScalar aspectRatio);
+	static int setAspectRatio(MleSet *set,MlScalar aspectRatio)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraAspect(aspectRatio) : -1;
+	}
 
 	// getAspectRatio() retrieves the current camera aspect ratio.
-	static MlScalar getAspectRatio(MleSet *set);
+	static MlScalar getAspectRatio(MleSet *set)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->getCameraAspect() : ML_SCALAR_ZERO;
+	}
 
 	// field of view (for perspective cameras)
 
@@ -145,12 +192,20 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	//   angle will be derived from the height angle and the
 	//   aspect ratio.  Zero is returned if the operation is
 	//   successful.
-	static int setPerspectiveFieldOfView(MleSet *set,MlScalar fov);
+	static int setPerspectiveFieldOfView(MleSet *set,MlScalar fov)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraPerspectiveFieldOfView(fov) : -1;
+	}
 
 	// getPerspectiveFieldOfView() retrieves the current field
 	//   of view.  If the Set camera is not a perspective camera
 	//   with a field of view, zero is returned.
-	static MlScalar getPerspectiveFieldOfView(MleSet *set);
+	static MlScalar getPerspectiveFieldOfView(MleSet *set)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->getCameraPerspectiveFieldOfView() : ML_SCALAR_ZERO;
+	}
 
 	// height (for orthographic cameras)
 
@@ -160,12 +215,20 @@ class MLE_3DCAMERACARRIER_API Mle3dCameraCarrier
 	//   view width will be derived from the view height and the
 	//   aspect ratio.  Zero is returned if the operation is
 	//   successful.
-	static int setOrthographicViewHeight(MleSet *set,MlScalar fov);
+	static int setOrthographicViewHeight(MleSet *set,MlScalar fov)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->setCameraOrthographicViewHeight(fov) : -1;
+	}
 
 	// getOrthographicViewHeight() retrieves the current view
 	//   height.  If the set camera is not an orthographic camera
 	//   with a view height, zero is returned.
-	static MlScalar getOrthographicViewHeight(MleSet *set);
+	static MlScalar getOrthographicViewHeight(MleSet *set)
+	{
+		Mle3dSetInterface *s = Mle3dSetInterface::of(set);
+		return s ? s->getCameraOrthographicViewHeight() : ML_SCALAR_ZERO;
+	}
 };
 
 #endif /* __MLE_3DCAMERACARRIER_H_ */

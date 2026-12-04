@@ -133,7 +133,8 @@
 #include "mle/MleEventDispatcher.h"
 #endif
 #include "mle/MleStageFuncs.h"
-#include "mle/2drole.h"
+#include "mle/Mle2dRoleInterface.h"
+#include "mle/Mle2dSetInterface.h"
 
 #if defined(MLE_REHEARSAL)
 #include "Snapper.h"
@@ -145,9 +146,8 @@
 #endif /* MLE_REHEARSAL */
 
 #include "mle/ivstage.h"
-#include "mle/iv3dset.h"
-#include "mle/iv2dset.h"
-#include "mle/MleIv3dRole.h"
+#include "mle/MleIv3dSetInterface.h"
+#include "mle/MleIv3dRoleInterface.h"
 
 // Defining this to be non-zero causes the GridGraph scene graph to
 // be read from "grid.iv" in the current directory, rather from
@@ -162,7 +162,7 @@
 #endif
 
 
-MLE_STAGE_SOURCE(MleIvStage,MleStage);
+MLE_STAGE_SOURCE(MleIvStage,MleIvStageInterface);
 
 #if defined(__linux__) || defined(__APPLE__)
 #if defined(MLE_SOQT)
@@ -828,24 +828,29 @@ MleIvStage::addSet(void (*render)(MleSet *),MleSet *set)
     MLE_ASSERT(set);
 
     MleIvStage::SetInfo *finfo = new MleIvStage::SetInfo;
+    finfo->set = set;
+    finfo->node = NULL;
 
-    if (set->isa("Mle3dSet")) {
-        m_sets->addChild(Mle3dSet::cast(set)->getRoot());
+    if (set->isa("MleIv3dSetInterface")) {
+        finfo->node = MleIv3dSetInterface::cast(set)->getRoot();
+        m_sets->addChild(finfo->node);
 
         finfo->func = NULL;
-        finfo->set = set;
     }
-    else if(set->isa("Mle2dSet")) {
+    else if(set->isa("Mle2dSetInterface")) {
         // Create a new callback node.
         SoCallback *callback = new SoCallback;
+        finfo->node = callback;
         m_sets->addChild(callback);
 
         finfo->func = render;
-        finfo->set = set;
 
         // Set the callback.
         callback->setCallback(setCB,finfo);
     }
+
+    // Keep the set, so that it can be removed.
+    m_setInfos.append(finfo);
 
 #if defined(MLE_REHEARSAL)
     // Reset snapping each time a set is added.
@@ -863,6 +868,52 @@ MleIvStage::addSet(void (*render)(MleSet *),MleSet *set)
 #endif /* MLE_REHEARSAL */
 
     return NULL;
+}
+
+// This removes a set from the stage.
+void
+MleIvStage::removeSet(MleSet *set)
+{
+    // Find the set; a set that was not added has nothing to remove.
+    int index;
+    for (index = 0; index < m_setInfos.getLength(); index++)
+        if (((MleIvStage::SetInfo *) m_setInfos[index])->set == set)
+            break;
+    if (index == m_setInfos.getLength())
+        return;
+    MleIvStage::SetInfo *finfo = (MleIvStage::SetInfo *) m_setInfos[index];
+    m_setInfos.remove(index);
+
+    // Take its node out of the scene graph.
+    if (finfo->node != NULL)
+    {
+        int child = m_sets->findChild(finfo->node);
+        if (child >= 0)
+            m_sets->removeChild(child);
+    }
+
+#if defined(MLE_REHEARSAL)
+    // Take it out of the drawing order.
+    for (MleIvStage::SetDrawOrder *order = m_setDrawOrder; order; order = order->next)
+    {
+        if (order->setInfo == finfo)
+        {
+            if (order->prev)
+                order->prev->next = order->next;
+            else
+                m_setDrawOrder = order->next;
+            if (order->next)
+                order->next->prev = order->prev;
+            delete order;
+            break;
+        }
+    }
+    // It is no longer the active set.
+    if (m_activeSet == set)
+        m_activeSet = NULL;
+#endif /* MLE_REHEARSAL */
+
+    delete finfo;
 }
 
 // This is the set callback.
@@ -888,8 +939,8 @@ MleIvStage::setCB(void *data,SoAction *action)
         // Only return the bounding box for the active set.
         //   This is used for camera adjustment, so it is only
         //   applicable for the set that the viewer is attached to.
-        if (finfo->set->isa("Mle2dSet")) {
-            Mle2dSet *set = Mle2dSet::cast(finfo->set);
+        if (finfo->set->isa("Mle2dSetInterface")) {
+            Mle2dSetInterface *set = Mle2dSetInterface::cast(finfo->set);
 
             //
             // Get The bounding box.
@@ -1289,12 +1340,12 @@ MleIvStage::activateManipulator(MleActor *actor,int invokeCallback)
         m_root->deselectAll();
         setActiveRole(m_activeSet, NULL, invokeCallback);
 
-        if (role->m_set->isa("Mle3dSet"))
+        if (role->m_set->isa("MleIv3dSetInterface"))
         {
-            m_root->select(Mle3dRole::cast(role)->getRoot());
+            m_root->select(MleIv3dRoleInterface::cast(role)->getRoot());
             setActiveRole(role->m_set, role, invokeCallback);
         }
-        else if (role->m_set->isa("Mle2dSet"))
+        else if (role->m_set->isa("Mle2dSetInterface"))
             setActiveRole(role->m_set, role, invokeCallback);
 
         enableSelectionCallbacks(1);
@@ -1751,7 +1802,7 @@ MleIvStage::setEditing(int mode)
                 (SoCamera *)m_orthoCamera : (SoCamera *)m_perspectCamera);
 
             // Touch the sets separator to invalidate bounding box cache.
-            if (m_activeSet && m_activeSet->isa("Mle2dSet"))
+            if (m_activeSet && m_activeSet->isa("Mle2dSetInterface"))
                 m_sets->touch();
 
             // Set picking mode.
@@ -1771,7 +1822,7 @@ MleIvStage::setEditing(int mode)
                 (SoCamera *)m_orthoCamera : (SoCamera *)m_perspectCamera);
 
             // Touch the sets separator to invalidate bounding box cache.
-            if (m_activeSet && m_activeSet->isa("Mle2dSet"))
+            if (m_activeSet && m_activeSet->isa("Mle2dSetInterface"))
                 m_sets->touch();
 
             // Set viewing mode.
@@ -1875,10 +1926,10 @@ MleIvStage::setActiveRole(MleSet *set,MleRole *role,int cbFlag)
         // Make sure the camera points to this set.
         setActiveSet(set);
 
-        if ( m_activeRole->isa("Mle3dRole") )
+        if ( m_activeRole->isa("MleIv3dRoleInterface") )
         {
-            Mle3dRole *ivd =
-                Mle3dRole::cast(m_activeRole);
+            MleIv3dRoleInterface *ivd =
+                MleIv3dRoleInterface::cast(m_activeRole);
 
             // Find out what the actor thinks the transform is.
             MleActor *actor = m_activeRole->getActor();
@@ -1953,7 +2004,7 @@ MleIvStage::setActiveRole(MleSet *set,MleRole *role,int cbFlag)
             // Sync the manip and the geometry.
             SoPath *path = m_root->getPath(0);
             MLE_ASSERT(path);
-            while ( Mle3dRole::g_pickRegistry.find(
+            while ( MleRole::g_pickRegistry.find(
                     path->getTail()) == NULL )
             {
                 MLE_ASSERT(path->getLength() > 0);
@@ -1995,9 +2046,9 @@ MleIvStage::setActiveRole(MleSet *set,MleRole *role,int cbFlag)
                       mlFloatToScalar(translation[2]));
             setPointOfInterest(poi);
         }
-        else if (m_activeRole->isa("Mle2dRole"))
+        else if (m_activeRole->isa("Mle2dRoleInterface"))
         {
-            Mle2dRole *ivd = Mle2dRole::cast(m_activeRole);
+            Mle2dRoleInterface *ivd = Mle2dRoleInterface::cast(m_activeRole);
 
             // Turn on the manip.
             int tMIdx = m_manipSwitch->findChild(m_transManip);
@@ -2067,7 +2118,7 @@ MleIvStage::setActiveSet(MleSet *set)
     if ( m_activeSet == NULL )
         return;
 
-    if ( m_activeSet->isa("Mle3dSet") )
+    if ( m_activeSet->isa("MleIv3dSetInterface") )
     {
         // ToDo: The way this should really work is to use the
         //   camera API on the set.  It's not done here
@@ -2085,7 +2136,7 @@ MleIvStage::setActiveSet(MleSet *set)
 
         // Sync the cameras.
         SoCamera *fcamera =
-            Mle3dSet::cast(m_activeSet)->getCamera();
+            MleIv3dSetInterface::cast(m_activeSet)->getCamera();
         if ( fcamera->isOfType(SoPerspectiveCamera::getClassTypeId()) )
         {
             // Set the switch to perspective.
@@ -2111,7 +2162,7 @@ MleIvStage::setActiveSet(MleSet *set)
         if ( sensorNode )
             m_cameraSensor->attach(sensorNode);
     }
-    else if (m_activeSet->isa("Mle2dSet")) {
+    else if (m_activeSet->isa("Mle2dSetInterface")) {
         // Use the orthographic camera.
         int oCIdx = m_cameraSwitch->findChild(m_orthoCamera);
         m_cameraSwitch->whichChild.setValue(oCIdx);
@@ -2258,10 +2309,10 @@ MleIvStage::eventCallbackProc(SoEventCallback *callback)
         set = setOrder->setInfo->set;
 
         // Switch on the set type.
-        if (set->isa("Mle3dSet"))
+        if (set->isa("MleIv3dSetInterface"))
         {
             // Get the path for the node picked.
-            SoPath *path = Mle3dSet::cast(set)->getPickPath(position);
+            SoPath *path = MleIv3dSetInterface::cast(set)->getPickPath(position);
 
             // Make sure the selection is not on the dragger itself.
             if (path && path->getTail() != m_manip)
@@ -2272,7 +2323,7 @@ MleIvStage::eventCallbackProc(SoEventCallback *callback)
                 {
                     // Look in the dictionary to find a role.
                     role = (MleRole *)
-                           Mle3dRole::g_pickRegistry.find(
+                           MleRole::g_pickRegistry.find(
                                path->getNodeFromTail(i));
 
                     // Stop if we find one.
@@ -2283,7 +2334,7 @@ MleIvStage::eventCallbackProc(SoEventCallback *callback)
                 if (role)
                 {
                     // Select the role.
-                    m_root->select(Mle3dRole::cast(role)->
+                    m_root->select(MleIv3dRoleInterface::cast(role)->
                              getRoot());
                     setActiveRole(set, role);
 
@@ -2293,9 +2344,9 @@ MleIvStage::eventCallbackProc(SoEventCallback *callback)
                 }
             }
         }
-        else if(set->isa("Mle2dSet")) {
+        else if(set->isa("Mle2dSetInterface")) {
             // Select the role if any.
-            role = Mle2dSet::cast(set)->pickRole(
+            role = Mle2dSetInterface::cast(set)->pickRole(
                    position[0], position[1]);
             if (role) {
                 setActiveRole(set, role);
@@ -2337,9 +2388,9 @@ MleIvStage::draggerCB(MleIvStage *stage, SoDragger *dragger)
 {
     MLE_ASSERT(stage->m_activeRole);
 
-    if (stage->m_activeRole->isa("Mle3dRole"))
+    if (stage->m_activeRole->isa("MleIv3dRoleInterface"))
         stage->draggerCallback(TRUE);
-    else if(stage->m_activeRole->isa("Mle2dRole"))
+    else if(stage->m_activeRole->isa("Mle2dRoleInterface"))
         stage->transDraggerCallback(TRUE);
 }
 
@@ -2428,7 +2479,7 @@ MleIvStage::transDraggerCallback(MlBoolean generateCallback)
     SbVec3f pos = m_transManip->translation.getValue();
 
     // Get the role bounding box for offset calculation.
-    Mle2dRole *role = (Mle2dRole *) (actor->getRole());
+    Mle2dRoleInterface *role = Mle2dRoleInterface::cast(actor->getRole());
     MlScalar min[2], max[2];
     role->getBounds(min, max);
     MLE_ASSERT(min[0] <= max[0]);
@@ -2549,12 +2600,12 @@ MleIvStage::cameraCB(MleIvStage *stage,SoNodeSensor *)
     if ( stage->m_activeSet == NULL )
         return;
     
-    if ( stage->m_activeSet->isa("Mle3dSet") )
+    if ( stage->m_activeSet->isa("MleIv3dSetInterface") )
     {
         // XXX we should do this by calling the camera API on the
         //   set, but it isn't fully implemented yet
         SoCamera *fcamera = 
-            Mle3dSet::cast(stage->m_activeSet)->getCamera();
+            MleIv3dSetInterface::cast(stage->m_activeSet)->getCamera();
         
         if ( fcamera->isOfType(SoPerspectiveCamera::getClassTypeId()) )
             fcamera->copyFieldValues(stage->m_perspectCamera);
@@ -2591,7 +2642,7 @@ MleIvStage::selectCB(MleIvStage *stage,SoPath *path)
     for ( int i = 0; i < path->getLength(); i++ )
     {
         // Look in the dictionary to find a role.
-        role = (MleRole *)Mle3dRole::g_pickRegistry.find(
+        role = (MleRole *)MleRole::g_pickRegistry.find(
             path->getNodeFromTail(i));
         
         // Stop if we find one.
@@ -2877,13 +2928,13 @@ MleIvStage::pushSet(MleSet *f)
         // Push the set one layer down.
         setNode = m_sets->getChild(index);
         MLE_ASSERT(setNode);
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(NULL, NULL);
         setNode->ref();
         m_sets->removeChild(index);
         m_sets->insertChild(setNode, index - 1);
         setNode->unref();
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(setCB,
                                 setData->setInfo);
 
@@ -2932,13 +2983,13 @@ MleIvStage::pushSetToBottom(MleSet *f)
         // Push the set to the bottom.
         setNode = m_sets->getChild(index);
         MLE_ASSERT(setNode);
-        if(f->isa("Mle2dSet"))
+        if(f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(NULL, NULL);
         setNode->ref();
         m_sets->removeChild(index);
         m_sets->insertChild(setNode, 0);
         setNode->unref();
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(setCB,
                                 setData->setInfo);
 
@@ -2988,13 +3039,13 @@ MleIvStage::popSet(MleSet *f)
         // Pop the set one layer up.
         setNode = m_sets->getChild(index);
         MLE_ASSERT(setNode);
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(NULL, NULL);
         setNode->ref();
         m_sets->removeChild(index);
         m_sets->insertChild(setNode, index + 1);
         setNode->unref();
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(setCB,
                                 setData->setInfo);
 
@@ -3044,13 +3095,13 @@ MleIvStage::popSetToTop(MleSet *f)
         // Pop the set to the top.
         setNode = m_sets->getChild(index);
         MLE_ASSERT(setNode);
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(NULL, NULL);
         setNode->ref();
         m_sets->removeChild(index);
         m_sets->insertChild(setNode, topIndex);
         setNode->unref();
-        if (f->isa("Mle2dSet"))
+        if (f->isa("Mle2dSetInterface"))
             ((SoCallback *) setNode)->setCallback(setCB,
                                 setData->setInfo);
 
@@ -3249,9 +3300,9 @@ MleIvStage::nudge(int direction, int numPixels)
     // After nudging manip, the object itself needs to move
     // --don't notify client because they ordered the nudge
     startDraggerCallback(FALSE);
-    if (m_activeRole->isa("Mle3dRole"))
+    if (m_activeRole->isa("MleIv3dRoleInterface"))
         draggerCallback(TRUE);
-    else if (m_activeRole->isa("Mle2dRole"))
+    else if (m_activeRole->isa("Mle2dRoleInterface"))
         transDraggerCallback(TRUE);
     finishDraggerCallback(FALSE);
 }

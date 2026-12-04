@@ -51,7 +51,7 @@
 #include "math/vector.h"
 
 // Include Magic Lantern Role header files.
-#include "mle/2drole.h"
+#include "mle/Mle2dImgRoleInterface.h"
 #include "mle/Mle2dImageRole.h"
 
 // Declare external classes.
@@ -61,7 +61,7 @@ class MleActor;
 /**
  * This class defines a Role for displaying 2D images.
  */
-class MLE_2DIMAGEROLE_API Mle2dImgRole : public Mle2dRole 
+class MLE_2DIMAGEROLE_API Mle2dImgRole : public Mle2dImgRoleInterface
 {
 
     MLE_ROLE_HEADER(Mle2dImgRole);
@@ -74,17 +74,17 @@ class MLE_2DIMAGEROLE_API Mle2dImgRole : public Mle2dRole
 
     // Update the position where the image is drawn.  The position is
     // in screen coordinate and lower left is the image origin.
-    void screenLocation(MlVector2 &pos);
+    virtual void screenLocation(MlVector2 &pos);
 
     // This will read in a single pixelmap image.  It can also be used to
     // read in a different pixelmap image during runtime.
-    void load(MlMediaRef img);
+    virtual void load(MlMediaRef img);
 
-    void load(MleMediaRef *img);
+    virtual void load(MleMediaRef *img);
 
     // The display of the image can be toggle on (with TRUE) or off
     // (with FALSE).
-    void display(int state);
+    virtual void display(int state);
 
     // The render() function of the 2D Set calls this function to update
     // this role every cycle.

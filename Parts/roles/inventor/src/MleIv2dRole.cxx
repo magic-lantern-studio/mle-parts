@@ -44,17 +44,14 @@
 #include "mle/mlTypes.h"
 #include "mle/mlMalloc.h"
 
-// Include Inventor Player header files.
-#include "mle/iv2dset.h"
-
 // Include Magic Lantern parts header files.
 #include "mle/2drole.h"
 
-MLE_ROLE_ABSTRACT_SOURCE(Mle2dRole, MleRole);
+MLE_ROLE_ABSTRACT_SOURCE(Mle2dRole, Mle2dRoleInterface);
 
 
 Mle2dRole::Mle2dRole(MleActor *actor)
- : MleRole(actor), m_prev(NULL), m_next(NULL)
+ : Mle2dRoleInterface(actor)
 {
     m_bBoxMin[0] = ML_SCALAR_ZERO;
     m_bBoxMin[1] = ML_SCALAR_ZERO;
@@ -68,7 +65,7 @@ Mle2dRole::~Mle2dRole(void)
     // Call set to detach itself from the set link list. A role that was
     // made when there was no current set is not in one.
     if (m_set != NULL)
-        Mle2dSet::cast(m_set)->detach(this);
+        m_set->detach(this);
 }
 
 

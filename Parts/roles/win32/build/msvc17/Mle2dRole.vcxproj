@@ -118,7 +118,7 @@
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>mlert.lib;Mle2dSet.lib;DWP.lib;mlmath.lib;coin4.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mlert.lib;DWP.lib;mlmath.lib;coin4.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dRole\Mle2dRole.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\rehearsal;$(COINDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -131,7 +131,9 @@
     </Bscmake>
     <PostBuildEvent>
       <Message>Install DLL</Message>
-      <Command>mkdir $(MLE_ROOT)\lib64\rehearsal
+      <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
+xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
+mkdir $(MLE_ROOT)\lib64\rehearsal
 copy x64\Release\Mle2dRole\Mle2dRole.lib $(MLE_ROOT)\lib64\rehearsal\Mle2dRole.lib
 mkdir $(MLE_ROOT)\bin64\rehearsal
 copy x64\Release\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRole.dll
@@ -167,7 +169,7 @@ copy x64\Release\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRole.d
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>Mle2dSet.lib;mlert.lib;mlmath.lib;mlutil.lib;coin4.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mlert.lib;mlmath.lib;mlutil.lib;coin4.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dRole\Mle2dRole.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\runtime\cdecl;$(COINDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -180,7 +182,9 @@ copy x64\Release\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRole.d
     </Bscmake>
     <PostBuildEvent>
       <Message>Install DLL</Message>
-      <Command>mkdir $(MLE_ROOT)\lib64\runtime\cdecl
+      <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
+xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
+mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle2dRole\Mle2dRole.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dRole.lib
 mkdir $(MLE_ROOT)\bin64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dRole.dll
@@ -215,7 +219,7 @@ copy x64\ReleaseRuntime\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\runtime\cdecl\
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>mlertd.lib;Mle2dSetd.lib;DWPd.lib;mlmathd.lib;coin4d.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mlertd.lib;DWPd.lib;mlmathd.lib;coin4d.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dRole\Mle2dRoled.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\rehearsal;$(COINDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -229,7 +233,9 @@ copy x64\ReleaseRuntime\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\runtime\cdecl\
     </Bscmake>
     <PostBuildEvent>
       <Message>Install DLL</Message>
-      <Command>mkdir $(MLE_ROOT)\lib64\rehearsal
+      <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
+xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
+mkdir $(MLE_ROOT)\lib64\rehearsal
 copy x64\Debug\Mle2dRole\Mle2dRoled.lib $(MLE_ROOT)\lib64\rehearsal\Mle2dRoled.lib
 mkdir $(MLE_ROOT)\bin64\rehearsal
 copy x64\Debug\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRoled.dll
@@ -264,7 +270,7 @@ copy x64\Debug\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRoled.d
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>mlertd.lib;Mle2dSetd.lib;playprintd.lib;mlmathd.lib;mlutild.lib;coin4d.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>mlertd.lib;playprintd.lib;mlmathd.lib;mlutild.lib;coin4d.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(Platform)\$(Configuration)\Mle2dRole\Mle2dRoled.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(MLE_ROOT)\lib64\runtime\cdecl;$(COINDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
@@ -278,7 +284,9 @@ copy x64\Debug\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRoled.d
     </Bscmake>
     <PostBuildEvent>
       <Message>Install DLL</Message>
-      <Command>mkdir $(MLE_ROOT)\lib64\runtime\cdecl
+      <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
+xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
+mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\DebugRuntime\Mle2dRole\Mle2dRoled.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dRoled.lib
 mkdir $(MLE_ROOT)\bin64\runtime\cdecl
 copy x64\DebugRuntime\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dRoled.dll

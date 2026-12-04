@@ -45,12 +45,12 @@
 #include "mle/mlMalloc.h"
 #include "mle/mlAssert.h"
 
-#include "mle/2drole.h"
+#include "mle/Mle2dRoleInterface.h"
+#include "mle/MleStage.h"
 #include "mle/iv2dset.h"
-#include "mle/ivstage.h"
 
 
-MLE_SET_SOURCE(Mle2dSet, MleSet);
+MLE_SET_SOURCE(Mle2dSet, Mle2dSetInterface);
 
 
 // initClass registers the class in a workprint flavor (rehearsal and inventor),
@@ -71,8 +71,6 @@ Mle2dSet::initClass(void)
 
 Mle2dSet::Mle2dSet(void)
 {
-    MleIvStage *stage;
-    MleSchedulerItem *id;
 
     // Initialize default property values.
     position.setValue(ML_SCALAR(0), ML_SCALAR(0));
@@ -87,13 +85,17 @@ Mle2dSet::Mle2dSet(void)
     // No render() function is passed to the scheduler for periodic set
     // rendering.
     //
-    stage = MleIvStage::cast(MleStage::g_theStage);
-    id = stage->addSet((void (*)(MleSet *)) render, this);
+    if (MleStage::g_theStage != NULL)
+        MleStage::g_theStage->addSet((void (*)(MleSet *)) render, this);
 }
 
 
 Mle2dSet::~Mle2dSet(void)
 {
+    // The stage must not keep a deleted set.
+    if (MleStage::g_theStage != NULL)
+        MleStage::g_theStage->removeSet(this);
+
     //
     // Delete all attached roles.  The destructor of each 2D role will
     // call this set's detach() function and update the m_headRole pointer.
@@ -114,15 +116,15 @@ Mle2dSet::init()
 void
 Mle2dSet::attach(MleRole *curR, MleRole *newR)
 {
-    Mle2dRole *curRole, *newRole;
+    Mle2dRoleInterface *curRole, *newRole;
 
     MLE_ASSERT(newR);
-    newRole = Mle2dRole::cast(newR);
+    newRole = Mle2dRoleInterface::cast(newR);
 
     if (curR)
 	{
 		// Attach after "curRole" role..
-		curRole = Mle2dRole::cast(curR);
+		curRole = Mle2dRoleInterface::cast(curR);
 
 		newRole->m_next = curRole->m_next;
 		newRole->m_prev = curRole;
@@ -154,10 +156,10 @@ Mle2dSet::attach(MleRole *curR, MleRole *newR)
 void
 Mle2dSet::detach(MleRole *curRole)
 {
-    Mle2dRole *role;
+    Mle2dRoleInterface *role;
 
     MLE_ASSERT(curRole);
-    role = Mle2dRole::cast(curRole);
+    role = Mle2dRoleInterface::cast(curRole);
 
     // A role that is not in the list (never attached, or detached
     // already) has nothing to detach.
@@ -184,10 +186,9 @@ void
 Mle2dSet::render(MleSet *s)
 {
     Mle2dSet *set = Mle2dSet::cast(s);
-    MleIvStage *stage = MleIvStage::cast(MleStage::g_theStage);
 
     // Process all 2D roles attached to this set.
-    Mle2dRole *nextRole = set->m_headRole;
+    Mle2dRoleInterface *nextRole = set->m_headRole;
 
     while(nextRole != NULL)
 	{
@@ -242,7 +243,7 @@ Mle2dSet::getBounds(MlScalar min[3], MlScalar max[3])
 MleRole *
 Mle2dSet::pickRole(int x, int y)
 {
-    Mle2dRole *curRole;
+    Mle2dRoleInterface *curRole;
     MlScalar min[2], max[2];
 
     if (! m_headRole)
@@ -270,13 +271,13 @@ int
 Mle2dSet::pushActor(MleActor *actor)
 {
     MleRole *tmpRole;
-    Mle2dRole *role, *prevRole;
+    Mle2dRoleInterface *role, *prevRole;
     int retStat;
 
     MLE_ASSERT(actor);
     tmpRole = actor->getRole();
     MLE_ASSERT(tmpRole);
-    role = Mle2dRole::cast(tmpRole);
+    role = Mle2dRoleInterface::cast(tmpRole);
 
     if (role == m_headRole)
 		//
@@ -316,13 +317,13 @@ int
 Mle2dSet::pushActorToBottom(MleActor *actor)
 {
     MleRole *tmpRole;
-    Mle2dRole *role;
+    Mle2dRoleInterface *role;
     int retStat;
 
     MLE_ASSERT(actor);
     tmpRole = actor->getRole();
     MLE_ASSERT(tmpRole);
-    role = Mle2dRole::cast(tmpRole);
+    role = Mle2dRoleInterface::cast(tmpRole);
 
     if (role == m_headRole)
 		//
@@ -351,13 +352,13 @@ int
 Mle2dSet::popActor(MleActor *actor)
 {
     MleRole *tmpRole;
-    Mle2dRole *role, *nextRole;
+    Mle2dRoleInterface *role, *nextRole;
     int retStat;
 
     MLE_ASSERT(actor);
     tmpRole = actor->getRole();
     MLE_ASSERT(tmpRole);
-    role = Mle2dRole::cast(tmpRole);
+    role = Mle2dRoleInterface::cast(tmpRole);
 
     if (! role->m_next)
 		// The role is already at the top layer.
@@ -380,13 +381,13 @@ int
 Mle2dSet::popActorToTop(MleActor *actor)
 {
     MleRole *tmpRole;
-    Mle2dRole *role, *nextRole;
+    Mle2dRoleInterface *role, *nextRole;
     int retStat;
 
     MLE_ASSERT(actor);
     tmpRole = actor->getRole();
     MLE_ASSERT(tmpRole);
-    role = Mle2dRole::cast(tmpRole);
+    role = Mle2dRoleInterface::cast(tmpRole);
 
     if (! role->m_next)
 		// The role is already at the top layer.

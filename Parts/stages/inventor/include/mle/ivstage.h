@@ -47,6 +47,7 @@
 
 // Include Inventor header files.
 #include <Inventor/SbLinear.h>
+#include <Inventor/lists/SbPList.h>
 #if defined(_WINDOWS)
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -74,6 +75,7 @@
 #include "math/vector.h"
 
 #include "mle/MleIvStage.h"
+#include "mle/MleIvStageInterface.h"
 
 #if defined(MLE_REHEARSAL)
 #if defined(__linux__) || defined(__APPLE__)
@@ -135,7 +137,7 @@ class Nudger;
 #endif /* MLE_SOQT */
 
 
-class MLE_IVSTAGE_API MleIvStage : public MleStage
+class MLE_IVSTAGE_API MleIvStage : public MleIvStageInterface
 {
     MLE_STAGE_HEADER(MleIvStage);
 
@@ -345,12 +347,21 @@ class MLE_IVSTAGE_API MleIvStage : public MleStage
     virtual MleSchedulerItem *addSet(void (*render)(MleSet *),MleSet *set);
 
     /**
+     * @brief Remove a Set from the stage, as it is deleted.
+     *
+     * @param set A pointer to the Set to remove.
+     */
+    virtual void removeSet(MleSet *set);
+
+#if defined(MLE_REHEARSAL)
+    /**
      * @brief Called by a Set when it's camera moves.
      *
      * @param set The associated Set.
      * @param camera The Inventor camera.
      */
-    void setCameraMoved(MleSet *set, SoCamera *camera);
+    virtual void setCameraMoved(MleSet *set, SoCamera *camera);
+#endif /* MLE_REHEARSAL */
 
 #ifdef MLE_SOQT
     /**
@@ -435,7 +446,11 @@ class MLE_IVSTAGE_API MleIvStage : public MleStage
     typedef struct _SetInfo {
         void (*func)(MleSet *);
         MleSet *set;
+        SoNode *node; // The node of the set under m_sets.
     } SetInfo;
+
+    // The SetInfo of each set that was added.
+    SbPList m_setInfos;
 
 #if defined(__linux__) || defined(__APPLE__)
 #if defined(MLE_SOQT)
