@@ -241,7 +241,7 @@ xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\work
 copy x64\Release\Mle2dImageRole\Mle2dImageRole.lib $(MLE_ROOT)\lib64\rehearsal\Mle2dImageRole.lib
 mkdir $(MLE_ROOT)\bin64\rehearsal
 copy x64\Release\Mle2dImageRole\Mle2dImageRole.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dImageRole.dll
-mkdir $(MLE_HOME)\include\Parts\roles\workprints
+mkdir $(MLE_ROOT)\include\Parts\roles\workprints
 xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\workprints
 </Command>
     </PostBuildEvent>
@@ -292,7 +292,7 @@ xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\work
 copy x64\ReleaseRuntime\Mle2dImageRole\Mle2dImageRole.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dImageRole.lib
 mkdir $(MLE_ROOT)\bin64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle2dImageRole\Mle2dImageRole.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dImageRole.dll
-mkdir $(MLE_HOME)\include\Parts\roles\workprints
+mkdir $(MLE_ROOT)\include\Parts\roles\workprints
 xcopy /y ..\..\..\workprints\Mle2dImgRole.* $(MLE_ROOT)\include\Parts\roles\workprints
 </Command>
     </PostBuildEvent>
