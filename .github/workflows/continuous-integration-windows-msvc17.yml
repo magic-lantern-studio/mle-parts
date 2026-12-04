@@ -1,0 +1,351 @@
+name: Continuous Integration Build (Windows, Visual Studio 2022)
+
+# Build the Windows parts with their Visual Studio 2022 solutions, in the order
+# they need each other: props, mediaref, roles, sets, stages and actors. As in
+# the Ubuntu build, each part is a job that needs the job of the part before
+# and starts from its artifact, so every part of a run is built from the same
+# commit and against the parts built from it. The artifact of each part holds
+# %MLE_ROOT% with everything built before it, and the actors artifact holds all
+# of it. (This replaces the props and mediaref workflows, which were built
+# alone.)
+#
+# Only the Release configurations are built (Release links the rehearsal
+# libraries and ReleaseRuntime the runtime libraries): the mle-core-mlert
+# artifact has only Release libraries.
+on:
+  workflow_dispatch:  # Allow manual triggers
+  push:
+    branches: [ "master" ]
+
+env:
+  # The post-build steps of the projects install into %MLE_ROOT%.
+  MLE_ROOT: C:\opt\MagicLantern
+  # The projects find the headers of the other parts in
+  # $(MLE_HOME)\Parts\..., which is this repository.
+  MLE_HOME: ${{ github.workspace }}
+  # The projects look for Coin and SoWin in %COINDIR%\include and
+  # %COINDIR%\lib, and for FreeImage in %FREEIMAGEDIR%\x64.
+  COINDIR: ${{ github.workspace }}\inventor
+  FREEIMAGEDIR: ${{ github.workspace }}\FreeImage\Dist
+
+jobs:
+  # Coin and SoWin, built from the Magic Lantern forks, and FreeImage. Coin and
+  # SoWin are cached until a fork changes and installed together in
+  # %COINDIR%, which is passed to the other jobs as an artifact with FreeImage.
+  third-party:
+    name: Coin, SoWin and FreeImage
+    # GitHub does not offer a "Windows 11" runner image; windows-2022 has
+    # Visual Studio 2022 (v143 toolset) preinstalled.
+    runs-on: windows-2022
+    steps:
+      - name: Checkout Coin
+        id: coin
+        uses: actions/checkout@v4
+        with:
+          repository: magic-lantern-studio/coin
+          ref: magiclantern
+          submodules: recursive
+          path: coin
+
+      - name: Checkout SoWin
+        id: sowin
+        uses: actions/checkout@v4
+        with:
+          repository: magic-lantern-studio/sowin
+          ref: magiclantern
+          submodules: recursive
+          path: sowin
+
+      - name: Cache Coin
+        id: coin-cache
+        uses: actions/cache@v4
+        with:
+          path: coin_install
+          key: coin-windows-2022-${{ steps.coin.outputs.commit }}
+
+      - name: Build Coin
+        if: steps.coin-cache.outputs.cache-hit != 'true'
+        shell: cmd
+        run: |
+          cmake -S coin -B coin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=%GITHUB_WORKSPACE%\coin_install -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_BUILD_TESTS=OFF
+          if errorlevel 1 exit /b 1
+          cmake --build coin_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount:2
+
+      - name: Cache SoWin
+        id: sowin-cache
+        uses: actions/cache@v4
+        with:
+          path: sowin_install
+          key: sowin-windows-2022-${{ steps.sowin.outputs.commit }}-${{ steps.coin.outputs.commit }}
+
+      - name: Build SoWin
+        if: steps.sowin-cache.outputs.cache-hit != 'true'
+        shell: cmd
+        run: |
+          cmake -S sowin -B sowin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=%GITHUB_WORKSPACE%\sowin_install -DCMAKE_PREFIX_PATH=%GITHUB_WORKSPACE%\coin_install -DSOWIN_BUILD_DOCUMENTATION=OFF -DSOWIN_BUILD_TESTS=OFF
+          if errorlevel 1 exit /b 1
+          cmake --build sowin_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount:2
+
+      # The projects have one directory for Coin and SoWin.
+      - name: Install Coin and SoWin together
+        shell: cmd
+        run: |
+          xcopy /E /I /Y /Q coin_install %COINDIR%
+          if errorlevel 1 exit /b 1
+          xcopy /E /I /Y /Q sowin_install %COINDIR%
+          if errorlevel 1 exit /b 1
+          dir %COINDIR%\lib
+          dir %COINDIR%\include\Inventor\Win\SoWin.h
+
+      # The binary distribution has FreeImage.h, FreeImage.lib and
+      # FreeImage.dll in FreeImage\Dist\x64.
+      - name: Download FreeImage
+        shell: pwsh
+        run: |
+          curl.exe -L --fail -o FreeImage.zip "https://downloads.sourceforge.net/project/freeimage/Binary%20Distribution/3.18.0/FreeImage3180Win32Win64.zip"
+          Expand-Archive FreeImage.zip -DestinationPath .
+          dir FreeImage\Dist\x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: third-party-windows-2022
+          path: |
+            inventor
+            FreeImage/Dist/x64
+          if-no-files-found: error
+
+  # The props part has no compiled code. The Windows build packages the
+  # property header files and workprints into an installer (WiX); the other
+  # parts find the property headers in this repository.
+  props:
+    name: Windows Build (props)
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add msbuild to Path
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Build installer package with msbuild
+        shell: cmd
+        run: |
+          cd Parts\props\win32\build\msvc17\props_wix_package
+          msbuild props_wix_package.sln /restore /p:Configuration=Release /p:Platform=x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-props-windows-Release
+          path: Parts/props/win32/build/msvc17/props_wix_package/bin/
+          if-no-files-found: error
+
+  mediaref:
+    name: Windows Build (mediaref)
+    needs: [ third-party, props ]
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add msbuild to Path
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Download Coin, SoWin and FreeImage
+        uses: actions/download-artifact@v4
+        with:
+          name: third-party-windows-2022
+
+      # The newest mle-core-mlert artifact has the mle-core-mlert,
+      # mle-core-dpp, mle-core-dwp, mle-core-math and mle-core-util libraries
+      # and headers.
+      - name: Download mle-core-mlert artifacts
+        shell: cmd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir %MLE_ROOT%
+          gh run download --repo magic-lantern-studio/mle-core-mlert --name mle-core-mlert-windows-Release --dir %MLE_ROOT%
+
+      - name: Build Release with msbuild
+        shell: cmd
+        run: |
+          cd Parts\mediaref\rehearsal\build\msvc17
+          msbuild MleMediaRefs.sln /restore /p:Configuration=Release /p:Platform=x64
+
+      - name: Build ReleaseRuntime with msbuild
+        shell: cmd
+        run: |
+          cd Parts\mediaref\rehearsal\build\msvc17
+          msbuild MleMediaRefs.sln /restore /p:Configuration=ReleaseRuntime /p:Platform=x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-mediaref-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+  roles:
+    name: Windows Build (roles)
+    needs: mediaref
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add msbuild to Path
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Download Coin, SoWin and FreeImage
+        uses: actions/download-artifact@v4
+        with:
+          name: third-party-windows-2022
+
+      - name: Download mediaref
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-mediaref-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build Release with msbuild
+        shell: cmd
+        run: |
+          cd Parts\roles\win32\build\msvc17
+          msbuild MleRoles.sln /restore /p:Configuration=Release /p:Platform=x64
+
+      - name: Build ReleaseRuntime with msbuild
+        shell: cmd
+        run: |
+          cd Parts\roles\win32\build\msvc17
+          msbuild MleRoles.sln /restore /p:Configuration=ReleaseRuntime /p:Platform=x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-roles-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+  sets:
+    name: Windows Build (sets)
+    needs: roles
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add msbuild to Path
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Download Coin, SoWin and FreeImage
+        uses: actions/download-artifact@v4
+        with:
+          name: third-party-windows-2022
+
+      - name: Download roles
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-roles-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build Release with msbuild
+        shell: cmd
+        run: |
+          cd Parts\sets\win32\build\msvc17
+          msbuild MleSets.sln /restore /p:Configuration=Release /p:Platform=x64
+
+      - name: Build ReleaseRuntime with msbuild
+        shell: cmd
+        run: |
+          cd Parts\sets\win32\build\msvc17
+          msbuild MleSets.sln /restore /p:Configuration=ReleaseRuntime /p:Platform=x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-sets-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+  # The stage is built for rehearsal only.
+  stages:
+    name: Windows Build (stages)
+    needs: sets
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add msbuild to Path
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Download Coin, SoWin and FreeImage
+        uses: actions/download-artifact@v4
+        with:
+          name: third-party-windows-2022
+
+      - name: Download sets
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-sets-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build Release with msbuild
+        shell: cmd
+        run: |
+          cd Parts\stages\rehearsal\build\msvc17
+          msbuild MleStages.sln /restore /p:Configuration=Release /p:Platform=x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-stages-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+  # The actors are built for rehearsal only.
+  actors:
+    name: Windows Build (actors)
+    needs: stages
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add msbuild to Path
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Download Coin, SoWin and FreeImage
+        uses: actions/download-artifact@v4
+        with:
+          name: third-party-windows-2022
+
+      - name: Download stages
+        uses: actions/download-artifact@v4
+        with:
+          name: mle-parts-stages-windows-Release
+          path: ${{ env.MLE_ROOT }}
+
+      - name: Build Release with msbuild
+        shell: cmd
+        run: |
+          cd Parts\actors\rehearsal\build\msvc17
+          msbuild MleActors.sln /restore /p:Configuration=Release /p:Platform=x64
+          if errorlevel 1 exit /b 1
+          dir /s /b %MLE_ROOT%\lib64 %MLE_ROOT%\bin64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mle-parts-actors-windows-Release
+          path: ${{ env.MLE_ROOT }}
