@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{745CD8C7-7342-470B-B277-0D75654A12F1}</ProjectGuid>
+    <RootNamespace>runtime</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\runtime\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\runtime\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\runtime\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\runtime\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>MleIvStaged</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>MleIvStage</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>.;..\..\..\inventor\include;..\..\include;$(MLE_HOME)\Parts\roles\common\include;$(MLE_HOME)\Parts\roles\inventor\include;$(MLE_HOME)\Parts\sets\inventor;$(MLE_ROOT)\include;$(COINDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_DWP_DLL;MLE_NOT_PROPERTY_DLL;MLE_NOT_2DROLE_DLL;MLE_NOT_3DROLE_DLL;MLE_NOT_2DSET_DLL;MLE_NOT_3DSET_DLL;MLE_NOT_IVSTAGE_DLL;ML_MATH_DEBUG=1;ML_FIXED_POINT=0;COIN_DLL;SOWIN_DLL;_DEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <ObjectFileName>$(Platform)\$(Configuration)\runtime/</ObjectFileName>
+      <ProgramDataBaseFileName>$(Platform)\$(Configuration)\runtime/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(Platform)\$(Configuration)\runtime/MleIvStaged.lib</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </Lib>
+    <PostBuildEvent>
+      <Message>Install LIB</Message>
+      <Command>mkdir $(MLE_ROOT)\lib64\runtime\cdecl
+copy x64\Debug\runtime\MleIvStaged.lib $(MLE_ROOT)\lib64\runtime\cdecl
+xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <AdditionalIncludeDirectories>.;..\..\..\inventor\include;..\..\include;$(MLE_HOME)\Parts\roles\common\include;$(MLE_HOME)\Parts\roles\inventor\include;$(MLE_HOME)\Parts\sets\inventor;$(MLE_ROOT)\include;$(COINDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_DWP_DLL;MLE_NOT_PROPERTY_DLL;MLE_NOT_2DROLE_DLL;MLE_NOT_3DROLE_DLL;MLE_NOT_2DSET_DLL;MLE_NOT_3DSET_DLL;MLE_NOT_IVSTAGE_DLL;ML_MATH_DEBUG=0;ML_FIXED_POINT=0;COIN_DLL;SOWIN_DLL;NDEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <ObjectFileName>$(Platform)\$(Configuration)\runtime/</ObjectFileName>
+      <ProgramDataBaseFileName>$(Platform)\$(Configuration)\runtime/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(Platform)\$(Configuration)\runtime/MleIvStage.lib</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </Lib>
+    <PostBuildEvent>
+      <Message>Install LIB</Message>
+      <Command>mkdir $(MLE_ROOT)\lib64\runtime\cdecl
+copy x64\Release\runtime\MleIvStage.lib $(MLE_ROOT)\lib64\runtime\cdecl
+xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\inventor\src\antirot.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\CubeDragger.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\CubeManip.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\ivstage.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\MultiSearchAction.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\Source.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\SpotMarker.cxx" />
+    <ClCompile Include="..\..\..\inventor\src\Target.cxx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\inventor\include\antirot.h" />
+    <ClInclude Include="..\..\..\inventor\include\CubeDragger.h" />
+    <ClInclude Include="..\..\..\inventor\include\CubeDraggerGeom.h" />
+    <ClInclude Include="..\..\..\inventor\include\CubeManip.h" />
+    <ClInclude Include="..\..\..\inventor\include\GridGraph.h" />
+    <ClInclude Include="..\..\..\inventor\include\mle\ivstage.h" />
+    <ClInclude Include="..\..\..\inventor\include\mle\MleIvStageInterface.h" />
+    <ClInclude Include="..\..\..\inventor\include\MultiSearchAction.h" />
+    <ClInclude Include="..\..\..\inventor\include\Source.h" />
+    <ClInclude Include="..\..\..\inventor\include\SpotMarker.h" />
+    <ClInclude Include="..\..\..\inventor\include\SpotMarkerGraph.h" />
+    <ClInclude Include="..\..\..\inventor\include\Target.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
