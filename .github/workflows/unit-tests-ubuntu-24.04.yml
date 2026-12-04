@@ -66,10 +66,5 @@ jobs:
             -DCMAKE_PREFIX_PATH="$MLE_ROOT;$COIN_ROOT;$SOXT_ROOT"
           cmake --build build/test --parallel 4
 
-      # The rehearsal stage crashes in init() (SoTransformer2Dragger of the
-      # Coin fork asks for its surroundScale part before it has a path), so
-      # its display tests are skipped until the fixed Coin is built here.
       - name: Run unit tests
-        run: |
-          if [ "${{ matrix.flavor }}" = "rehearsal" ]; then SKIP="-E Display"; fi
-          xvfb-run -a ctest --test-dir build/test --output-on-failure $SKIP
+        run: xvfb-run -a ctest --test-dir build/test --output-on-failure
