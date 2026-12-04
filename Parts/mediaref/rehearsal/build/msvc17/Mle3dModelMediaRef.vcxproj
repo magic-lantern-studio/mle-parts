@@ -31,7 +31,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -43,7 +43,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -152,7 +152,7 @@ copy x64\Release\Mle3dModelMediaRef\Mle3dModelMediaRef.dll $(MLE_ROOT)\bin64\reh
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>../../../common/include;$(MLE_ROOT)/include;$(COINDIR)/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_3DMODELMEDIAREF_DLL;MLE_MAKE_DLL;COIN_DLL;MLE_3DMODELMEDIAREF_EXPORTS;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_3DMODELMEDIAREF_DLL;COIN_DLL;MLE_3DMODELMEDIAREF_EXPORTS;NDEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -184,8 +184,6 @@ copy x64\Release\Mle3dModelMediaRef\Mle3dModelMediaRef.dll $(MLE_ROOT)\bin64\reh
       <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle3dModelMediaRef\Mle3dModelMediaRef.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle3dModelMediaRef.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\ReleaseRuntime\Mle3dModelMediaRef\Mle3dModelMediaRef.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle3dModelMediaRef.dll
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
@@ -251,7 +249,7 @@ copy x64\Debug\Mle3dModelMediaRef\Mle3dModelMediaRefd.dll $(MLE_ROOT)\bin64\rehe
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>../../../common/include;$(MLE_ROOT)/include;$(COINDIR)/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_3DMODELMEDIAREF_DLL;MLE_MAKE_DLL;COIN_DLL;MLE_3DMODELMEDIAREF_EXPORTS;_DEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_3DMODELMEDIAREF_DLL;COIN_DLL;MLE_3DMODELMEDIAREF_EXPORTS;_DEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\Mle3dModelMediaRef\Mle3dModelMediaRef.pch</PrecompiledHeaderOutputFile>
@@ -284,8 +282,6 @@ copy x64\Debug\Mle3dModelMediaRef\Mle3dModelMediaRefd.dll $(MLE_ROOT)\bin64\rehe
       <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\DebugRuntime\Mle3dModelMediaRef\Mle3dModelMediaRefd.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle3dModelMediaRefd.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\DebugRuntime\Mle3dModelMediaRef\Mle3dModelMediaRefd.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle3dModelMediaRefd.dll
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>

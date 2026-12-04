@@ -31,7 +31,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -43,7 +43,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -154,7 +154,7 @@ xcopy /y ..\..\..\inventor\workprints\MleIv3dSet.wpf $(MLE_ROOT)\include\Parts\s
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>..\..\..\common\include;..\..\..\inventor;$(MLE_HOME)\Parts\roles\common\include;$(MLE_HOME)\Parts\roles\inventor\include;$(MLE_HOME)\Parts\stages\inventor\include;$(MLE_HOME)\Parts\stages\rehearsal\include;$(MLE_HOME)\Parts\props\common;$(MLE_ROOT)\include;$(COINDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_UTIL_DLL;MLE_MATH_DLL;MLE_RUNTIME_DLL;MLE_PROPERTY_DLL;MLE_3DROLE_DLL;MLE_3DSET_DLL;MLE_IVSTAGE_DLL;COIN_DLL;SOWIN_DLL;MLE_MAKE_DLL;MLE_3DSET_EXPORTS;ML_MATH_DEBUG=1;ML_FIXED_POINT=0;_DEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_PROPERTY_DLL;MLE_NOT_3DROLE_DLL;MLE_NOT_3DSET_DLL;MLE_NOT_IVSTAGE_DLL;COIN_DLL;SOWIN_DLL;MLE_3DSET_EXPORTS;ML_MATH_DEBUG=1;ML_FIXED_POINT=0;_DEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\Mle3dSet\Mle3dSet.pch</PrecompiledHeaderOutputFile>
@@ -187,8 +187,6 @@ xcopy /y ..\..\..\inventor\workprints\MleIv3dSet.wpf $(MLE_ROOT)\include\Parts\s
       <Message>Install DLL</Message>
       <Command>mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\DebugRuntime\Mle3dSet\Mle3dSetd.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle3dSetd.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\DebugRuntime\Mle3dSet\Mle3dSetd.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle3dSetd.dll
 xcopy /y ..\..\..\inventor\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\include\Parts\sets\workprints
 xcopy /y ..\..\..\inventor\workprints\MleIv3dSet.wpf $(MLE_ROOT)\include\Parts\sets\workprints
@@ -261,7 +259,7 @@ xcopy /y ..\..\..\inventor\workprints\MleIv3dSet.wpf $(MLE_ROOT)\include\Parts\s
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>..\..\..\common\include;..\..\..\inventor;$(MLE_HOME)\Parts\roles\common\include;$(MLE_HOME)\Parts\roles\inventor\include;$(MLE_HOME)\Parts\stages\inventor\include;$(MLE_HOME)\Parts\stages\rehearsal\include;$(MLE_HOME)\Parts\props\common;$(MLE_ROOT)\include;$(COINDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_UTIL_DLL;MLE_MATH_DLL;MLE_RUNTIME_DLL;MLE_PROPERTY_DLL;MLE_3DROLE_DLL;MLE_3DSET_DLL;MLE_IVSTAGE_DLL;COIN_DLL;SOWIN_DLL;MLE_3DSET_EXPORTS;MLE_MAKE_DLL;ML_MATH_DEBUG=0;ML_FIXED_POINT=0;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_PROPERTY_DLL;MLE_NOT_3DROLE_DLL;MLE_NOT_3DSET_DLL;MLE_NOT_IVSTAGE_DLL;COIN_DLL;SOWIN_DLL;MLE_3DSET_EXPORTS;ML_MATH_DEBUG=0;ML_FIXED_POINT=0;NDEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -293,8 +291,6 @@ xcopy /y ..\..\..\inventor\workprints\MleIv3dSet.wpf $(MLE_ROOT)\include\Parts\s
       <Message>Install DLL</Message>
       <Command>mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle3dSet\Mle3dSet.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle3dSet.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\ReleaseRuntime\Mle3dSet\Mle3dSet.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle3dSet.dll
 xcopy /y ..\..\..\inventor\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\include\Parts\sets\workprints
 xcopy /y ..\..\..\inventor\workprints\MleIv3dSet.wpf $(MLE_ROOT)\include\Parts\sets\workprints

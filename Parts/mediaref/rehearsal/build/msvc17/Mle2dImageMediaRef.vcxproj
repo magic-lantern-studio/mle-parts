@@ -31,7 +31,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -43,7 +43,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -152,7 +152,7 @@ copy x64\Release\Mle2dImageMediaRef\Mle2dImageMediaRef.dll $(MLE_ROOT)\bin64\reh
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>../../../common/include;$(MLE_ROOT)/include;$(COINDIR)/include;$(FREEIMAGEDIR)/x64;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_2DIMAGEMEDIAREF_DLL;MLE_MAKE_DLL;COIN_DLL;MLE_2DIMAGEMEDIAREF_EXPORTS;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_2DIMAGEMEDIAREF_DLL;COIN_DLL;MLE_2DIMAGEMEDIAREF_EXPORTS;NDEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -184,8 +184,6 @@ copy x64\Release\Mle2dImageMediaRef\Mle2dImageMediaRef.dll $(MLE_ROOT)\bin64\reh
       <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle2dImageMediaRef\Mle2dImageMediaRef.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dImageMediaRef.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\ReleaseRuntime\Mle2dImageMediaRef\Mle2dImageMediaRef.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dImageMediaRef.dll
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
@@ -251,7 +249,7 @@ copy x64\Debug\Mle2dImageMediaRef\Mle2dImageMediaRefd.dll $(MLE_ROOT)\bin64\rehe
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>../../../common/include;$(MLE_ROOT)/include;$(COINDIR)/include;$(FREEIMAGEDIR)/x64;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_2DIMAGEMEDIAREF_DLL;MLE_MAKE_DLL;COIN_DLL;MLE_2DIMAGEMEDIAREF_EXPORTS;_DEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_2DIMAGEMEDIAREF_DLL;COIN_DLL;MLE_2DIMAGEMEDIAREF_EXPORTS;_DEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\Mle2dImageMediaRef\Mle2dImageMediaRef.pch</PrecompiledHeaderOutputFile>
@@ -284,8 +282,6 @@ copy x64\Debug\Mle2dImageMediaRef\Mle2dImageMediaRefd.dll $(MLE_ROOT)\bin64\rehe
       <Command>xcopy /y ..\..\..\common\include\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\DebugRuntime\Mle2dImageMediaRef\Mle2dImageMediaRefd.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dImageMediaRefd.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\DebugRuntime\Mle2dImageMediaRef\Mle2dImageMediaRefd.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dImageMediaRefd.dll
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>

@@ -31,7 +31,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -43,7 +43,7 @@
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseRuntime|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
     <PlatformToolset>v143</PlatformToolset>
@@ -153,7 +153,7 @@ copy x64\Release\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRole.d
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>..\..\..\common\include;..\..\..\inventor;$(MLE_HOME)\Parts\sets\inventor;$(MLE_HOME)\Parts\stages\inventor\include;$(MLE_HOME)\Parts\props\common\include;$(MLE_HOME)\Parts\mediaref\inventor;$(MLE_ROOT)\include;$(COINDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_UTIL_DLL;MLE_MATH_DLL;MLE_RUNTIME_DLL;MLE_2DROLE_DLL;MLE_2DSET_DLL;MLE_MAKE_DLL;COIN_DLL;MLE_2DROLE_EXPORTS;ML_MATH_DEBUG=0;ML_FIXED_POINT=0;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_2DROLE_DLL;MLE_NOT_2DSET_DLL;COIN_DLL;MLE_2DROLE_EXPORTS;ML_MATH_DEBUG=0;ML_FIXED_POINT=0;NDEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -186,8 +186,6 @@ copy x64\Release\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRole.d
 xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\ReleaseRuntime\Mle2dRole\Mle2dRole.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dRole.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\ReleaseRuntime\Mle2dRole\Mle2dRole.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dRole.dll
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
@@ -254,7 +252,7 @@ copy x64\Debug\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRoled.d
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>..\..\..\common\include;..\..\..\inventor;$(MLE_HOME)\Parts\sets\inventor;$(MLE_HOME)\Parts\stages\inventor\include;$(MLE_HOME)\Parts\props\common\include;$(MLE_HOME)\Parts\mediaref\inventor;$(MLE_ROOT)\include;$(COINDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_UTIL_DLL;MLE_MATH_DLL;MLE_RUNTIME_DLL;MLE_2DROLE_DLL;MLE_2DSET_DLL;MLE_MAKE_DLL;COIN_DLL;MLE_2DROLE_EXPORTS;ML_MATH_DEBUG=1;ML_FIXED_POINT=0;_DEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MLE_DEBUG;MLE_DIGITAL_PLAYPRINT;MLE_NOT_UTIL_DLL;MLE_NOT_MATH_DLL;MLE_NOT_RUNTIME_DLL;MLE_NOT_2DROLE_DLL;MLE_NOT_2DSET_DLL;COIN_DLL;MLE_2DROLE_EXPORTS;ML_MATH_DEBUG=1;ML_FIXED_POINT=0;_DEBUG;_WINDOWS;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\Mle2dRole\Mle2dRole.pch</PrecompiledHeaderOutputFile>
@@ -288,8 +286,6 @@ copy x64\Debug\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\rehearsal\Mle2dRoled.d
 xcopy /y ..\..\..\inventor\include\mle\*.h $(MLE_ROOT)\include\mle
 mkdir $(MLE_ROOT)\lib64\runtime\cdecl
 copy x64\DebugRuntime\Mle2dRole\Mle2dRoled.lib $(MLE_ROOT)\lib64\runtime\cdecl\Mle2dRoled.lib
-mkdir $(MLE_ROOT)\bin64\runtime\cdecl
-copy x64\DebugRuntime\Mle2dRole\Mle2dRoled.dll $(MLE_ROOT)\bin64\runtime\cdecl\Mle2dRoled.dll
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
