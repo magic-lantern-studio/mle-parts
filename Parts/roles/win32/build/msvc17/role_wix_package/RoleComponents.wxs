@@ -8,6 +8,23 @@
 				<File Id="HeaderFile4" Source="..\..\..\..\common\include\mle\Mle2dRole.h" />
 				<File Id="HeaderFile5" Source="..\..\..\..\common\include\mle\Mle3dRole.h" />
 				<File Id="HeaderFile6" Source="..\..\..\..\inventor\include\mle\MleIv3dRole.h" />
+				<File Id="HeaderFile7" Source="..\..\..\..\common\include\mle\Mle2dRoleInterface.h" />
+				<File Id="HeaderFile8" Source="..\..\..\..\common\include\mle\Mle2dImgRoleInterface.h" />
+				<File Id="HeaderFile9" Source="..\..\..\..\common\include\mle\Mle2dSetInterface.h" />
+				<File Id="HeaderFile10" Source="..\..\..\..\common\include\mle\Mle3dRoleInterface.h" />
+				<File Id="HeaderFile11" Source="..\..\..\..\common\include\mle\Mle3dSetInterface.h" />
+				<File Id="HeaderFile12" Source="..\..\..\..\inventor\include\mle\MleIv3dRoleInterface.h" />
+				<File Id="HeaderFile13" Source="..\..\..\..\common\include\mle\MleCarrier.h" />
+				<File Id="HeaderFile14" Source="..\..\..\..\common\include\mle\Mle3dCameraCarrier.h" />
+				<File Id="HeaderFile15" Source="..\..\..\..\common\include\mle\Mle3dColorMapCarrier.h" />
+				<File Id="HeaderFile16" Source="..\..\..\..\common\include\mle\Mle3dModelCarrier.h" />
+				<File Id="HeaderFile17" Source="..\..\..\..\common\include\mle\Mle3dTextureMapCarrier.h" />
+				<File Id="HeaderFile18" Source="..\..\..\..\common\include\mle\Mle3dTransformCarrier.h" />
+				<File Id="HeaderFile19" Source="..\..\..\..\common\include\mle\3dcamc.h" />
+				<File Id="HeaderFile20" Source="..\..\..\..\common\include\mle\3dcomapc.h" />
+				<File Id="HeaderFile21" Source="..\..\..\..\common\include\mle\3dmodelc.h" />
+				<File Id="HeaderFile22" Source="..\..\..\..\common\include\mle\3dtexmpc.h" />
+				<File Id="HeaderFile23" Source="..\..\..\..\common\include\mle\3dtransc.h" />
 			</Component>
 		</DirectoryRef>
 		<ComponentGroup Id="RoleComponents" Directory="MLEROOT">
