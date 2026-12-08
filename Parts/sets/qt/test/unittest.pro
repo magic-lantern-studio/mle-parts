@@ -8,7 +8,7 @@ CONFIG(debug, debug|release) {
 # debug build
 unix:!macx: LIBS += \
     -L$$PWD/../../build-mleqtset-Desktop-Debug/src -lqtset \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert -lmlloaders \
+    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
     -L/opt/MagicLantern/lib/mle/qt -lqtstage \
     -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath
 
@@ -19,7 +19,7 @@ DEPENDPATH += $$PWD/../../build-mleqtset-Desktop-Debug/src
 # release build
 unix:!macx: LIBS += \
     -L$$PWD/../../build-mleqtset-Desktop-Release/src -lqtset \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert -lmlloaders \
+    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
     -L/opt/MagicLantern/lib/mle/qt -lqtstage \
     -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath
 

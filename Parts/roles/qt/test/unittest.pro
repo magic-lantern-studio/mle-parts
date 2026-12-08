@@ -8,7 +8,7 @@ CONFIG(debug, debug|release) {
 unix:!macx: LIBS += \
     -L$$PWD/../../build-mleqtrole-Desktop-Debug/src -lqtrole \
     -L/opt/MagicLantern/lib/mle/qt -lqtmref \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert -lmlloaders \
+    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
     -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath -lpng
 
 INCLUDEPATH += $$PWD/../include $$PWD/../../common/include /opt/MagicLantern/include /usr/local/include
@@ -18,7 +18,7 @@ DEPENDPATH += $$PWD/../../build-mleqtrole-Desktop-Debug/src
 unix:!macx: LIBS += \
     -L$$PWD/../../build-mleqtrole-Desktop-Release/src -lqtrole \
     -L/opt/MagicLantern/lib/mle/qt -lqtmref \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert -lmlloaders \
+    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
     -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath -lpng
 
 INCLUDEPATH += $$PWD/../include $$PWD/../../common/include /opt/MagicLantern/include /usr/local/include

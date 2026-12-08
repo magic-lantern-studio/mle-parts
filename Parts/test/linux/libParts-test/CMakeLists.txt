@@ -149,10 +149,6 @@ else()
   add_compile_definitions(MLE_DIGITAL_WORKPRINT)
 endif()
 
-# The loaders of the title are those of mle-parts (Parts/loaders).
-get_filename_component(PARTS_LOADERS_DIR
-  ${CMAKE_CURRENT_SOURCE_DIR}/../../../loaders/common/src ABSOLUTE)
-
 set(PARTS_TESTS
   libpartstest/libpartstest.cxx
   libpartstest/fixtures.cxx
@@ -162,27 +158,15 @@ set(PARTS_TESTS
   libpartstest/testRole3d.cxx
   libpartstest/testCarriers.cxx
   libpartstest/testSet3d.cxx
-  libpartstest/testSet2d.cxx
-  ${PARTS_LOADERS_DIR}/loadSet.cxx)
+  libpartstest/testSet2d.cxx)
 if (PARTS_FLAVOR STREQUAL "runtime")
   list(APPEND PARTS_TESTS title/runtime/mltables.cxx)
-else()
-  list(APPEND PARTS_TESTS ${PARTS_LOADERS_DIR}/loadDwp.cxx)
-  if (PARTS_FLAVOR STREQUAL "rehearsal")
-    list(APPEND PARTS_TESTS ${PARTS_LOADERS_DIR}/player.cxx)
-  endif()
 endif()
-
-# The loaders include player.h as mle/player.h, which no build installs.
-configure_file(${PARTS_LOADERS_DIR}/player.h
-  ${CMAKE_CURRENT_BINARY_DIR}/loaders/mle/player.h COPYONLY)
 
 add_library(partstest SHARED ${PARTS_TESTS})
 target_include_directories(partstest PRIVATE
   include
   libpartstest
-  ${PARTS_LOADERS_DIR}
-  ${CMAKE_CURRENT_BINARY_DIR}/loaders
   $ENV{MLE_ROOT}/include
   ${COIN_INCLUDE_DIR}
   ${SOXT_INCLUDE_DIR}

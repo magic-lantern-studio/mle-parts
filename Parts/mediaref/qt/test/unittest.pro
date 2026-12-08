@@ -7,7 +7,7 @@ CONFIG(debug, debug|release) {
 # debug build
 unix:!macx: LIBS += \
     -L$$PWD/../../build-mleqtmref-Desktop-Debug/src -lqtmref \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert -lmlloaders \
+    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
     -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath -lpng
 
 INCLUDEPATH += $$PWD/../include /opt/MagicLantern/include /usr/local/include
@@ -16,7 +16,7 @@ DEPENDPATH += $$PWD/../../build-mleqtmref-Desktop-Debug/src
 # release build
 unix:!macx: LIBS += \
     -L$$PWD/../../build-mleqtmref-Desktop-Release/src -lqtmref \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert -lmlloaders \
+    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
     -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath -lpng
 
 INCLUDEPATH += $$PWD/../include /opt/MagicLantern/include /usr/local/include

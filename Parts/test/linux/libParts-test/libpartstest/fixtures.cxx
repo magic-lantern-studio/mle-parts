@@ -48,9 +48,9 @@
 #include "mle/3dmodelm.h"
 #include "mle/3dcomapm.h"
 #include "mle/3dtexmpm.h"
-#ifdef MLE_REHEARSAL
-#include "mle/player.h"
-#endif
+#include "mle/MleLoader.h"
+#include "mle/DwpFinder.h"
+#include "mle/DwpMediaRef.h"
 #endif /* MLE_DIGITAL_WORKPRINT */
 
 #include "fixtures.h"
@@ -167,16 +167,24 @@ static MleDwpItem *readTestWorkprint()
     return MleDwpItem::readAll(&in);
 }
 
-#ifdef MLE_REHEARSAL
-// The rehearsal player gives the loader a workprint for each request, which
-// the loader deletes.
-static MleDwpItem *giveTestWorkprint(const char *)
-{
-    return readTestWorkprint();
-}
-#else
 static MleDwpItem *g_testWorkprint = NULL;
+
+// The Runtime Engine has no loader of its own: the title of the tests has one
+// for media references, which are all that the parts load by name.
+static MleDwpMediaRef *getTestMediaRef(const char *name)
+{
+    if (g_testWorkprint == NULL)
+        return NULL;
+#if defined(_WINDOWS)
+    MleDwpFinder finder("MleDwpMediaRef", name, 0);
+#else
+    MleDwpFinder finder(MleDwpMediaRef::typeId, name, 0);
 #endif
+    return (MleDwpMediaRef *)finder.find(g_testWorkprint);
+}
+
+static const MleLoader g_testLoader = {
+    NULL, NULL, NULL, NULL, getTestMediaRef, NULL, NULL, NULL };
 
 void openTestWorkprint()
 {
@@ -185,24 +193,15 @@ void openTestWorkprint()
     Mle3dModelMediaRef::initClass();
     Mle3dColorMapMediaRef::initClass();
     Mle3dTextureMapMediaRef::initClass();
-#ifdef MLE_REHEARSAL
-    mlInitPlayer();
-    mlAddGetWorkprintMediaRef(giveTestWorkprint);
-#else
     g_testWorkprint = readTestWorkprint();
-    mlSetWorkprint(g_testWorkprint);
-#endif
+    mlSetLoader(&g_testLoader);
 }
 
 void closeTestWorkprint()
 {
-#ifdef MLE_REHEARSAL
-    mlClosePlayer();
-#else
-    mlSetWorkprint(NULL);
+    mlSetLoader(NULL);
     delete g_testWorkprint;
     g_testWorkprint = NULL;
-#endif
 }
 
 #endif /* MLE_DIGITAL_WORKPRINT */
