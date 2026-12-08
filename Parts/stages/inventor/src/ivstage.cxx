@@ -3201,7 +3201,8 @@ MleIvStage::isScaleSnappingEnabled() const
 void
 MleIvStage::moveToTarget()
 {
-    if (!m_snapper->isEnabled())
+    // Nothing to move without a selection.
+    if (!m_snapper->isEnabled() || m_snapper->getNumManips() == 0)
         return;
 
     // Move the master selection to the target, pulling the others
