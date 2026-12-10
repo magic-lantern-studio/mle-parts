@@ -181,16 +181,12 @@ class MLE_3DSET_API Mle3dSet : public MleIv3dSetInterface
 
     void getStageSize(int *width, int *height);
 
-#ifdef MLE_DIGITAL_WORKPRINT
-
     SoRotation *m_lightRot;
 
     // Keeps the headlight pointing where the camera does.
     SoFieldSensor *m_cameraSensor;
 
     static void cameraCB(Mle3dSet *set, SoFieldSensor *);
-
-#endif /* MLE_DIGITAL_WORKPRINT */
 
 };
 

@@ -32,8 +32,7 @@
 // COPYRIGHT_END
 
 // Mle3dSet: its graph (the root, the switch over a perspective and an
-// orthographic camera, and in a workprint flavor a headlight that follows
-// the camera), its camera, and its deletion; with a stage, the aspect ratio
+// orthographic camera, and a headlight that follows the camera), its camera, and its deletion; with a stage, the aspect ratio
 // of the stage and, in rehearsal, the screen coordinates and picking.
 
 // Include system header files.
@@ -137,7 +136,6 @@ TEST_F(Set3dTest, TheSetHoldsItsRootWithASwitchOverTwoCameras)
                     .equals(SbVec3f(0, 0, 3), kTolerance));
 }
 
-#if defined(MLE_DIGITAL_WORKPRINT)
 TEST_F(Set3dTest, AHeadlightFollowsTheCamera)
 {
     SoNode *headlight = m_set->getRoot()->getChild(1);
@@ -150,7 +148,6 @@ TEST_F(Set3dTest, AHeadlightFollowsTheCamera)
     EXPECT_LT(angleBetween(((SoRotation *)rotation)->rotation.getValue(),
                            toSb(orientation)), kTolerance);
 }
-#endif
 
 TEST_F(Set3dTest, TheCameraIsSetAndGot)
 {
@@ -229,7 +226,6 @@ TEST_F(Set3dTest, ARoleIsDeletedAfterItsSet)
     }
 }
 
-#if defined(MLE_DIGITAL_WORKPRINT)
 // The headlight sensor goes with the set: a camera that outlives it (here,
 // held by the test) does not call the set.
 TEST_F(Set3dTest, ADeletedSetNoLongerFollowsItsCamera)
@@ -241,7 +237,6 @@ TEST_F(Set3dTest, ADeletedSetNoLongerFollowsItsCamera)
     camera->orientation.setValue(SbRotation(SbVec3f(0, 1, 0), 1.0f));
     camera->unref();
 }
-#endif
 
 #if defined(MLE_REHEARSAL)
 TEST_F(Set3dTest, TheToolsAreGivenTheFunctionsOfTheSet)

@@ -122,9 +122,6 @@ Mle3dSet::Mle3dSet(void)
 	// Use the perspective camera by default.
 	m_cameraSwitch->whichChild.setValue(0);
 	
-	// XXX temporary
-
-#ifdef MLE_DIGITAL_WORKPRINT
 	// Create a headlight.
 	SoTransformSeparator *lightSep = new SoTransformSeparator;
 	m_root->addChild(lightSep);
@@ -139,7 +136,6 @@ Mle3dSet::Mle3dSet(void)
 	    new SoFieldSensor((SoSensorCB *) cameraCB, this);
 	m_cameraSensor->attach(&getCamera()->orientation);
 	m_cameraSensor->setPriority(0);
-#endif /* MLE_DIGITAL_WORKPRINT */
 
 	// Attach the Set scene graph to the stage
 	//   This is a stage-specific protocol, not a base class feature
@@ -149,10 +145,8 @@ Mle3dSet::Mle3dSet(void)
 
 Mle3dSet::~Mle3dSet(void)
 {
-#ifdef MLE_DIGITAL_WORKPRINT
 	// The sensor must not call back into a deleted set.
 	delete m_cameraSensor;
-#endif /* MLE_DIGITAL_WORKPRINT */
 
 	// The stage must not keep a deleted set.
 	if (MleStage::g_theStage != NULL)
@@ -526,7 +520,6 @@ Mle3dSet::getCameraOrthographicViewHeight(void)
 		return ML_SCALAR(0);
 }
 
-#ifdef MLE_DIGITAL_WORKPRINT
 // Camera rotation sensor callback.
 // static
 void Mle3dSet::cameraCB(Mle3dSet *set, SoFieldSensor *)
@@ -534,7 +527,6 @@ void Mle3dSet::cameraCB(Mle3dSet *set, SoFieldSensor *)
     set->m_lightRot->rotation.setValue(
 	set->getCamera()->orientation.getValue());
 }
-#endif /* MLE_DIGITAL_WORKPRINT */
 
 // Convenience function.
 void
