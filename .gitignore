@@ -23,3 +23,18 @@
 **/depcomp
 **/rehearsalTest
 **/*~
+
+## Linux CMake: the Release and Debug build folders of mle-core-env/build/linux/Makefile.cmake
+
+/Parts/props/*_release/
+/Parts/props/*_debug/
+/Parts/roles/inventor/build/linux/*_release/
+/Parts/roles/inventor/build/linux/*_debug/
+/Parts/mediaref/inventor/build/linux/*_release/
+/Parts/mediaref/inventor/build/linux/*_debug/
+/Parts/sets/inventor/build/*_release/
+/Parts/sets/inventor/build/*_debug/
+/Parts/stages/inventor/build/linux/*_release/
+/Parts/stages/inventor/build/linux/*_debug/
+/Parts/actors/inventor/build/linux/*_release/
+/Parts/actors/inventor/build/linux/*_debug/
