@@ -38,3 +38,9 @@
 /Parts/stages/inventor/build/linux/*_debug/
 /Parts/actors/inventor/build/linux/*_release/
 /Parts/actors/inventor/build/linux/*_debug/
+
+## Linux CMake: the Release and Debug build folders of the unit tests in
+## mle-core-env/build/linux/Makefile.tests
+
+/Parts/test/linux/*_release/
+/Parts/test/linux/*_debug/
