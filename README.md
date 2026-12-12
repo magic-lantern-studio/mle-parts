@@ -18,3 +18,5 @@ AppVeyor CI for Ubuntu 22.04 LTS 64-bit: <img src="https://ci.appveyor.com/api/p
 # Documentation
 
 Documentation for the Magic Lantern parts libraries can be found on the [project wiki](https://github.com/magic-lantern-studio/mle-parts/wiki).
+
+The [API reference](https://magic-lantern-studio.github.io/mle-parts/) describes the public headers of the parts for the runtime, rehearsal and inventor flavors. It is also available as Unix manual pages.
