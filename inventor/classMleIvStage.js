@@ -16,5 +16,6 @@ var classMleIvStage =
     [ "m_setInfos", "classMleIvStage.html#a561d27a6e1c64c2ca1eb0d5e2402f9e7", null ],
     [ "m_sets", "classMleIvStage.html#add79aa3df4a292c62c170772f6df4a03", null ],
     [ "m_shellParent", "classMleIvStage.html#a38b2b35fe85cb92e6b62c1750276aa59", null ],
-    [ "m_viewer", "classMleIvStage.html#ac1137a8969d60f8264f7f02e3daa3b1c", null ]
+    [ "m_viewer", "classMleIvStage.html#ac1137a8969d60f8264f7f02e3daa3b1c", null ],
+    [ "size", "classMleIvStage.html#abe5c262a0604b79e799d496c13618a02", null ]
 ];

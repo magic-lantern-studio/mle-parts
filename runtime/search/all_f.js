@@ -7,7 +7,7 @@ var searchData=
   ['perspective_4',['PERSPECTIVE',['../classMle3dCameraTypeProperty.html#a7effa597777c983d46789dbe54c64e82a3c3cc09dd60446b9f0bb3b32b3263bab',1,'Mle3dCameraTypeProperty']]],
   ['point_5',['POINT',['../classMle3dLightTypeProperty.html#a10ab22900ae291289650c02762857508aa04e348f7542e5ccd87a6f04c260f7c0',1,'Mle3dLightTypeProperty']]],
   ['points_6',['points',['../classMle3dRenderCarrier.html#a43b0cd18c3b873766b43eaacee1b08dcae1542d248d5eba95d516f2474213cc51',1,'Mle3dRenderCarrier::POINTS'],['../classMle3dRenderStyleProperty.html#a3a80afe3a6c7c26f52d269df4ad3543ba32482e109fcd95a240cbffec92fdfdd9',1,'Mle3dRenderStyleProperty::POINTS']]],
-  ['position_7',['position',['../classMle2dSet.html#a76774621fc086899da8f5df3cfcb90d6',1,'Mle2dSet']]],
+  ['position_7',['position',['../classMle3dCameraActor.html#a0a9bdd99c5937a45adc746e3c5dcbeb5',1,'Mle3dCameraActor::position'],['../classMle2dImgActor.html#a053fca919533ba5ed1e33d3aad27ae79',1,'Mle2dImgActor::position'],['../classMle2dSet.html#a76774621fc086899da8f5df3cfcb90d6',1,'Mle2dSet::position']]],
   ['propdef_2eh_8',['propdef.h',['../propdef_8h.html',1,'']]],
   ['properties_9',['Properties',['../index.html#autotoc_md7',1,'']]],
   ['property_5fapi_10',['PROPERTY_API',['../propdef_8h.html#a28b72ec6ea4f117bdf3b92df65eacea4',1,'propdef.h']]],

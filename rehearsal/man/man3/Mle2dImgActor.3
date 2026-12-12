@@ -71,6 +71,19 @@ Inherits MleActor\&.
 .RI "static void \fBsetProperty\fP (MleObject *object, const char *name, unsigned char *value)"
 .br
 .in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "MlVector2 \fBposition\fP"
+.br
+.ti -1c
+.RI "MlMediaRef \fBimage\fP"
+.br
+.ti -1c
+.RI "int \fBdisplayState\fP"
+.br
+.in -1c
 .SS "Protected Attributes"
 
 .in +1c
@@ -166,7 +179,13 @@ Override operator new array\&.
 
 .SH "Member Data Documentation"
 .PP 
+.SS "int Mle2dImgActor::displayState"
+
+.SS "MlMediaRef Mle2dImgActor::image"
+
 .SS "MleMediaRef* Mle2dImgActor::m_mref\fR [protected]\fP"
+
+.SS "MlVector2 Mle2dImgActor::position"
 
 
 .SH "Author"

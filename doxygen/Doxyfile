@@ -30,7 +30,19 @@ PREDEFINED             = __linux__ \
                          ML_FIXED_POINT=0 \
                          MLE_XT \
                          MLE_ESCAPEACTOR_API= \
-                         MLE_IVSTAGE_API=
+                         MLE_IVSTAGE_API= \
+                         "MLE_ACTOR_HEADER(c)=" \
+                         "MLE_ROLE_HEADER(c)=" \
+                         "MLE_SET_HEADER(c)=" \
+                         "MLE_STAGE_HEADER(c)=" \
+                         "MLE_MEDIAREF_HEADER(c)=" \
+                         "MLE_ACTOR_PROPERTY(t,n,g,s)=t n;" \
+                         "MLE_ACTOR_ARRAY_PROPERTY(t,n,g,s)=t *n;" \
+                         "MLE_STAGE_PROPERTY(t,n,g,s)=t n;" \
+                         "MLE_ROLE_INTERFACE_HEADER(c,b)=" \
+                         "MLE_SET_INTERFACE_HEADER(c,b)=" \
+                         "MLE_STAGE_INTERFACE_HEADER(c,b)=" \
+                         "MLE_MEDIAREF_INTERFACE_HEADER(c,b)="
 
 HTML_OUTPUT            = .
 GENERATE_HTML          = YES

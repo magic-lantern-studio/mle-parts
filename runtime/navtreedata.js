@@ -55,9 +55,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "2dimga_8h.html",
-"classMle3dCameraTypeProperty.html",
-"classMle3dSet.html#a14678682187a871b4a0e0e572e40fc26",
-"myprop3p_8h.html#af67a9190aeda154b75accc23d331847e"
+"classMle3dCameraClippingProperty.html#a688c59b9b0d48d76580042205da42b3e",
+"classMle3dSceneGraphProperty.html#a70fe0559fa7c9a7aea07846d5720581c",
+"myprop2p_8h.html#a40f5f0ade2471d26374c846122a220b5"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

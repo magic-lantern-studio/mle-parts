@@ -14,5 +14,8 @@ var classMle2dImgActor =
     [ "setImageProperty", "classMle2dImgActor.html#a780b26622939ebc4de0d8f9491228227", null ],
     [ "setPosition", "classMle2dImgActor.html#a475598e393269f4992c95679341d836b", null ],
     [ "setVisible", "classMle2dImgActor.html#ad8bdb135ec247589fe726af45e0bf2e3", null ],
-    [ "m_mref", "classMle2dImgActor.html#a5076eeab8a0cc74eb5f93da54d62a628", null ]
+    [ "displayState", "classMle2dImgActor.html#a40cc62f19cf882354aec74a51fdfccc0", null ],
+    [ "image", "classMle2dImgActor.html#a4cf6ac3977c284e4e520b69f7d223e14", null ],
+    [ "m_mref", "classMle2dImgActor.html#a5076eeab8a0cc74eb5f93da54d62a628", null ],
+    [ "position", "classMle2dImgActor.html#a053fca919533ba5ed1e33d3aad27ae79", null ]
 ];

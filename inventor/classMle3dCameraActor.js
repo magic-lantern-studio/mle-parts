@@ -21,5 +21,12 @@ var classMle3dCameraActor =
     [ "setPosition", "classMle3dCameraActor.html#a7435762319971be170e4ef3247860a21", null ],
     [ "setViewHeight", "classMle3dCameraActor.html#a8675d4db512e5e3e9c45b7c70fa096a5", null ],
     [ "update", "classMle3dCameraActor.html#a4fbdb75ad8fccaec5186829a138571f2", null ],
-    [ "m_set", "classMle3dCameraActor.html#a49a7690572269064ff610c4a6e691fa9", null ]
+    [ "aspectRatio", "classMle3dCameraActor.html#a23202fcefa776df00cc14906c90fe6d4", null ],
+    [ "cameraType", "classMle3dCameraActor.html#aaec5b9618a44c8a62498a21079ee601e", null ],
+    [ "farClipping", "classMle3dCameraActor.html#a63e272877650837d31267f9cb17dfdc6", null ],
+    [ "m_set", "classMle3dCameraActor.html#a49a7690572269064ff610c4a6e691fa9", null ],
+    [ "nearClipping", "classMle3dCameraActor.html#a90915cff27d50c6ac004686411a6ceb2", null ],
+    [ "orientation", "classMle3dCameraActor.html#a57b72e681e8fe66bd31df7209e604004", null ],
+    [ "position", "classMle3dCameraActor.html#a0a9bdd99c5937a45adc746e3c5dcbeb5", null ],
+    [ "viewHeight", "classMle3dCameraActor.html#a7c3a69b59271c3072d3310cf3d4790b8", null ]
 ];

@@ -99,5 +99,6 @@ var classMleIvStage =
     [ "m_target", "classMleIvStage.html#a0f2857600d8cde3cf549a55406adac09", null ],
     [ "m_toolRoot", "classMleIvStage.html#a98fc4b7d53707e167ee788ac3b7827c6", null ],
     [ "m_transManip", "classMleIvStage.html#a6e4b80e6bf8b6e39cec840e59d43e9ed", null ],
-    [ "m_viewer", "classMleIvStage.html#a9af19de53b3001200a339afc7de2a319", null ]
+    [ "m_viewer", "classMleIvStage.html#a9af19de53b3001200a339afc7de2a319", null ],
+    [ "size", "classMleIvStage.html#abe5c262a0604b79e799d496c13618a02", null ]
 ];

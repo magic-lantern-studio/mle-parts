@@ -24,22 +24,22 @@ Inherits MleActor\&.
 .RI "virtual void \fBresolveEdit\fP (const char *property)"
 .br
 .ti -1c
-.RI "void \fBsetPosition\fP (const MlVector3 *position, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetPosition\fP (const MlVector3 *\fBposition\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
-.RI "void \fBgetPosition\fP (MlVector3 *position)"
+.RI "void \fBgetPosition\fP (MlVector3 *\fBposition\fP)"
 .br
 .ti -1c
-.RI "void \fBsetOrientation\fP (const MlRotation *orientation, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetOrientation\fP (const MlRotation *\fBorientation\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
-.RI "void \fBgetOrientation\fP (MlRotation *orientation)"
+.RI "void \fBgetOrientation\fP (MlRotation *\fBorientation\fP)"
 .br
 .ti -1c
-.RI "void \fBsetNearClipping\fP (MlScalar nearClipping, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetNearClipping\fP (MlScalar \fBnearClipping\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
-.RI "void \fBsetFarClipping\fP (MlScalar farClipping, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetFarClipping\fP (MlScalar \fBfarClipping\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
 .RI "MlScalar \fBgetNearClipping\fP (void)"
@@ -48,19 +48,19 @@ Inherits MleActor\&.
 .RI "MlScalar \fBgetFarClipping\fP (void)"
 .br
 .ti -1c
-.RI "void \fBsetAspectRatio\fP (MlScalar aspectRatio, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetAspectRatio\fP (MlScalar \fBaspectRatio\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
 .RI "MlScalar \fBgetAspectRatio\fP (void)"
 .br
 .ti -1c
-.RI "void \fBsetCameraType\fP (int cameraType, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetCameraType\fP (int \fBcameraType\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
 .RI "int \fBgetCameraType\fP (void)"
 .br
 .ti -1c
-.RI "void \fBsetViewHeight\fP (MlScalar viewHeight, MlBoolean pushToForum=TRUE)"
+.RI "void \fBsetViewHeight\fP (MlScalar \fBviewHeight\fP, MlBoolean pushToForum=TRUE)"
 .br
 .ti -1c
 .RI "MlScalar \fBgetViewHeight\fP (void)"
@@ -94,6 +94,31 @@ Inherits MleActor\&.
 .br
 .ti -1c
 .RI "static void \fBsetProperty\fP (MleObject *object, const char *name, unsigned char *value)"
+.br
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "MlVector3 \fBposition\fP"
+.br
+.ti -1c
+.RI "MlRotation \fBorientation\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBnearClipping\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBfarClipping\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBaspectRatio\fP"
+.br
+.ti -1c
+.RI "int \fBcameraType\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBviewHeight\fP"
 .br
 .in -1c
 .SS "Protected Attributes"
@@ -207,10 +232,24 @@ Override operator new array\&.
 Push all camera state to the Set\&. 
 .SH "Member Data Documentation"
 .PP 
+.SS "MlScalar Mle3dCameraActor::aspectRatio"
+
+.SS "int Mle3dCameraActor::cameraType"
+
+.SS "MlScalar Mle3dCameraActor::farClipping"
+
 .SS "MleSet* Mle3dCameraActor::m_set\fR [protected]\fP"
 
 .PP
 Remember the owning Set\&. 
+.SS "MlScalar Mle3dCameraActor::nearClipping"
+
+.SS "MlRotation Mle3dCameraActor::orientation"
+
+.SS "MlVector3 Mle3dCameraActor::position"
+
+.SS "MlScalar Mle3dCameraActor::viewHeight"
+
 
 .SH "Author"
 .PP 

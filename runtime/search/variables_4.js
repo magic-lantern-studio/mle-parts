@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['node_0',['node',['../structMleIvStage_1_1__SetInfo.html#a78be5d2c0150e3a0e392263fde602687',1,'MleIvStage::_SetInfo']]]
+  ['image_0',['image',['../classMle2dImgActor.html#a4cf6ac3977c284e4e520b69f7d223e14',1,'Mle2dImgActor']]],
+  ['imagedata_1',['imageData',['../classMle2dImgRole.html#a597e7ce3e76a24558d24460ec71d6a42',1,'Mle2dImgRole']]]
 ];
