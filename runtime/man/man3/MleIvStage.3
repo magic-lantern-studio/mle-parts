@@ -1,0 +1,247 @@
+.TH "MleIvStage" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleIvStage
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <ivstage\&.h>\fP
+.PP
+Inherits \fBMleIvStageInterface\fP\&.
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fB_SetInfo\fP"
+.br
+.in -1c
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleIvStage\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleIvStage\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.ti -1c
+.RI "virtual void \fBgetSize\fP (int *width, int *height)"
+.br
+.ti -1c
+.RI "virtual MleSchedulerItem * \fBaddSet\fP (void(*render)(MleSet *), MleSet *set)"
+.br
+.RI "Register a new Set with this Stage\&. "
+.ti -1c
+.RI "virtual void \fBremoveSet\fP (MleSet *set)"
+.br
+.RI "Remove a Set from the stage, as it is deleted\&. "
+.ti -1c
+.RI "void * \fBinitPlatform\fP (void)"
+.br
+.RI "Initializes platform-specific data for the stage\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleIvStageInterface\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleIvStageInterface\fP (void)"
+.br
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBgetProperty\fP (MleObject *object, const char *name, unsigned char **value)"
+.br
+.ti -1c
+.RI "static void \fBsetProperty\fP (MleObject *object, const char *name, unsigned char *value)"
+.br
+.in -1c
+.SS "Protected Types"
+
+.in +1c
+.ti -1c
+.RI "typedef struct \fBMleIvStage::_SetInfo\fP \fBSetInfo\fP"
+.br
+.in -1c
+.SS "Static Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBupdate\fP (\fBMleIvStage\fP *stage)"
+.br
+.ti -1c
+.RI "static void \fBsetCB\fP (void *data, SoAction *action)"
+.br
+.RI "This callback is the Inventor callback node used to invoke a set\&. "
+.ti -1c
+.RI "static int \fBeventHandler\fP (\fBMleIvStage\fP *stage, XAnyEvent *event)"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "SoXtRenderArea * \fBm_viewer\fP"
+.br
+.ti -1c
+.RI "SoSelection * \fBm_root\fP"
+.br
+.ti -1c
+.RI "SoSeparator * \fBm_sets\fP"
+.br
+.ti -1c
+.RI "SbPList \fBm_setInfos\fP"
+.br
+.ti -1c
+.RI "Widget \fBm_shellParent\fP"
+.br
+.in -1c
+.SH "Member Typedef Documentation"
+.PP 
+.SS "typedef struct \fBMleIvStage::_SetInfo\fP \fBMleIvStage::SetInfo\fP\fR [protected]\fP"
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleIvStage::MleIvStage (void)"
+
+.PP
+The default constructor\&. 
+.SS "virtual MleIvStage::~MleIvStage (void)\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual MleSchedulerItem * MleIvStage::addSet (void(*)(MleSet *) render, MleSet * set)\fR [virtual]\fP"
+
+.PP
+Register a new Set with this Stage\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIset\fP A pointer to the Set to register\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a MleSchedulerItem for the scheduled render callaback is returned\&. 
+.RE
+.PP
+
+.SS "static int MleIvStage::eventHandler (\fBMleIvStage\fP * stage, XAnyEvent * event)\fR [static]\fP, \fR [protected]\fP"
+
+.SS "static void MleIvStage::getProperty (MleObject * object, const char * name, unsigned char ** value)\fR [static]\fP"
+
+.SS "virtual void MleIvStage::getSize (int * width, int * height)\fR [virtual]\fP"
+
+.SS "void * MleIvStage::initPlatform (void)"
+
+.PP
+Initializes platform-specific data for the stage\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the initialized platform-specific data structure is returned\&. 
+.RE
+.PP
+
+.SS "void MleIvStage::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleIvStage::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleIvStage::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleIvStage::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void MleIvStage::removeSet (MleSet * set)\fR [virtual]\fP"
+
+.PP
+Remove a Set from the stage, as it is deleted\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIset\fP A pointer to the Set to remove\&. 
+.RE
+.PP
+
+.SS "static void MleIvStage::setCB (void * data, SoAction * action)\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+This callback is the Inventor callback node used to invoke a set\&. Only the 2D set uses this in this stage\&. 
+.SS "static void MleIvStage::setProperty (MleObject * object, const char * name, unsigned char * value)\fR [static]\fP"
+
+.SS "static void MleIvStage::update (\fBMleIvStage\fP * stage)\fR [static]\fP, \fR [protected]\fP"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "SoSelection* MleIvStage::m_root\fR [protected]\fP"
+
+.SS "SbPList MleIvStage::m_setInfos\fR [protected]\fP"
+
+.SS "SoSeparator* MleIvStage::m_sets\fR [protected]\fP"
+
+.SS "Widget MleIvStage::m_shellParent\fR [protected]\fP"
+
+.SS "SoXtRenderArea* MleIvStage::m_viewer\fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

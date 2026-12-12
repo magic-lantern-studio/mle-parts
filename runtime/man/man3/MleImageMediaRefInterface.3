@@ -1,0 +1,59 @@
+.TH "MleImageMediaRefInterface" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleImageMediaRefInterface \- The interface of a 2D image media reference\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleImageMediaRefInterface\&.h>\fP
+.PP
+Inherits MleMediaRef\&.
+.PP
+Inherited by \fBMleImageMediaRef\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleImageMediaRefInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlBoolean \fBread\fP (FIBITMAP *&image)=0"
+.br
+.RI "Read the image\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The interface of a 2D image media reference\&. 
+
+What the roles and carriers ask of a 2D image media reference\&. It is only a header: a part that uses it needs no library of the media reference, which is made by the class that the workprint names (mlLoadMediaRef)\&. A media reference of another class implements it by deriving from it\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual MleImageMediaRefInterface::~MleImageMediaRefInterface (void)\fR [inline]\fP, \fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual MlBoolean MleImageMediaRefInterface::read (FIBITMAP *& image)\fR [pure virtual]\fP"
+
+.PP
+Read the image\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIimage\fP Set to the image that was read, or to NULL\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+TRUE if the image was read\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleImageMediaRef\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

@@ -1,0 +1,54 @@
+.TH "Mle3dTextureMapMediaRefInterface" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dTextureMapMediaRefInterface \- The interface of a 3D texture map media reference\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <Mle3dTextureMapMediaRefInterface\&.h>\fP
+.PP
+Inherits MleMediaRef\&.
+.PP
+Inherited by \fBMle3dTextureMapMediaRef\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle3dTextureMapMediaRefInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual void * \fBread\fP (void)=0"
+.br
+.RI "Read the texture map\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The interface of a 3D texture map media reference\&. 
+
+What the roles and carriers ask of a 3D texture map media reference\&. It is only a header: a part that uses it needs no library of the media reference, which is made by the class that the workprint names (mlLoadMediaRef)\&. A media reference of another class implements it by deriving from it\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual Mle3dTextureMapMediaRefInterface::~Mle3dTextureMapMediaRefInterface (void)\fR [inline]\fP, \fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void * Mle3dTextureMapMediaRefInterface::read (void)\fR [pure virtual]\fP"
+
+.PP
+Read the texture map\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The texture map (for Inventor, an SoTexture2), or NULL if it cannot be read\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMle3dTextureMapMediaRef\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

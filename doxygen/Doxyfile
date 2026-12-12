@@ -1,0 +1,48 @@
+# Doxygen configuration common to the three flavors of the mle-parts API
+# pages. generate.sh adds <flavor>.cfg to it, sets PARTS_SRC (the Parts
+# directory of a checkout of the sources) and runs doxygen from the root of the
+# gh-pages branch.
+
+PROJECT_NAME           = "mle-parts"
+PROJECT_NUMBER         = 1.0.0
+
+STRIP_FROM_PATH        = . \
+                         $(PARTS_SRC)/actors/common/include \
+                         $(PARTS_SRC)/mediaref/common/include \
+                         $(PARTS_SRC)/props/common/include \
+                         $(PARTS_SRC)/roles/common/include \
+                         $(PARTS_SRC)/roles/inventor/include \
+                         $(PARTS_SRC)/stages/inventor/include \
+                         $(PARTS_SRC)/sets/inventor
+
+# Document everything that the headers declare, whether it has a comment or not.
+EXTRACT_ALL            = YES
+JAVADOC_AUTOBRIEF      = YES
+
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+# MLE_DEBUG: include what only a Debug build declares. <flavor>.cfg adds the
+# definitions of its flavor.
+PREDEFINED             = __linux__ \
+                         __cplusplus \
+                         MLE_DEBUG \
+                         ML_FIXED_POINT=0 \
+                         MLE_XT \
+                         MLE_ESCAPEACTOR_API= \
+                         MLE_IVSTAGE_API=
+
+HTML_OUTPUT            = .
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+
+GENERATE_MAN           = YES
+MAN_OUTPUT             = man
+MAN_EXTENSION          = .3
+# A page for each function and member, such as "man MleIvStage".
+MAN_LINKS              = YES
+
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES

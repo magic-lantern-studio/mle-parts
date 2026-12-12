@@ -1,0 +1,222 @@
+.TH "Mle3dRole" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dRole
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleIv3dRole\&.h>\fP
+.PP
+Inherits \fBMleIv3dRoleInterface\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle3dRole\fP (MleActor *actor, int nodeType=\fBMle3dNodeTypeProperty::GEOMETRY\fP)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle3dRole\fP ()"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP ()"
+.br
+.ti -1c
+.RI "virtual void \fBaddChild\fP (\fBMleIv3dRoleInterface\fP *child)"
+.br
+.RI "Add the scene graph of a child role under that of the role\&. "
+.ti -1c
+.RI "int \fBsetNodeType\fP (int nodeType)"
+.br
+.ti -1c
+.RI "virtual SoSeparator * \fBgetRoot\fP (void) const"
+.br
+.RI "The root of the scene graph of the role\&. "
+.ti -1c
+.RI "virtual int \fBsetTransform\fP (const MlTransform &transform)"
+.br
+.ti -1c
+.RI "virtual int \fBgetTransform\fP (MlTransform &transform)"
+.br
+.ti -1c
+.RI "virtual int \fBsetModel\fP (MlMediaRef model)"
+.br
+.RI "Replace the model of the role with the model of a media reference, or remove it for MLE_NO_MEDIA\&. "
+.ti -1c
+.RI "virtual int \fBsetColorMap\fP (MlMediaRef colorMap)"
+.br
+.ti -1c
+.RI "virtual int \fBsetTextureMap\fP (MlMediaRef textureMap)"
+.br
+.ti -1c
+.RI "virtual void \fBsetIvParent\fP (SoGroup *p)"
+.br
+.RI "Set the Inventor parent of the role (the root of its set, or of its parent role), which the role holds a reference to\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleIv3dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMleIv3dRoleInterface\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~MleIv3dRoleInterface\fP (void)"
+.br
+.in -1c
+
+Public Member Functions inherited from \fBMle3dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMle3dRoleInterface\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle3dRoleInterface\fP (void)"
+.br
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "SoGroup * \fBm_ivParent\fP"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "SoSeparator * \fBm_root\fP"
+.br
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMle3dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "static \fBMle3dRoleInterface\fP * \fBof\fP (MleRole *role)"
+.br
+.RI "The 3D role of a role: NULL for no role and, in a workprint flavor (where a role knows its class), for a role that is not a 3D role\&. "
+.in -1c
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle3dRole::Mle3dRole (MleActor * actor, int nodeType = \fR\fBMle3dNodeTypeProperty::GEOMETRY\fP\fP)"
+
+.SS "virtual Mle3dRole::~Mle3dRole ()\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void Mle3dRole::addChild (\fBMleIv3dRoleInterface\fP * child)\fR [virtual]\fP"
+
+.PP
+Add the scene graph of a child role under that of the role\&. 
+.PP
+Implements \fBMleIv3dRoleInterface\fP\&.
+.SS "virtual SoSeparator * Mle3dRole::getRoot (void) const\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+The root of the scene graph of the role\&. 
+.PP
+Implements \fBMleIv3dRoleInterface\fP\&.
+.SS "virtual int Mle3dRole::getTransform (MlTransform & transform)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dRoleInterface\fP\&.
+.SS "virtual void Mle3dRole::init ()\fR [inline]\fP, \fR [virtual]\fP"
+
+.SS "void Mle3dRole::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle3dRole::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle3dRole::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle3dRole::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int Mle3dRole::setColorMap (MlMediaRef colorMap)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dRoleInterface\fP\&.
+.SS "virtual void Mle3dRole::setIvParent (SoGroup * parent)\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Set the Inventor parent of the role (the root of its set, or of its parent role), which the role holds a reference to\&. 
+.PP
+Implements \fBMleIv3dRoleInterface\fP\&.
+.SS "virtual int Mle3dRole::setModel (MlMediaRef model)\fR [virtual]\fP"
+
+.PP
+Replace the model of the role with the model of a media reference, or remove it for MLE_NO_MEDIA\&. 
+.PP
+Implements \fBMle3dRoleInterface\fP\&.
+.SS "int Mle3dRole::setNodeType (int nodeType)"
+
+.SS "virtual int Mle3dRole::setTextureMap (MlMediaRef textureMap)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dRoleInterface\fP\&.
+.SS "virtual int Mle3dRole::setTransform (const MlTransform & transform)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dRoleInterface\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "SoGroup* Mle3dRole::m_ivParent"
+
+.SS "SoSeparator* Mle3dRole::m_root\fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

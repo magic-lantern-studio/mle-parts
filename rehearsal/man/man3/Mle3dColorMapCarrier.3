@@ -1,0 +1,43 @@
+.TH "Mle3dColorMapCarrier" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dColorMapCarrier \- 3D Color Map property carrier\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <3dcomapc\&.h>\fP
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static int \fBset\fP (MleRole *role, MlMediaRef colorMap)"
+.br
+.RI "Passes a colormap to a 3D role\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+3D Color Map property carrier\&. 
+
+This sets a colormap on a \fBMle3dRole\fP\&.
+.PP
+The carrier is only a header: it forwards to the 3D role through \fBMle3dRoleInterface\fP, so that a part that uses it needs no library of the roles\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMle3dRoleInterface\fP 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "static int Mle3dColorMapCarrier::set (MleRole * role, MlMediaRef colorMap)\fR [inline]\fP, \fR [static]\fP"
+
+.PP
+Passes a colormap to a 3D role\&. Returns FALSE for no role and, in a workprint flavor, for a role that is not a 3D role\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

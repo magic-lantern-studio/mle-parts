@@ -1,0 +1,382 @@
+.TH "MleParts" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleParts \- Magic Lantern Parts
+.SH SYNOPSIS
+.br
+.PP
+.SS "Files"
+
+.in +1c
+.ti -1c
+.RI "file \fBescapea\&.h\fP"
+.br
+.RI "This file defines the class for an Actor that processes the escape key\&. "
+.ti -1c
+.RI "file \fB3dcama\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Camera Actor\&. "
+.ti -1c
+.RI "file \fB2dimga\&.h\fP"
+.br
+.RI "This file defines the class for a 2D Image Actor\&. "
+.ti -1c
+.RI "file \fB3dcomapm\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Colormap Media Reference\&. "
+.ti -1c
+.RI "file \fB3dmodelm\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Model Media Reference\&. "
+.ti -1c
+.RI "file \fB3dtexmpm\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Texture Map Media Reference\&. "
+.ti -1c
+.RI "file \fBimagmref\&.h\fP"
+.br
+.RI "This file defines the class for an Image Media Reference\&. "
+.ti -1c
+.RI "file \fBMle2dImageMediaRef\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dColorMapMediaRef\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dModelMediaRef\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dTextureMapMediaRef\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dColorMapMediaRefInterface\&.h\fP"
+.br
+.RI "The interface of a 3D color map media reference\&. "
+.ti -1c
+.RI "file \fBMle3dModelMediaRefInterface\&.h\fP"
+.br
+.RI "The interface of a 3D model media reference\&. "
+.ti -1c
+.RI "file \fBMle3dTextureMapMediaRefInterface\&.h\fP"
+.br
+.RI "The interface of a 3D texture map media reference\&. "
+.ti -1c
+.RI "file \fBMleImageMediaRefInterface\&.h\fP"
+.br
+.RI "The interface of a 2D image media reference\&. "
+.ti -1c
+.RI "file \fB2drole\&.h\fP"
+.br
+.RI "This file contains the class for a 2D Role\&. "
+.ti -1c
+.RI "file \fB3danimd\&.h\fP"
+.br
+.RI "This file implements the class for a 3D Animation Role\&. "
+.ti -1c
+.RI "file \fB3danimrc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Animation Registry carrier\&. "
+.ti -1c
+.RI "file \fB3dbboxc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Bounding Box carrier\&. "
+.ti -1c
+.RI "file \fB3dcamarc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Camera Aspect Ratio carrier\&. "
+.ti -1c
+.RI "file \fB3dcamc\&.h\fP"
+.br
+.RI "This file contains the class for a 3D Camera interface to a Set\&. "
+.ti -1c
+.RI "file \fB3dcamclc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Camera Clipping carrier\&. "
+.ti -1c
+.RI "file \fB3dcamfvc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Camera Field-of-View carrier\&. "
+.ti -1c
+.RI "file \fB3dcamtc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Camera Type carrier\&. "
+.ti -1c
+.RI "file \fB3dcomapc\&.h\fP"
+.br
+.RI "This file contains the class for setting a color map on a Role\&. "
+.ti -1c
+.RI "file \fB3dgeomrc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Geometry Registry carrier\&. "
+.ti -1c
+.RI "file \fB3dltac\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Spotlight carrier\&. "
+.ti -1c
+.RI "file \fB3dltdc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Spotlight Drop-off Rate carrier\&. "
+.ti -1c
+.RI "file \fB3dltic\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Light Intensity carrier\&. "
+.ti -1c
+.RI "file \fB3dltsc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Light Switch carrier\&. "
+.ti -1c
+.RI "file \fB3dlttc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Light Type carrier\&. "
+.ti -1c
+.RI "file \fB3dmodelc\&.h\fP"
+.br
+.RI "This file contains the class for setting a model on a Role\&. "
+.ti -1c
+.RI "file \fB3dnodetc\&.h\fP"
+.br
+.RI "This file contains the class for setting a node type on a Role\&. "
+.ti -1c
+.RI "file \fB3dpickc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Pickable carrier\&. "
+.ti -1c
+.RI "file \fB3drendc\&.h\fP"
+.br
+.RI "This file defines the class for a 3D Rendering Mode carrier\&. "
+.ti -1c
+.RI "file \fB3dscenec\&.h\fP"
+.br
+.RI "This file implements the carrier for a 3D Scene Graph property\&. "
+.ti -1c
+.RI "file \fB3dtexmpc\&.h\fP"
+.br
+.RI "This file contains the class for setting a texture map on a Role\&. "
+.ti -1c
+.RI "file \fB3dtextrc\&.h\fP"
+.br
+.RI "This file implements the carrier for a 3D Texture Registry property\&. "
+.ti -1c
+.RI "file \fB3dtransc\&.h\fP"
+.br
+.RI "This file contains the class for managing a transform on a Role\&. "
+.ti -1c
+.RI "file \fBMle2dImageRole\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle2dRole\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dRole\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dColorMapCarrier\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dModelCarrier\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dTextureMapCarrier\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dTransformCarrier\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBMle3dCameraCarrier\&.h\fP"
+.br
+.RI "On MSWindows platforms, one of these defines must always be set when building application programs: "
+.ti -1c
+.RI "file \fBpaletted\&.h\fP"
+.br
+.RI "This file implements the carrier for a 3D palette property\&. "
+.ti -1c
+.RI "file \fBMle2dRoleInterface\&.h\fP"
+.br
+.RI "The interface of a 2D role\&. "
+.ti -1c
+.RI "file \fBMle2dImgRoleInterface\&.h\fP"
+.br
+.RI "The interface of a 2D image role\&. "
+.ti -1c
+.RI "file \fBMle2dSetInterface\&.h\fP"
+.br
+.RI "The interface of a 2D set\&. "
+.ti -1c
+.RI "file \fBMle3dRoleInterface\&.h\fP"
+.br
+.RI "The interface of a 3D role\&. "
+.ti -1c
+.RI "file \fBMle3dSetInterface\&.h\fP"
+.br
+.RI "The interface of a 3D set\&. "
+.ti -1c
+.RI "file \fBMleIv3dRole\&.h\fP"
+.br
+.RI "This file contains the class for a 3D Role targeting the Inventor platform\&. "
+.ti -1c
+.RI "file \fBMleIv3dRoleInterface\&.h\fP"
+.br
+.RI "The interface of a 3D role of Inventor\&. "
+.ti -1c
+.RI "file \fBiv2dset\&.h\fP"
+.br
+.RI "This file contains the class for a 2D Set targeting the Inventor platform\&. "
+.ti -1c
+.RI "file \fBiv3dset\&.h\fP"
+.br
+.RI "This file contains the class for a 3D Set targeting the Inventor platform\&. "
+.ti -1c
+.RI "file \fBMle2dSet\&.h\fP"
+.br
+.RI "This file contains generic support for a 2D Set implemented as a Windows DLL\&. "
+.ti -1c
+.RI "file \fBMle3dSet\&.h\fP"
+.br
+.RI "This file contains generic support for a 3D Set implemented as a Windows DLL\&. "
+.ti -1c
+.RI "file \fBMleIv3dSetInterface\&.h\fP"
+.br
+.RI "The interface of a 3D set of Inventor\&. "
+.ti -1c
+.RI "file \fBMleIvStageInterface\&.h\fP"
+.br
+.RI "The interface of the stage of Inventor\&. "
+.ti -1c
+.RI "file \fB3danimrp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Animation Registry property\&. "
+.ti -1c
+.RI "file \fB3dcamarp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Camera Aspect Ratio property\&. "
+.ti -1c
+.RI "file \fB3dcamfvp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Field of View property\&. "
+.ti -1c
+.RI "file \fB3dcamtp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Camera Type property\&. "
+.ti -1c
+.RI "file \fB3dcharrp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Character Registry property\&. "
+.ti -1c
+.RI "file \fB3dcomapp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Color Map property\&. "
+.ti -1c
+.RI "file \fB3derotp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Euler Angle Rotation property\&. "
+.ti -1c
+.RI "file \fB3dgeomrp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Geometry Registry property\&. "
+.ti -1c
+.RI "file \fB3dgeorwp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Geometry Registry property with Web I/O\&. "
+.ti -1c
+.RI "file \fB3dltap\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Light Angle property\&. "
+.ti -1c
+.RI "file \fB3dltdp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Light Dropoff Rate property\&. "
+.ti -1c
+.RI "file \fB3dltip\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Light Intensisty property\&. "
+.ti -1c
+.RI "file \fB3dltsp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Light Switch property\&. "
+.ti -1c
+.RI "file \fB3dlttp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Light Type property\&. "
+.ti -1c
+.RI "file \fB3dmatlrp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Material Registry property\&. "
+.ti -1c
+.RI "file \fB3dmodelp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Model property\&. "
+.ti -1c
+.RI "file \fB3dnodetp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Node Type property\&. "
+.ti -1c
+.RI "file \fB3dnscalp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Nonuniform Scale property\&. "
+.ti -1c
+.RI "file \fB3dpickp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Pickable property\&. "
+.ti -1c
+.RI "file \fB3dqrotp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Quaternion Rotation property\&. "
+.ti -1c
+.RI "file \fB3drendp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Render property\&. "
+.ti -1c
+.RI "file \fB3drgeomp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Rehearsal Geometry property\&. "
+.ti -1c
+.RI "file \fB3drstylp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Render Style property\&. "
+.ti -1c
+.RI "file \fB3dscenep\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Scene Graph property\&. "
+.ti -1c
+.RI "file \fB3dtexmpp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Texture Map property\&. "
+.ti -1c
+.RI "file \fB3dtextrp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Texture Registry property\&. "
+.ti -1c
+.RI "file \fB3dtranfp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Transform property\&. "
+.ti -1c
+.RI "file \fB3dtranlp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Translation property\&. "
+.ti -1c
+.RI "file \fB3dtranrp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Transform Registry property\&. "
+.ti -1c
+.RI "file \fB3duscalp\&.h\fP"
+.br
+.RI "This file defines the class for the 3D Uniform Scale property\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

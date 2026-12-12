@@ -1,0 +1,39 @@
+.TH "mle/Mle3dColorMapMediaRef.h" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/Mle3dColorMapMediaRef.h \- On MSWindows platforms, one of these defines must always be set when building application programs:  
+
+.SH SYNOPSIS
+.br
+.PP
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_3DCOLORMAPMEDIAREF_API\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+On MSWindows platforms, one of these defines must always be set when building application programs: 
+
+
+.IP "\(bu" 2
+'MLE_3DCOLORMAPMEDIAREF_DLL', when the application programmer is using the library in the form of a dynamic link library (DLL)
+.IP "\(bu" 2
+'MLE_3DCOLORMAPMEDIAREF_NOT_DLL', when the application programmer is using the library in the form of a static object library (LIB)
+.PP
+.PP
+Note that either MLE_3DCOLORMAPMEDIAREF_DLL or MLE_3DCOLORMAPMEDIAREF_NOT_DLL \fImust\fP be defined by the application programmer on MSWindows platforms, or else the #error statement will hit\&. Set up one or the other of these two defines in your compiler environment according to how the library was built -- as a DLL (use 'MLE_3DCOLORMAPMEDIAREF_DLL') or as a LIB (use 'MLE_3DCOLORMAPMEDIAREF_NOT_DLL')\&.
+.PP
+(Setting up defines for the compiler is typically done by either adding something like '/DMLE_3DCOLORMAPMEDIAREF_DLL' to the compiler's argument line (for command-line build processes), or by adding the define to the list of preprocessor symbols in your IDE GUI (in the MSVC IDE, this is done from the 'Project'->'Settings' menu, choose the 'C/C++' tab, then 'Preprocessor' from the dropdown box and add the appropriate define))\&.
+.PP
+It is extremely important that the application programmer uses the correct define, as using 'MLE_3DCOLORMAPMEDIAREF_NOT_DLL' when 'MLE_3DCOLORMAPMEDIAREF_DLL' is correct is likely to cause mysterious crashes\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_3DCOLORMAPMEDIAREF_API"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

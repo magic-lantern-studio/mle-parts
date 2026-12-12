@@ -1,0 +1,66 @@
+.TH "mle/myprop3p.h" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/myprop3p.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMyThreeProperty\fP"
+.br
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMyThreeProperty_HEADER\fP()"
+.br
+.ti -1c
+.RI "#define \fBMyThreeProperty_CONSTRUCTOR\fP()           \fBMyThreeProperty\fP(property1Name,property2Name,property3Name)"
+.br
+.ti -1c
+.RI "#define \fBMyThreeProperty_INIT_CLASS\fP(ACTOR)"
+.br
+.ti -1c
+.RI "#define \fBMyThreeProperty_INIT\fP()           \fBMyThreeProperty::init\fP(getRole(),property1Name,property2Name,property3Name)"
+.br
+.ti -1c
+.RI "#define \fBMyThreeProperty_PUSH\fP()           \fBMyThreeProperty::push\fP(getRole(),property1Name,property2Name,property3Name)"
+.br
+.ti -1c
+.RI "#define \fBMyThreeProperty_PULL\fP()           \fBMyThreeProperty::pull\fP(getRole(),property1Name,property2Name,property3Name)"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MyThreeProperty_CONSTRUCTOR()           \fBMyThreeProperty\fP(property1Name,property2Name,property3Name)"
+
+.SS "#define MyThreeProperty_HEADER()"
+\fBValue:\fP.PP
+.nf
+        Property1Type  property1Name; \\
+        Property1Type  property2Name; \\
+        Property3Type  property3Name
+.fi
+
+.SS "#define MyThreeProperty_INIT()           \fBMyThreeProperty::init\fP(getRole(),property1Name,property2Name,property3Name)"
+
+.SS "#define MyThreeProperty_INIT_CLASS(ACTOR)"
+\fBValue:\fP.PP
+.nf
+        mleRegisterActorMember(ACTOR, property1Name, Property1Type); \\
+        mleRegisterActorMember(ACTOR, property2Name, Property2Type); \\
+        mleRegisterActorMember(ACTOR, property3Name, Property3Type)
+.fi
+
+.SS "#define MyThreeProperty_PULL()           \fBMyThreeProperty::pull\fP(getRole(),property1Name,property2Name,property3Name)"
+
+.SS "#define MyThreeProperty_PUSH()           \fBMyThreeProperty::push\fP(getRole(),property1Name,property2Name,property3Name)"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

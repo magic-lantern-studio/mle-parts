@@ -1,0 +1,129 @@
+.TH "Mle3dTextureMapMediaRef" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dTextureMapMediaRef \- A Media Reference loader for texture maps\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <3dtexmpm\&.h>\fP
+.PP
+Inherits \fBMle3dTextureMapMediaRefInterface\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle3dTextureMapMediaRef\fP (void)"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "virtual \fB~Mle3dTextureMapMediaRef\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual void \fBinit\fP (void)"
+.br
+.RI "Initialize the media reference\&. "
+.ti -1c
+.RI "virtual void * \fBread\fP (void)"
+.br
+.RI "Read texture map data from the media reference\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle3dTextureMapMediaRefInterface\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle3dTextureMapMediaRefInterface\fP (void)"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+A Media Reference loader for texture maps\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle3dTextureMapMediaRef::Mle3dTextureMapMediaRef (void)"
+
+.PP
+Default constructor\&. 
+.SS "virtual Mle3dTextureMapMediaRef::~Mle3dTextureMapMediaRef (void)\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void Mle3dTextureMapMediaRef::init (void)\fR [virtual]\fP"
+
+.PP
+Initialize the media reference\&. 
+.SS "void Mle3dTextureMapMediaRef::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle3dTextureMapMediaRef::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle3dTextureMapMediaRef::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle3dTextureMapMediaRef::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void * Mle3dTextureMapMediaRef::read (void)\fR [virtual]\fP"
+
+.PP
+Read texture map data from the media reference\&. 
+.PP
+Implements \fBMle3dTextureMapMediaRefInterface\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

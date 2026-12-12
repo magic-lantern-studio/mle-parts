@@ -1,0 +1,194 @@
+.TH "Mle2dSet" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle2dSet \- Class definition for Inventor 2D Set\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <iv2dset\&.h>\fP
+.PP
+Inherits \fBMle2dSetInterface\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle2dSet\fP (void)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dSet\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBattach\fP (MleRole *curDel, MleRole *newRole)"
+.br
+.ti -1c
+.RI "virtual void \fBdetach\fP (MleRole *curRole)"
+.br
+.ti -1c
+.RI "virtual void \fBgetBounds\fP (MlScalar min[3], MlScalar max[3])"
+.br
+.RI "Get the bounding box of the set\&. "
+.ti -1c
+.RI "virtual MleRole * \fBpickRole\fP (int x, int y)"
+.br
+.RI "The topmost role at a point of the stage, or NULL\&. "
+.ti -1c
+.RI "virtual int \fBpushActor\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual int \fBpushActorToBottom\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual int \fBpopActor\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual int \fBpopActorToTop\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle2dSetInterface\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle2dSetInterface\fP (void)"
+.br
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBrender\fP (MleSet *set)"
+.br
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "MlVector2 \fBposition\fP"
+.br
+.ti -1c
+.RI "MlVector2 \fBsize\fP"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP * \fBm_headRole\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+Class definition for Inventor 2D Set\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle2dSet::Mle2dSet (void)"
+
+.SS "virtual Mle2dSet::~Mle2dSet (void)\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void Mle2dSet::attach (MleRole * curDel, MleRole * newRole)\fR [virtual]\fP"
+
+.SS "virtual void Mle2dSet::detach (MleRole * curRole)\fR [virtual]\fP"
+
+.SS "virtual void Mle2dSet::getBounds (MlScalar min[3], MlScalar max[3])\fR [virtual]\fP"
+
+.PP
+Get the bounding box of the set\&. 
+.PP
+Implements \fBMle2dSetInterface\fP\&.
+.SS "virtual void Mle2dSet::init (void)\fR [virtual]\fP"
+
+.SS "void Mle2dSet::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle2dSet::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle2dSet::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle2dSet::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual MleRole * Mle2dSet::pickRole (int x, int y)\fR [virtual]\fP"
+
+.PP
+The topmost role at a point of the stage, or NULL\&. 
+.PP
+Implements \fBMle2dSetInterface\fP\&.
+.SS "virtual int Mle2dSet::popActor (MleActor * actor)\fR [virtual]\fP"
+
+.SS "virtual int Mle2dSet::popActorToTop (MleActor * actor)\fR [virtual]\fP"
+
+.SS "virtual int Mle2dSet::pushActor (MleActor * actor)\fR [virtual]\fP"
+
+.SS "virtual int Mle2dSet::pushActorToBottom (MleActor * actor)\fR [virtual]\fP"
+
+.SS "static void Mle2dSet::render (MleSet * set)\fR [static]\fP"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMle2dRoleInterface\fP* Mle2dSet::m_headRole\fR [protected]\fP"
+
+.SS "MlVector2 Mle2dSet::position"
+
+.SS "MlVector2 Mle2dSet::size"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

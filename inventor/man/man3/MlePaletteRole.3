@@ -1,0 +1,149 @@
+.TH "MlePaletteRole" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MlePaletteRole \- This is a role that loads and sets a Windows color palette from a mediaref\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <paletted\&.h>\fP
+.PP
+Inherits \fBMle2dRole\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlePaletteRole\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~MlePaletteRole\fP ()"
+.br
+.ti -1c
+.RI "void \fBgetBounds\fP (MlScalar min[2], MlScalar max[2])"
+.br
+.RI "Get the bounding box of the role, in stage coordinates\&. "
+.ti -1c
+.RI "void \fBsetBounds\fP (MlScalar min[2], MlScalar max[2])"
+.br
+.RI "Set the bounding box of the role, in stage coordinates\&. "
+.ti -1c
+.RI "void \fBdraw\fP (void *data)"
+.br
+.RI "Draw the role\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle2dRole\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dRole\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dRole\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP ()"
+.br
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle2dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dRoleInterface\fP (void)"
+.br
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "void * \fBpalette\fP"
+.br
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Protected Attributes inherited from \fBMle2dRole\fP
+.in +1c
+.ti -1c
+.RI "MlScalar \fBm_bBoxMin\fP [2]"
+.br
+.ti -1c
+.RI "MlScalar \fBm_bBoxMax\fP [2]"
+.br
+.in -1c
+
+Protected Attributes inherited from \fBMle2dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP * \fBm_prev\fP"
+.br
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP * \fBm_next\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is a role that loads and sets a Windows color palette from a mediaref\&. 
+
+
+.PP
+\fBSee also\fP
+.RS 4
+MleWin32PaletteMediaRef,MlePaletteActor 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MlePaletteRole::MlePaletteRole (MleActor * actor)"
+
+.SS "virtual MlePaletteRole::~MlePaletteRole ()\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "void MlePaletteRole::draw (void * data)\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Draw the role\&. 
+.PP
+Implements \fBMle2dRole\fP\&.
+.SS "void MlePaletteRole::getBounds (MlScalar min[2], MlScalar max[2])\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Get the bounding box of the role, in stage coordinates\&. 
+.PP
+Reimplemented from \fBMle2dRole\fP\&.
+.SS "void MlePaletteRole::setBounds (MlScalar min[2], MlScalar max[2])\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Set the bounding box of the role, in stage coordinates\&. 
+.PP
+Reimplemented from \fBMle2dRole\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "void* MlePaletteRole::palette"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

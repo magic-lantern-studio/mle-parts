@@ -1,0 +1,246 @@
+.TH "Mle2dImgRole" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle2dImgRole \- This class defines a Role for displaying 2D images\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <2dimgd\&.h>\fP
+.PP
+Inherits \fBMle2dImgRoleInterface\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle2dImgRole\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dImgRole\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBscreenLocation\fP (MlVector2 &pos)"
+.br
+.RI "Update the position where the image is drawn, in screen coordinates; the lower left is the image origin\&. "
+.ti -1c
+.RI "virtual void \fBload\fP (MlMediaRef img)"
+.br
+.RI "Read an image from a media reference of the workprint\&. "
+.ti -1c
+.RI "virtual void \fBload\fP (MleMediaRef *img)"
+.br
+.RI "Read an image from a media reference\&. "
+.ti -1c
+.RI "virtual void \fBdisplay\fP (int state)"
+.br
+.RI "Display the image (TRUE) or not (FALSE)\&. "
+.ti -1c
+.RI "virtual void \fBdraw\fP (void *data)"
+.br
+.RI "Draw the role\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle2dImgRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dImgRoleInterface\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dImgRoleInterface\fP (void)"
+.br
+.in -1c
+
+Public Member Functions inherited from \fBMle2dRole\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dRole\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dRole\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP ()"
+.br
+.ti -1c
+.RI "virtual void \fBgetBounds\fP (MlScalar min[2], MlScalar max[2])"
+.br
+.RI "Get the bounding box of the role, in stage coordinates\&. "
+.ti -1c
+.RI "virtual void \fBsetBounds\fP (MlScalar min[2], MlScalar max[2])"
+.br
+.RI "Set the bounding box of the role, in stage coordinates\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle2dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP (MleActor *actor)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dRoleInterface\fP (void)"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "MlVector2 \fBscreenPosition\fP"
+.br
+.ti -1c
+.RI "int \fBdisplayState\fP"
+.br
+.ti -1c
+.RI "unsigned char * \fBimageData\fP"
+.br
+.in -1c
+
+Protected Attributes inherited from \fBMle2dRole\fP
+.in +1c
+.ti -1c
+.RI "MlScalar \fBm_bBoxMin\fP [2]"
+.br
+.ti -1c
+.RI "MlScalar \fBm_bBoxMax\fP [2]"
+.br
+.in -1c
+
+Protected Attributes inherited from \fBMle2dRoleInterface\fP
+.in +1c
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP * \fBm_prev\fP"
+.br
+.ti -1c
+.RI "\fBMle2dRoleInterface\fP * \fBm_next\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class defines a Role for displaying 2D images\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle2dImgRole::Mle2dImgRole (MleActor * actor)"
+
+.SS "virtual Mle2dImgRole::~Mle2dImgRole (void)\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void Mle2dImgRole::display (int state)\fR [virtual]\fP"
+
+.PP
+Display the image (TRUE) or not (FALSE)\&. 
+.PP
+Implements \fBMle2dImgRoleInterface\fP\&.
+.SS "virtual void Mle2dImgRole::draw (void * data)\fR [virtual]\fP"
+
+.PP
+Draw the role\&. 
+.PP
+Implements \fBMle2dRole\fP\&.
+.SS "virtual void Mle2dImgRole::load (MleMediaRef * img)\fR [virtual]\fP"
+
+.PP
+Read an image from a media reference\&. 
+.PP
+Implements \fBMle2dImgRoleInterface\fP\&.
+.SS "virtual void Mle2dImgRole::load (MlMediaRef img)\fR [virtual]\fP"
+
+.PP
+Read an image from a media reference of the workprint\&. 
+.PP
+Implements \fBMle2dImgRoleInterface\fP\&.
+.SS "void Mle2dImgRole::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle2dImgRole::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle2dImgRole::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle2dImgRole::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void Mle2dImgRole::screenLocation (MlVector2 & pos)\fR [virtual]\fP"
+
+.PP
+Update the position where the image is drawn, in screen coordinates; the lower left is the image origin\&. 
+.PP
+Implements \fBMle2dImgRoleInterface\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "int Mle2dImgRole::displayState\fR [protected]\fP"
+
+.SS "unsigned char* Mle2dImgRole::imageData\fR [protected]\fP"
+
+.SS "MlVector2 Mle2dImgRole::screenPosition\fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

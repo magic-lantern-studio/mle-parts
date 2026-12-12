@@ -1,0 +1,64 @@
+.TH "mle/myprop2p.h" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/myprop2p.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMyTwoProperty\fP"
+.br
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMyTwoProperty_HEADER\fP()"
+.br
+.ti -1c
+.RI "#define \fBMyTwoProperty_CONSTRUCTOR\fP()           \fBMyTwoProperty\fP(property1Name,property2Name)"
+.br
+.ti -1c
+.RI "#define \fBMyTwoProperty_INIT_CLASS\fP(ACTOR)"
+.br
+.ti -1c
+.RI "#define \fBMyTwoProperty_INIT\fP()           \fBMyTwoProperty::init\fP(getRole(),property1Name,property2Name)"
+.br
+.ti -1c
+.RI "#define \fBMyTwoProperty_PUSH\fP()           \fBMyTwoProperty::push\fP(getRole(),property1Name,property2Name)"
+.br
+.ti -1c
+.RI "#define \fBMyTwoProperty_PULL\fP()           \fBMyTwoProperty::pull\fP(getRole(),property1Name,property2Name)"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MyTwoProperty_CONSTRUCTOR()           \fBMyTwoProperty\fP(property1Name,property2Name)"
+
+.SS "#define MyTwoProperty_HEADER()"
+\fBValue:\fP.PP
+.nf
+        Property1Type  property1Name; \\
+        Property2Type  property2Name
+.fi
+
+.SS "#define MyTwoProperty_INIT()           \fBMyTwoProperty::init\fP(getRole(),property1Name,property2Name)"
+
+.SS "#define MyTwoProperty_INIT_CLASS(ACTOR)"
+\fBValue:\fP.PP
+.nf
+        mleRegisterActorMember(ACTOR, property1Name, Property1Type); \\
+        mleRegisterActorMember(ACTOR, property2Name, Property2Type)
+.fi
+
+.SS "#define MyTwoProperty_PULL()           \fBMyTwoProperty::pull\fP(getRole(),property1Name,property2Name)"
+
+.SS "#define MyTwoProperty_PUSH()           \fBMyTwoProperty::push\fP(getRole(),property1Name,property2Name)"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

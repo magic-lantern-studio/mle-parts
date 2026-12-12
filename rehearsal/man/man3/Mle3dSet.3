@@ -1,0 +1,360 @@
+.TH "Mle3dSet" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dSet
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <iv3dset\&.h>\fP
+.PP
+Inherits \fBMleIv3dSetInterface\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle3dSet\fP (void)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle3dSet\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBattach\fP (MleRole *parent, MleRole *child)"
+.br
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.ti -1c
+.RI "virtual int \fBsetCameraTransform\fP (MlTransform *t)"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraTransform\fP (MlTransform *t)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraPosition\fP (const MlVector3 *position)"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraPosition\fP (MlVector3 *position)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraOrientation\fP (const MlRotation *orientation)"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraOrientation\fP (MlRotation *orientation)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraNearClipping\fP (MlScalar nearPlane)"
+.br
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraNearClipping\fP (void)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraFarClipping\fP (MlScalar farPlane)"
+.br
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraFarClipping\fP (void)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraAspect\fP (MlScalar aspect)"
+.br
+.RI "Set the aspect ratio of the camera; zero means the aspect ratio of the stage\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraAspect\fP (void)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraPerspectiveFieldOfView\fP (MlScalar fov)"
+.br
+.RI "Make the camera a perspective camera with a field of view (the height angle, in radians), with the state of the camera before\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraPerspectiveFieldOfView\fP (void)"
+.br
+.RI "The field of view of a perspective camera, or zero for an orthographic camera\&. "
+.ti -1c
+.RI "virtual int \fBsetCameraOrthographicViewHeight\fP (MlScalar height)"
+.br
+.RI "Make the camera an orthographic camera with a view height, with the state of the camera before\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraOrthographicViewHeight\fP (void)"
+.br
+.RI "The view height of an orthographic camera, or zero for a perspective camera\&. "
+.ti -1c
+.RI "virtual const char ** \fBgetFunctions\fP ()"
+.br
+.ti -1c
+.RI "virtual const char ** \fBgetFunctionAttributes\fP (char *functionName)"
+.br
+.ti -1c
+.RI "virtual void \fBprojectScreenCoordinates\fP (int x, int y, MlScalar *coord)"
+.br
+.ti -1c
+.RI "virtual void \fBintersectScreenCoordinates\fP (int x, int y, MlScalar *coord)"
+.br
+.ti -1c
+.RI "virtual SoPath * \fBgetPickPath\fP (const SbVec2s &point)"
+.br
+.RI "The path to what is picked at a point of the stage, or NULL\&. "
+.ti -1c
+.RI "virtual SoSeparator * \fBgetRoot\fP (void) const"
+.br
+.RI "The root of the scene graph of the set\&. "
+.ti -1c
+.RI "virtual SoCamera * \fBgetCamera\fP (void) const"
+.br
+.RI "The camera of the set (perspective or orthographic)\&. "
+.ti -1c
+.RI "SoSwitch * \fBgetCameraSwitch\fP (void) const"
+.br
+.in -1c
+
+Public Member Functions inherited from \fBMleIv3dSetInterface\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleIv3dSetInterface\fP (void)"
+.br
+.in -1c
+
+Public Member Functions inherited from \fBMle3dSetInterface\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle3dSetInterface\fP (void)"
+.br
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBgetStageSize\fP (int *width, int *height)"
+.br
+.in -1c
+.SS "Static Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBcameraCB\fP (\fBMle3dSet\fP *set, SoFieldSensor *)"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "SoSeparator * \fBm_root\fP"
+.br
+.RI "Root of the set scene graph\&. "
+.ti -1c
+.RI "SoSwitch * \fBm_cameraSwitch\fP"
+.br
+.RI "Switch over ortho and perspective cameras\&. "
+.ti -1c
+.RI "SoRotation * \fBm_lightRot\fP"
+.br
+.ti -1c
+.RI "SoFieldSensor * \fBm_cameraSensor\fP"
+.br
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMle3dSetInterface\fP
+.in +1c
+.ti -1c
+.RI "static \fBMle3dSetInterface\fP * \fBof\fP (MleSet *set)"
+.br
+.RI "The 3D set of a set: NULL for no set and, in a workprint flavor (where a set knows its class), for a set that is not a 3D set\&. "
+.in -1c
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle3dSet::Mle3dSet (void)"
+
+.SS "virtual Mle3dSet::~Mle3dSet (void)\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void Mle3dSet::attach (MleRole * parent, MleRole * child)\fR [virtual]\fP"
+
+.SS "static void Mle3dSet::cameraCB (\fBMle3dSet\fP * set, SoFieldSensor *)\fR [static]\fP, \fR [protected]\fP"
+
+.SS "virtual SoCamera * Mle3dSet::getCamera (void) const\fR [virtual]\fP"
+
+.PP
+The camera of the set (perspective or orthographic)\&. 
+.PP
+Implements \fBMleIv3dSetInterface\fP\&.
+.SS "virtual MlScalar Mle3dSet::getCameraAspect (void)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual MlScalar Mle3dSet::getCameraFarClipping (void)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual MlScalar Mle3dSet::getCameraNearClipping (void)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual void Mle3dSet::getCameraOrientation (MlRotation * orientation)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual MlScalar Mle3dSet::getCameraOrthographicViewHeight (void)\fR [virtual]\fP"
+
+.PP
+The view height of an orthographic camera, or zero for a perspective camera\&. 
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual MlScalar Mle3dSet::getCameraPerspectiveFieldOfView (void)\fR [virtual]\fP"
+
+.PP
+The field of view of a perspective camera, or zero for an orthographic camera\&. 
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual void Mle3dSet::getCameraPosition (MlVector3 * position)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "SoSwitch * Mle3dSet::getCameraSwitch (void) const\fR [inline]\fP"
+
+.SS "virtual void Mle3dSet::getCameraTransform (MlTransform * t)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual const char ** Mle3dSet::getFunctionAttributes (char * functionName)\fR [virtual]\fP"
+
+.SS "virtual const char ** Mle3dSet::getFunctions ()\fR [virtual]\fP"
+
+.SS "virtual SoPath * Mle3dSet::getPickPath (const SbVec2s & point)\fR [virtual]\fP"
+
+.PP
+The path to what is picked at a point of the stage, or NULL\&. The caller owns the path\&. 
+.PP
+Implements \fBMleIv3dSetInterface\fP\&.
+.SS "virtual SoSeparator * Mle3dSet::getRoot (void) const\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+The root of the scene graph of the set\&. 
+.PP
+Implements \fBMleIv3dSetInterface\fP\&.
+.SS "void Mle3dSet::getStageSize (int * width, int * height)\fR [protected]\fP"
+
+.SS "virtual void Mle3dSet::init (void)\fR [virtual]\fP"
+
+.SS "virtual void Mle3dSet::intersectScreenCoordinates (int x, int y, MlScalar * coord)\fR [virtual]\fP"
+
+.SS "void Mle3dSet::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle3dSet::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle3dSet::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle3dSet::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void Mle3dSet::projectScreenCoordinates (int x, int y, MlScalar * coord)\fR [virtual]\fP"
+
+.SS "virtual int Mle3dSet::setCameraAspect (MlScalar aspect)\fR [virtual]\fP"
+
+.PP
+Set the aspect ratio of the camera; zero means the aspect ratio of the stage\&. 
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraFarClipping (MlScalar farPlane)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraNearClipping (MlScalar nearPlane)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraOrientation (const MlRotation * orientation)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraOrthographicViewHeight (MlScalar height)\fR [virtual]\fP"
+
+.PP
+Make the camera an orthographic camera with a view height, with the state of the camera before\&. 
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraPerspectiveFieldOfView (MlScalar fov)\fR [virtual]\fP"
+
+.PP
+Make the camera a perspective camera with a field of view (the height angle, in radians), with the state of the camera before\&. 
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraPosition (const MlVector3 * position)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SS "virtual int Mle3dSet::setCameraTransform (MlTransform * t)\fR [virtual]\fP"
+
+.PP
+Implements \fBMle3dSetInterface\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "SoFieldSensor* Mle3dSet::m_cameraSensor\fR [protected]\fP"
+
+.SS "SoSwitch* Mle3dSet::m_cameraSwitch\fR [protected]\fP"
+
+.PP
+Switch over ortho and perspective cameras\&. 
+.SS "SoRotation* Mle3dSet::m_lightRot\fR [protected]\fP"
+
+.SS "SoSeparator* Mle3dSet::m_root\fR [protected]\fP"
+
+.PP
+Root of the set scene graph\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

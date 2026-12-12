@@ -1,0 +1,34 @@
+.TH "Mle3dBoundingBoxCarrier" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dBoundingBoxCarrier \- @biref 3D Bounding Box property carrier\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <3dbboxc\&.h>\fP
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBgetBounds\fP (MleRole *role, MlVector3 &min, MlVector3 &max)"
+.br
+.RI "Puts the minimum of each coordinate component in min, and the maximum of each coordinate component in max\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+@biref 3D Bounding Box property carrier\&. 
+
+This class allows querying a role for a bounding box of its representation\&. It will be implemented on each graphics substrate in the appropriate way\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "static void Mle3dBoundingBoxCarrier::getBounds (MleRole * role, MlVector3 & min, MlVector3 & max)\fR [static]\fP"
+
+.PP
+Puts the minimum of each coordinate component in min, and the maximum of each coordinate component in max\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.
