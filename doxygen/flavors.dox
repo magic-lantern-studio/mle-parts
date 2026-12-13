@@ -1,0 +1,107 @@
+// How the flavors differ in behavior, or in a declaration that all of them
+// have. What only the rehearsal flavor declares is marked by flavor-filter.py.
+
+/** \class MleIvStage
+ *  \par Flavors
+ *  In the **rehearsal** flavor the stage is built around the Open Inventor
+ *  viewers (examiner, fly and plane, see setViewer()), and can be offscreen. It
+ *  has editing cameras, a grid, snapping and manipulators, and an edit mode in
+ *  which the user works on the title. In the **runtime** and **inventor**
+ *  flavors it is a plain render area.
+ */
+
+/** \var MleIvStage::m_viewer
+ *  \par Flavors
+ *  A full viewer (`SoXtFullViewer`) in the rehearsal flavor, as declared here;
+ *  a render area (`SoXtRenderArea`) in the runtime and inventor flavors.
+ */
+
+/** \class Mle3dSet
+ *  \par Flavors
+ *  The **rehearsal** flavor tells the stage when the camera of the set is
+ *  changed, and adds functions for picking and for placing on the screen. The
+ *  **runtime** flavor assumes a stage of 640 by 480; the others ask the stage
+ *  for its size.
+ */
+
+/** \class Mle2dSet
+ *  \par Flavors
+ *  The **rehearsal** flavor adds picking and reordering of the actors of the
+ *  set. Its bounds are fixed at 640 by 480.
+ */
+
+/** \class Mle3dRole
+ *  \par Flavors
+ *  The **rehearsal** flavor records the node of the role for picking. The
+ *  **inventor** and **rehearsal** flavors drop a media reference that does not
+ *  have the interface the role asks for; the **runtime** flavor does not check.
+ */
+
+/** \class Mle2dImgRole
+ *  \par Flavors
+ *  The **rehearsal** flavor draws the image for the size of the stage. The
+ *  **runtime** and **inventor** flavors assume a stage of 640 by 480.
+ */
+
+/** \class Mle3dPickableCarrier
+ *  \par Flavors
+ *  Only the **rehearsal** flavor makes the role pickable. In the others set()
+ *  does nothing and returns FALSE.
+ */
+
+/** \class Mle3dModelCarrier
+ *  \par Flavors
+ *  The **rehearsal** flavor prints an error when the model cannot be read.
+ */
+
+/** \class Mle3dSceneGraphCarrier
+ *  \par Flavors
+ *  The **rehearsal** flavor prints an error when the property has no value.
+ */
+
+/** \class Mle3dCharacterRegistryCarrier
+ *  \par Flavors
+ *  The **rehearsal** flavor prints an error when the property has no value.
+ */
+
+/** \class Mle3dAnimationRegistryCarrier
+ *  \par Flavors
+ *  The **rehearsal** flavor prints an error when the property has no value.
+ */
+
+/** \class Mle3dGeometryRegistryCarrier
+ *  \par Flavors
+ *  The **rehearsal** flavor prints an error when the registry cannot be read.
+ */
+
+/** \class Mle3dRehearsalGeometryCarrier
+ *  \par Flavors
+ *  The **rehearsal** flavor prints an error when the property has no value.
+ */
+
+/** \class Mle3dRoleInterface
+ *  \par Flavors
+ *  In the **inventor** and **rehearsal** flavors cast() returns NULL for a role
+ *  that does not have this interface. The **runtime** flavor does not check.
+ */
+
+/** \class Mle3dSetInterface
+ *  \par Flavors
+ *  In the **inventor** and **rehearsal** flavors cast() returns NULL for a set
+ *  that does not have this interface. The **runtime** flavor does not check.
+ */
+
+// Rehearsal declarations that flavor-filter.py does not reach: the second and
+// third names of one declaration, and a type written over several lines.
+
+/** \var MleIvStage::m_flyVwr
+ *  \rehearsalonly
+ */
+
+/** \var MleIvStage::m_planeVwr
+ *  \rehearsalonly
+ */
+
+/** \typedef MleIvStage::SetDrawOrder
+ *  \rehearsalonly
+ */

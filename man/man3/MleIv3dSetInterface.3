@@ -1,0 +1,144 @@
+.TH "MleIv3dSetInterface" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleIv3dSetInterface \- The interface of a 3D set of Inventor: what the stage of Inventor asks of it\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleIv3dSetInterface\&.h>\fP
+.PP
+Inherits \fBMle3dSetInterface\fP\&.
+.PP
+Inherited by \fBMle3dSet\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleIv3dSetInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual SoSeparator * \fBgetRoot\fP (void) const =0"
+.br
+.RI "The root of the scene graph of the set\&. "
+.ti -1c
+.RI "virtual SoCamera * \fBgetCamera\fP (void) const =0"
+.br
+.RI "The camera of the set (perspective or orthographic)\&. "
+.ti -1c
+.RI "virtual SoPath * \fBgetPickPath\fP (const SbVec2s &point)=0"
+.br
+.RI "The path to what is picked at a point of the stage, or NULL\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMle3dSetInterface\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle3dSetInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraTransform\fP (MlTransform *t)=0"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraTransform\fP (MlTransform *t)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraPosition\fP (const MlVector3 *position)=0"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraPosition\fP (MlVector3 *position)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraOrientation\fP (const MlRotation *orientation)=0"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraOrientation\fP (MlRotation *orientation)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraNearClipping\fP (MlScalar nearPlane)=0"
+.br
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraNearClipping\fP (void)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraFarClipping\fP (MlScalar farPlane)=0"
+.br
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraFarClipping\fP (void)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraAspect\fP (MlScalar aspect)=0"
+.br
+.RI "Set the aspect ratio of the camera; zero means the aspect ratio of the stage\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraAspect\fP (void)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraPerspectiveFieldOfView\fP (MlScalar fov)=0"
+.br
+.RI "Make the camera a perspective camera with a field of view (the height angle, in radians), with the state of the camera before\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraPerspectiveFieldOfView\fP (void)=0"
+.br
+.RI "The field of view of a perspective camera, or zero for an orthographic camera\&. "
+.ti -1c
+.RI "virtual int \fBsetCameraOrthographicViewHeight\fP (MlScalar height)=0"
+.br
+.RI "Make the camera an orthographic camera with a view height, with the state of the camera before\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraOrthographicViewHeight\fP (void)=0"
+.br
+.RI "The view height of an orthographic camera, or zero for a perspective camera\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMle3dSetInterface\fP
+.in +1c
+.ti -1c
+.RI "static \fBMle3dSetInterface\fP * \fBof\fP (MleSet *set)"
+.br
+.RI "The 3D set of a set: NULL for no set and, in a workprint flavor (where a set knows its class), for a set that is not a 3D set\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The interface of a 3D set of Inventor: what the stage of Inventor asks of it\&. 
+
+It is only a header: a part that uses it needs no library of the part that implements it (a virtual function needs no symbol to be linked), so that the parts can be loaded in any order as DSOs or DLLs\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual MleIv3dSetInterface::~MleIv3dSetInterface (void)\fR [inline]\fP, \fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual SoCamera * MleIv3dSetInterface::getCamera (void) const\fR [pure virtual]\fP"
+
+.PP
+The camera of the set (perspective or orthographic)\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual SoPath * MleIv3dSetInterface::getPickPath (const SbVec2s & point)\fR [pure virtual]\fP"
+
+.PP
+The path to what is picked at a point of the stage, or NULL\&. The caller owns the path\&. 
+.PP
+\fBRehearsal flavor only\fP
+.RS 4
+Not declared in the runtime and inventor flavors\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual SoSeparator * MleIv3dSetInterface::getRoot (void) const\fR [pure virtual]\fP"
+
+.PP
+The root of the scene graph of the set\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

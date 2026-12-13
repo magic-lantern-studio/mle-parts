@@ -1,0 +1,61 @@
+.TH "MleIvStageInterface" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleIvStageInterface \- The interface of the stage of Inventor: what the sets of Inventor ask of it, beyond MleStage (addSet and removeSet): in rehearsal, that the camera of a set moved\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleIvStageInterface\&.h>\fP
+.PP
+Inherits MleStage\&.
+.PP
+Inherited by \fBMleIvStage\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleIvStageInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBsetCameraMoved\fP (MleSet *set, SoCamera *camera)=0"
+.br
+.RI "Called by a set when its camera moves\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The interface of the stage of Inventor: what the sets of Inventor ask of it, beyond MleStage (addSet and removeSet): in rehearsal, that the camera of a set moved\&. 
+
+It is only a header: a part that uses it needs no library of the part that implements it (a virtual function needs no symbol to be linked), so that the parts can be loaded in any order as DSOs or DLLs\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual MleIvStageInterface::~MleIvStageInterface (void)\fR [inline]\fP, \fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void MleIvStageInterface::setCameraMoved (MleSet * set, SoCamera * camera)\fR [pure virtual]\fP"
+
+.PP
+Called by a set when its camera moves\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIset\fP The set\&. 
+.br
+\fIcamera\fP The Inventor camera of the set\&. 
+.RE
+.PP
+\fBRehearsal flavor only\fP
+.RS 4
+Not declared in the runtime and inventor flavors\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleIvStage\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

@@ -1,0 +1,183 @@
+.TH "Mle3dSetInterface" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dSetInterface \- The interface of a 3D set: its camera, which the camera carrier (\fBMle3dCameraCarrier\fP) and the actors use\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <Mle3dSetInterface\&.h>\fP
+.PP
+Inherits MleSet\&.
+.PP
+Inherited by \fBMleIv3dSetInterface\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle3dSetInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraTransform\fP (MlTransform *t)=0"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraTransform\fP (MlTransform *t)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraPosition\fP (const MlVector3 *position)=0"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraPosition\fP (MlVector3 *position)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraOrientation\fP (const MlRotation *orientation)=0"
+.br
+.ti -1c
+.RI "virtual void \fBgetCameraOrientation\fP (MlRotation *orientation)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraNearClipping\fP (MlScalar nearPlane)=0"
+.br
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraNearClipping\fP (void)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraFarClipping\fP (MlScalar farPlane)=0"
+.br
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraFarClipping\fP (void)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraAspect\fP (MlScalar aspect)=0"
+.br
+.RI "Set the aspect ratio of the camera; zero means the aspect ratio of the stage\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraAspect\fP (void)=0"
+.br
+.ti -1c
+.RI "virtual int \fBsetCameraPerspectiveFieldOfView\fP (MlScalar fov)=0"
+.br
+.RI "Make the camera a perspective camera with a field of view (the height angle, in radians), with the state of the camera before\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraPerspectiveFieldOfView\fP (void)=0"
+.br
+.RI "The field of view of a perspective camera, or zero for an orthographic camera\&. "
+.ti -1c
+.RI "virtual int \fBsetCameraOrthographicViewHeight\fP (MlScalar height)=0"
+.br
+.RI "Make the camera an orthographic camera with a view height, with the state of the camera before\&. "
+.ti -1c
+.RI "virtual MlScalar \fBgetCameraOrthographicViewHeight\fP (void)=0"
+.br
+.RI "The view height of an orthographic camera, or zero for a perspective camera\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static \fBMle3dSetInterface\fP * \fBof\fP (MleSet *set)"
+.br
+.RI "The 3D set of a set: NULL for no set and, in a workprint flavor (where a set knows its class), for a set that is not a 3D set\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The interface of a 3D set: its camera, which the camera carrier (\fBMle3dCameraCarrier\fP) and the actors use\&. 
+
+It is only a header: a part that uses it needs no library of the part that implements it (a virtual function needs no symbol to be linked), so that the parts can be loaded in any order as DSOs or DLLs\&.
+.PP
+\fBFlavors\fP
+.RS 4
+In the \fBinventor\fP and \fBrehearsal\fP flavors cast() returns NULL for a set that does not have this interface\&. The \fBruntime\fP flavor does not check\&. 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual Mle3dSetInterface::~Mle3dSetInterface (void)\fR [inline]\fP, \fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual MlScalar Mle3dSetInterface::getCameraAspect (void)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual MlScalar Mle3dSetInterface::getCameraFarClipping (void)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual MlScalar Mle3dSetInterface::getCameraNearClipping (void)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual void Mle3dSetInterface::getCameraOrientation (MlRotation * orientation)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual MlScalar Mle3dSetInterface::getCameraOrthographicViewHeight (void)\fR [pure virtual]\fP"
+
+.PP
+The view height of an orthographic camera, or zero for a perspective camera\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual MlScalar Mle3dSetInterface::getCameraPerspectiveFieldOfView (void)\fR [pure virtual]\fP"
+
+.PP
+The field of view of a perspective camera, or zero for an orthographic camera\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual void Mle3dSetInterface::getCameraPosition (MlVector3 * position)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual void Mle3dSetInterface::getCameraTransform (MlTransform * t)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "static \fBMle3dSetInterface\fP * Mle3dSetInterface::of (MleSet * set)\fR [inline]\fP, \fR [static]\fP"
+
+.PP
+The 3D set of a set: NULL for no set and, in a workprint flavor (where a set knows its class), for a set that is not a 3D set\&. In the runtime flavor the set must be a 3D set\&. 
+.SS "virtual int Mle3dSetInterface::setCameraAspect (MlScalar aspect)\fR [pure virtual]\fP"
+
+.PP
+Set the aspect ratio of the camera; zero means the aspect ratio of the stage\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraFarClipping (MlScalar farPlane)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraNearClipping (MlScalar nearPlane)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraOrientation (const MlRotation * orientation)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraOrthographicViewHeight (MlScalar height)\fR [pure virtual]\fP"
+
+.PP
+Make the camera an orthographic camera with a view height, with the state of the camera before\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraPerspectiveFieldOfView (MlScalar fov)\fR [pure virtual]\fP"
+
+.PP
+Make the camera a perspective camera with a field of view (the height angle, in radians), with the state of the camera before\&. 
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraPosition (const MlVector3 * position)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+.SS "virtual int Mle3dSetInterface::setCameraTransform (MlTransform * t)\fR [pure virtual]\fP"
+
+.PP
+Implemented in \fBMle3dSet\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

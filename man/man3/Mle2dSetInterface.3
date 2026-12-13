@@ -1,0 +1,73 @@
+.TH "Mle2dSetInterface" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle2dSetInterface \- The interface of a 2D set: what the stage asks of it\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <Mle2dSetInterface\&.h>\fP
+.PP
+Inherits MleSet\&.
+.PP
+Inherited by \fBMle2dSet\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~Mle2dSetInterface\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBgetBounds\fP (MlScalar min[3], MlScalar max[3])=0"
+.br
+.RI "Get the bounding box of the set\&. "
+.ti -1c
+.RI "virtual MleRole * \fBpickRole\fP (int x, int y)=0"
+.br
+.RI "The topmost role at a point of the stage, or NULL\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The interface of a 2D set: what the stage asks of it\&. 
+
+(A role detaches itself from its set with MleSet::detach\&.)
+.PP
+It is only a header: a part that uses it needs no library of the part that implements it (a virtual function needs no symbol to be linked), so that the parts can be loaded in any order as DSOs or DLLs\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual Mle2dSetInterface::~Mle2dSetInterface (void)\fR [inline]\fP, \fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void Mle2dSetInterface::getBounds (MlScalar min[3], MlScalar max[3])\fR [pure virtual]\fP"
+
+.PP
+Get the bounding box of the set\&. 
+.PP
+\fBRehearsal flavor only\fP
+.RS 4
+Not declared in the runtime and inventor flavors\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMle2dSet\fP\&.
+.SS "virtual MleRole * Mle2dSetInterface::pickRole (int x, int y)\fR [pure virtual]\fP"
+
+.PP
+The topmost role at a point of the stage, or NULL\&. 
+.PP
+\fBRehearsal flavor only\fP
+.RS 4
+Not declared in the runtime and inventor flavors\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMle2dSet\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

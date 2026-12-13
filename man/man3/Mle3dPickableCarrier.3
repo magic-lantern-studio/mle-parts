@@ -1,0 +1,48 @@
+.TH "Mle3dPickableCarrier" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dPickableCarrier \- 3D Pickable property carrier\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <3dpickc\&.h>\fP
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static int \fBset\fP (MleRole *role, int pickable)"
+.br
+.ti -1c
+.RI "static int \fBget\fP (MleRole *role, int &pickable)"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+3D Pickable property carrier\&. 
+
+This activates or deactivates picking from the tools on a \fBMle3dRole\fP\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMle3dRole\fP
+.RE
+.PP
+\fBFlavors\fP
+.RS 4
+Only the \fBrehearsal\fP flavor makes the role pickable\&. In the others \fBset()\fP does nothing and returns FALSE\&. 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "static int Mle3dPickableCarrier::get (MleRole * role, int & pickable)\fR [static]\fP"
+
+.SS "static int Mle3dPickableCarrier::set (MleRole * role, int pickable)\fR [static]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

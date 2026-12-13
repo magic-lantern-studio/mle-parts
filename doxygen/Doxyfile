@@ -1,10 +1,10 @@
-# Doxygen configuration common to the three flavors of the mle-parts API
-# pages. generate.sh adds <flavor>.cfg to it, sets PARTS_SRC (the Parts
-# directory of a checkout of the sources) and runs doxygen from the root of the
-# gh-pages branch.
+# Doxygen configuration of the mle-parts API pages. generate.sh sets PARTS_SRC
+# (the Parts directory of a checkout of the sources) and runs doxygen from the
+# root of the gh-pages branch.
 
 PROJECT_NAME           = "mle-parts"
 PROJECT_NUMBER         = 1.0.0
+PROJECT_BRIEF          = "Magic Lantern Parts API"
 
 STRIP_FROM_PATH        = . \
                          $(PARTS_SRC)/actors/common/include \
@@ -22,11 +22,14 @@ JAVADOC_AUTOBRIEF      = YES
 ENABLE_PREPROCESSING   = YES
 MACRO_EXPANSION        = YES
 EXPAND_ONLY_PREDEF     = YES
-# MLE_DEBUG: include what only a Debug build declares. <flavor>.cfg adds the
-# definitions of its flavor.
+# The flavors are documented once. The definitions are those of the rehearsal
+# flavor, whose headers declare all that the others declare; MLE_DEBUG adds what
+# only a Debug build declares.
 PREDEFINED             = __linux__ \
                          __cplusplus \
                          MLE_DEBUG \
+                         MLE_REHEARSAL \
+                         MLE_DIGITAL_WORKPRINT \
                          ML_FIXED_POINT=0 \
                          MLE_XT \
                          MLE_ESCAPEACTOR_API= \
@@ -44,6 +47,12 @@ PREDEFINED             = __linux__ \
                          "MLE_STAGE_INTERFACE_HEADER(c,b)=" \
                          "MLE_MEDIAREF_INTERFACE_HEADER(c,b)="
 
+# What only the rehearsal flavor declares is marked where it is declared, and
+# listed on the page "Rehearsal flavor only".
+FILTER_PATTERNS        = "*.h=python3 doxygen/flavor-filter.py"
+ALIASES                = rehearsalonly="\xrefitem rehearsal \"Rehearsal flavor only\" \"Rehearsal flavor only\" Not declared in the runtime and inventor flavors."
+
+OUTPUT_DIRECTORY       = .
 HTML_OUTPUT            = .
 GENERATE_HTML          = YES
 GENERATE_TREEVIEW      = YES
@@ -58,3 +67,115 @@ MAN_LINKS              = YES
 GENERATE_LATEX         = NO
 HAVE_DOT               = NO
 QUIET                  = YES
+
+USE_MDFILE_AS_MAINPAGE = doxygen/overview.md
+INPUT                  = doxygen/overview.md \
+                         doxygen/flavors.dox \
+                         $(PARTS_SRC)/actors/common/include/mle/escapea.h \
+                         $(PARTS_SRC)/actors/common/include/mle/MleEscapeActor.h \
+                         $(PARTS_SRC)/actors/common/include/mle/3dcama.h \
+                         $(PARTS_SRC)/actors/common/include/mle/Mle3dCameraActor.h \
+                         $(PARTS_SRC)/actors/common/include/mle/2dimga.h \
+                         $(PARTS_SRC)/actors/common/include/mle/Mle2dImageActor.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/3dcomapm.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/3dmodelm.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/3dtexmpm.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/imagmref.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle2dImageMediaRef.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle3dColorMapMediaRef.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle3dModelMediaRef.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle3dTextureMapMediaRef.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle3dColorMapMediaRefInterface.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle3dModelMediaRefInterface.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/Mle3dTextureMapMediaRefInterface.h \
+                         $(PARTS_SRC)/mediaref/common/include/mle/MleImageMediaRefInterface.h \
+                         $(PARTS_SRC)/roles/common/include/mle/2dimgd.h \
+                         $(PARTS_SRC)/roles/common/include/mle/2drole.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3danimd.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3danimrc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dbboxc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcamarc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcamc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcamclc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcamfvc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcamtc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcharrc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dcomapc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dgeomrc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dgeorwc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dltac.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dltdc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dltic.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dltsc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dlttc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dmatlrc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dmodelc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dnodetc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dpickc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3drendc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3drgeomc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3drstylc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dscenec.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dtexmpc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dtextrc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dtranrc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/3dtransc.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle2dImageRole.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle2dRole.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dRole.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dColorMapCarrier.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dModelCarrier.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dTextureMapCarrier.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dTransformCarrier.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dCameraCarrier.h \
+                         $(PARTS_SRC)/roles/common/include/mle/paletted.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle2dRoleInterface.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle2dImgRoleInterface.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle2dSetInterface.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dRoleInterface.h \
+                         $(PARTS_SRC)/roles/common/include/mle/Mle3dSetInterface.h \
+                         $(PARTS_SRC)/roles/inventor/include/mle/MleIv3dRole.h \
+                         $(PARTS_SRC)/roles/inventor/include/mle/MleIv3dRoleInterface.h \
+                         $(PARTS_SRC)/sets/inventor/mle/iv2dset.h \
+                         $(PARTS_SRC)/sets/inventor/mle/iv3dset.h \
+                         $(PARTS_SRC)/sets/inventor/mle/Mle2dSet.h \
+                         $(PARTS_SRC)/sets/inventor/mle/Mle3dSet.h \
+                         $(PARTS_SRC)/sets/inventor/mle/MleIv3dSetInterface.h \
+                         $(PARTS_SRC)/stages/inventor/include/mle/MleIvStage.h \
+                         $(PARTS_SRC)/stages/inventor/include/mle/ivstage.h \
+                         $(PARTS_SRC)/stages/inventor/include/mle/MleIvStageInterface.h \
+                         $(PARTS_SRC)/props/common/include/mle/3danimrp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dcamarp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dcamclp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dcamfvp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dcamtp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dcharrp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dcomapp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3derotp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dgeomrp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dgeorwp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dltap.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dltdp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dltip.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dltsp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dlttp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dmatlrp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dmodelp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dnodetp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dnscalp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dpickp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dqrotp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3drendp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3drgeomp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3drstylp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dscenep.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dtexmpp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dtextrp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dtranfp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dtranlp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3dtranrp.h \
+                         $(PARTS_SRC)/props/common/include/mle/3duscalp.h \
+                         $(PARTS_SRC)/props/common/include/mle/myprop1p.h \
+                         $(PARTS_SRC)/props/common/include/mle/myprop2p.h \
+                         $(PARTS_SRC)/props/common/include/mle/myprop3p.h \
+                         $(PARTS_SRC)/props/common/include/mle/propdef.h

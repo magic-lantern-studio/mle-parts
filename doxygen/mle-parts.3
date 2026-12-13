@@ -1,0 +1,72 @@
+.\" The overview of the man pages: Doxygen makes none. Keep it in step with
+.\" overview.md.
+.TH MLE-PARTS 3 "Version 1.0.0" "mle-parts"
+.SH NAME
+mle-parts \- Magic Lantern parts: actors, roles, sets, stage and media references
+.SH SYNOPSIS
+.B #include \(dqmle/MleIvStage.h\(dq
+.SH DESCRIPTION
+The parts of Magic Lantern are the building blocks that a title is made of:
+actors, their roles, the sets and stages that present them, the references to
+their media, and their properties. The headers are installed in
+.IR $MLE_ROOT/include/mle .
+The actors, roles, sets, stage and media references are built as modules that
+are loaded at run time.
+.SH FLAVORS
+The parts are built in three flavors from the same headers and sources. Define
+the macros of your flavor when you compile. The modules of a flavor are in its
+directory under
+.IR $MLE_ROOT/lib ;
+a Debug build of a module has the postfix
+.BR d .
+.TP
+.B runtime
+Playing a mastered title.
+Compile with
+.BR MLE_DIGITAL_PLAYPRINT .
+Modules in
+.IR lib/runtime .
+.TP
+.B rehearsal
+The rehearsal player, which plays a title while it is being authored.
+Compile with
+.B MLE_REHEARSAL
+and
+.BR MLE_DIGITAL_WORKPRINT .
+Modules in
+.IR lib/rehearsal .
+.TP
+.B inventor
+The Open Inventor version of the engine.
+Compile with
+.BR MLE_DIGITAL_WORKPRINT .
+Modules in
+.IR lib/inventor .
+.SH DIFFERENCES BETWEEN THE FLAVORS
+.SS Declarations
+The rehearsal flavor adds the support for authoring: picking, the order of
+actors and the functions of the sets; manipulators, editing, snapping, viewers
+and draw order of the stage; and resolveEdit() of the actors. Each such
+declaration is marked in the page of its class, and they are listed together in
+.BR rehearsal (3).
+The runtime and inventor flavors declare the same.
+.SS Behavior
+The inventor and rehearsal flavors read a workprint: they register the actor,
+set and stage classes and their members (initClass()), and check that a part has
+the interface it is asked for. The runtime flavor does neither.
+.PP
+The pages of these classes have a
+.B Flavors
+paragraph:
+.BR MleIvStage (3),
+.BR Mle3dSet (3),
+.BR Mle2dSet (3),
+.BR Mle3dRole (3),
+.BR Mle2dImgRole (3),
+.BR Mle3dPickableCarrier (3),
+the role carriers that report errors, and the role and set interfaces.
+.SH SEE ALSO
+.BR MleEscapeActor (3),
+.BR Mle3dCameraActor (3),
+.BR Mle2dImgActor (3),
+.BR rehearsal (3)

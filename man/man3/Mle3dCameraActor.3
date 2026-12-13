@@ -1,0 +1,263 @@
+.TH "Mle3dCameraActor" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle3dCameraActor \- This is a 3D camera actor\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <3dcama\&.h>\fP
+.PP
+Inherits MleActor\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle3dCameraActor\fP ()"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP ()"
+.br
+.ti -1c
+.RI "virtual void \fBresolveEdit\fP (const char *property)"
+.br
+.ti -1c
+.RI "void \fBsetPosition\fP (const MlVector3 *\fBposition\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "void \fBgetPosition\fP (MlVector3 *\fBposition\fP)"
+.br
+.ti -1c
+.RI "void \fBsetOrientation\fP (const MlRotation *\fBorientation\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "void \fBgetOrientation\fP (MlRotation *\fBorientation\fP)"
+.br
+.ti -1c
+.RI "void \fBsetNearClipping\fP (MlScalar \fBnearClipping\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "void \fBsetFarClipping\fP (MlScalar \fBfarClipping\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "MlScalar \fBgetNearClipping\fP (void)"
+.br
+.ti -1c
+.RI "MlScalar \fBgetFarClipping\fP (void)"
+.br
+.ti -1c
+.RI "void \fBsetAspectRatio\fP (MlScalar \fBaspectRatio\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "MlScalar \fBgetAspectRatio\fP (void)"
+.br
+.ti -1c
+.RI "void \fBsetCameraType\fP (int \fBcameraType\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "int \fBgetCameraType\fP (void)"
+.br
+.ti -1c
+.RI "void \fBsetViewHeight\fP (MlScalar \fBviewHeight\fP, MlBoolean pushToForum=TRUE)"
+.br
+.ti -1c
+.RI "MlScalar \fBgetViewHeight\fP (void)"
+.br
+.ti -1c
+.RI "void \fBupdate\fP (void)"
+.br
+.RI "Push all camera state to the Set\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBgetProperty\fP (MleObject *object, const char *name, unsigned char **value)"
+.br
+.ti -1c
+.RI "static void \fBsetProperty\fP (MleObject *object, const char *name, unsigned char *value)"
+.br
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "MlVector3 \fBposition\fP"
+.br
+.ti -1c
+.RI "MlRotation \fBorientation\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBnearClipping\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBfarClipping\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBaspectRatio\fP"
+.br
+.ti -1c
+.RI "int \fBcameraType\fP"
+.br
+.ti -1c
+.RI "MlScalar \fBviewHeight\fP"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "MleSet * \fBm_set\fP"
+.br
+.RI "Remember the owning Set\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is a 3D camera actor\&. 
+
+This is a 3D camera actor\&. Its properties encode the basic specification of a perspective or orthographic camera\&. These values are applied only on start up; i\&.e\&. this is a static camera\&.
+.PP
+If the camera is to be moved during title execution, there is an API to set each of the parameters\&. This API should be used instead of the properties during runtime so that the new values will be implemented in the Set\&.
+.PP
+A 3D camera actor needs to be bound to a \fBMle3dSet\fP\&. This is done with a RoleBinding in the workprint that specifies which Set it is attached to\&.
+.PP
+BUGS Currently a RoleBinding is used to specify which Set the camera goes into\&. This workprint item also requires the specification of a role type\&. The camera actor doesn't use any role, but a legal role for the Set (usually \fBMle3dRole\fP) must be specified anyway\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle3dCameraActor::Mle3dCameraActor ()"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "MlScalar Mle3dCameraActor::getAspectRatio (void)"
+
+.SS "int Mle3dCameraActor::getCameraType (void)"
+
+.SS "MlScalar Mle3dCameraActor::getFarClipping (void)"
+
+.SS "MlScalar Mle3dCameraActor::getNearClipping (void)"
+
+.SS "void Mle3dCameraActor::getOrientation (MlRotation * orientation)"
+
+.SS "void Mle3dCameraActor::getPosition (MlVector3 * position)"
+
+.SS "static void Mle3dCameraActor::getProperty (MleObject * object, const char * name, unsigned char ** value)\fR [static]\fP"
+
+.SS "MlScalar Mle3dCameraActor::getViewHeight (void)"
+
+.SS "virtual void Mle3dCameraActor::init ()\fR [virtual]\fP"
+
+.SS "void Mle3dCameraActor::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle3dCameraActor::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle3dCameraActor::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle3dCameraActor::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void Mle3dCameraActor::resolveEdit (const char * property)\fR [virtual]\fP"
+
+.PP
+\fBRehearsal flavor only\fP
+.RS 4
+Not declared in the runtime and inventor flavors\&. 
+.RE
+.PP
+
+.SS "void Mle3dCameraActor::setAspectRatio (MlScalar aspectRatio, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "void Mle3dCameraActor::setCameraType (int cameraType, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "void Mle3dCameraActor::setFarClipping (MlScalar farClipping, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "void Mle3dCameraActor::setNearClipping (MlScalar nearClipping, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "void Mle3dCameraActor::setOrientation (const MlRotation * orientation, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "void Mle3dCameraActor::setPosition (const MlVector3 * position, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "static void Mle3dCameraActor::setProperty (MleObject * object, const char * name, unsigned char * value)\fR [static]\fP"
+
+.SS "void Mle3dCameraActor::setViewHeight (MlScalar viewHeight, MlBoolean pushToForum = \fRTRUE\fP)"
+
+.SS "void Mle3dCameraActor::update (void)"
+
+.PP
+Push all camera state to the Set\&. 
+.SH "Member Data Documentation"
+.PP 
+.SS "MlScalar Mle3dCameraActor::aspectRatio"
+
+.SS "int Mle3dCameraActor::cameraType"
+
+.SS "MlScalar Mle3dCameraActor::farClipping"
+
+.SS "MleSet* Mle3dCameraActor::m_set\fR [protected]\fP"
+
+.PP
+Remember the owning Set\&. 
+.SS "MlScalar Mle3dCameraActor::nearClipping"
+
+.SS "MlRotation Mle3dCameraActor::orientation"
+
+.SS "MlVector3 Mle3dCameraActor::position"
+
+.SS "MlScalar Mle3dCameraActor::viewHeight"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.

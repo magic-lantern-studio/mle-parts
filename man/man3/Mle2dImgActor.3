@@ -1,0 +1,200 @@
+.TH "Mle2dImgActor" 3 "Version 1.0.0" "mle-parts" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+Mle2dImgActor \- The 2D image actor\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <2dimga\&.h>\fP
+.PP
+Inherits MleActor\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMle2dImgActor\fP (void)"
+.br
+.ti -1c
+.RI "virtual \fB~Mle2dImgActor\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBinit\fP (void)"
+.br
+.ti -1c
+.RI "virtual void \fBresolveEdit\fP (const char *property)"
+.br
+.ti -1c
+.RI "virtual void \fBsetPosition\fP (MlVector2 &pos)"
+.br
+.ti -1c
+.RI "virtual void \fBsetImage\fP (MlMediaRef img)"
+.br
+.ti -1c
+.RI "virtual void \fBsetImage\fP (MleMediaRef *img)"
+.br
+.ti -1c
+.RI "virtual void \fBsetVisible\fP (int state)"
+.br
+.ti -1c
+.RI "virtual int \fBgetVisible\fP (void)"
+.br
+.ti -1c
+.RI "void \fBsetImageProperty\fP (MleMediaRef *img)"
+.br
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBgetProperty\fP (MleObject *object, const char *name, unsigned char **value)"
+.br
+.ti -1c
+.RI "static void \fBsetProperty\fP (MleObject *object, const char *name, unsigned char *value)"
+.br
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "MlVector2 \fBposition\fP"
+.br
+.ti -1c
+.RI "MlMediaRef \fBimage\fP"
+.br
+.ti -1c
+.RI "int \fBdisplayState\fP"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "MleMediaRef * \fBm_mref\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+The 2D image actor\&. 
+
+The 2D image actor is used to control the corresponding role to display a specified 2D image media\&. This actor provides functional interfaces for positional changes, loading of image media, and visibility control of the image media\&. It also supports image media that contains transparency using alpha channel on the SGI platform and single transparent color in the color palette on the PC platform\&. This actor currently does not support image media scaling\&.
+.PP
+One example of using this actor is to draw a 'Head Up Display'\&. The actual drawing is done in the corresponding role, \fBMle2dImgRole\fP\&. See its man page for more detail\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMle2dImgRole\fP, \fBMle2dSet\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "Mle2dImgActor::Mle2dImgActor (void)"
+
+.SS "virtual Mle2dImgActor::~Mle2dImgActor (void)\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "static void Mle2dImgActor::getProperty (MleObject * object, const char * name, unsigned char ** value)\fR [static]\fP"
+
+.SS "virtual int Mle2dImgActor::getVisible (void)\fR [virtual]\fP"
+
+.SS "virtual void Mle2dImgActor::init (void)\fR [virtual]\fP"
+
+.SS "void Mle2dImgActor::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void Mle2dImgActor::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * Mle2dImgActor::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * Mle2dImgActor::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void Mle2dImgActor::resolveEdit (const char * property)\fR [virtual]\fP"
+
+.PP
+\fBRehearsal flavor only\fP
+.RS 4
+Not declared in the runtime and inventor flavors\&. 
+.RE
+.PP
+
+.SS "virtual void Mle2dImgActor::setImage (MleMediaRef * img)\fR [virtual]\fP"
+
+.SS "virtual void Mle2dImgActor::setImage (MlMediaRef img)\fR [virtual]\fP"
+
+.SS "void Mle2dImgActor::setImageProperty (MleMediaRef * img)\fR [inline]\fP"
+
+.SS "virtual void Mle2dImgActor::setPosition (MlVector2 & pos)\fR [virtual]\fP"
+
+.SS "static void Mle2dImgActor::setProperty (MleObject * object, const char * name, unsigned char * value)\fR [static]\fP"
+
+.SS "virtual void Mle2dImgActor::setVisible (int state)\fR [virtual]\fP"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "int Mle2dImgActor::displayState"
+
+.SS "MlMediaRef Mle2dImgActor::image"
+
+.SS "MleMediaRef* Mle2dImgActor::m_mref\fR [protected]\fP"
+
+.SS "MlVector2 Mle2dImgActor::position"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-parts from the source code\&.
