@@ -13,7 +13,21 @@ Magic Lantern parts include
 * Loaders
 
 # Build Status
-AppVeyor CI for Ubuntu 22.04 LTS 64-bit: <img src="https://ci.appveyor.com/api/projects/status/prmk7jux3a5j2ij6?svg=true" alt="Project Badge">
+Actions CI for Ubuntu 24.04 LTS 64bit: 
+<a href="https://github.com/magic-lantern-studio/mle-parts/actions/workflows/continuous-integration-ubuntu-24.04.yml">
+  <img src="https://github.com/magic-lantern-studio/mle-parts/actions/workflows/continuous-integration-ubuntu-24.04.yml/badge.svg" alt="Ubuntu 24.04 build">
+</a>
+
+Actions CI for Visual Studio 2022: 
+<a href="https://github.com/magic-lantern-studio/mle-parts/actions/workflows/continuous-integration-windows-msvc17.yml">
+  <img src="https://github.com/magic-lantern-studio/mle-parts/actions/workflows/continuous-integration-windows-msvc17.yml/badge.svg" alt="Windows build">
+</a>
+
+# Unit Tests
+Actions Unit Tests for Ubuntu 24.04 LTS 64bit: 
+<a href="https://github.com/magic-lantern-studio/mle-parts/actions/workflows/unit-tests-ubuntu-24.04.yml">
+  <img src="https://github.com/magic-lantern-studio/mle-parts/actions/workflows/unit-tests-ubuntu-24.04.yml/badge.svg" alt="Ubuntu 24.04 unit tests">
+</a>
 
 # Documentation
 
