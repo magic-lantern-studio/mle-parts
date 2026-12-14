@@ -46,6 +46,7 @@
 
 // Include Magic Lantern header files.
 #include "mle/mlTypes.h"
+#include "mle/mlMalloc.h"
 
 // Include DirectX target header files.
 #include "math/scalar.h"
@@ -57,9 +58,7 @@ MLE_ROLE_ABSTRACT_SOURCE(Mle2dRole, MleRole)
 
 
 Mle2dRole::Mle2dRole(MleActor *actor)
-  : MleRole(actor),
-    m_prev(NULL),
-    m_next(NULL)
+  : Mle2dRoleInterface(actor)
 {
     m_bBoxMin[0] = ML_SCALAR_ZERO;
     m_bBoxMin[1] = ML_SCALAR_ZERO;
@@ -95,4 +94,30 @@ Mle2dRole::setBounds(MlScalar min[2], MlScalar max[2])
     m_bBoxMin[1] = min[1];
     m_bBoxMax[0] = max[0];
     m_bBoxMax[1] = max[1];
+}
+
+void*
+Mle2dRole::operator new(size_t tSize)
+{
+    void* p = mlMalloc(tSize);
+    return p;
+}
+
+void*
+Mle2dRole::operator new[](size_t tSize)
+{
+    void* p = mlMalloc(tSize);
+    return p;
+}
+
+void
+Mle2dRole::operator delete(void* p)
+{
+    mlFree(p);
+}
+
+void
+Mle2dRole::operator delete[](void* p)
+{
+    mlFree(p);
 }

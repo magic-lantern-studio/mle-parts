@@ -3,27 +3,19 @@ QT += core gui
 TARGET = unittest
 TEMPLATE = app
 
-CONFIG(debug, debug|release) {
-# debug build
+include($$PWD/../../../qtshared.pri)
+
+# The library is in the src folder beside the build folder of this program,
+# as the subdirs project arranges.
 unix:!macx: LIBS += \
-    -L$$PWD/../../build-mleqtmref-Desktop-Debug/src -lqtmref \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
-    -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath -lpng
+        -L$$OUT_PWD/../src -lqtmref$$LIB_SUFFIX \
+        -L$$MLE_ROOT/lib/runtime -lmlert$$LIB_SUFFIX \
+        -L$$MLE_ROOT/lib -lplayprint$$LIB_SUFFIX -ldpp$$LIB_SUFFIX -ldwp$$LIB_SUFFIX \
+        -lmlmath$$LIB_SUFFIX -lmlutil$$LIB_SUFFIX -lpng
 
-INCLUDEPATH += $$PWD/../include /opt/MagicLantern/include /usr/local/include
-DEPENDPATH += $$PWD/../../build-mleqtmref-Desktop-Debug/src
-} else {
-# release build
-unix:!macx: LIBS += \
-    -L$$PWD/../../build-mleqtmref-Desktop-Release/src -lqtmref \
-    -L/opt/MagicLantern/lib/mle/runtime -lmlert \
-    -L/opt/MagicLantern/lib -lplayprint -lmlutil -lmlmath -lpng
+unix: QMAKE_RPATHDIR += $$OUT_PWD/../src $$MLE_ROOT/lib/mle/qt $$MLE_ROOT/lib/runtime $$MLE_ROOT/lib
 
-INCLUDEPATH += $$PWD/../include /opt/MagicLantern/include /usr/local/include
-DEPENDPATH += $$PWD/../../build-mleqtmref-Desktop-Release/src
-}
-
-DEFINES += MLE_DIGITAL_PLAYPRINT MLE_NOT_DLL
+INCLUDEPATH += $$PWD/../include
 
 SOURCES += \
     main.cpp \

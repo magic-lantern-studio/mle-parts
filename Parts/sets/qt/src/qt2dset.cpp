@@ -135,15 +135,15 @@ Mle2dSet::init()
 void
 Mle2dSet::attach(MleRole *curR, MleRole *newR)
 {
-    Mle2dRole *currentRole, *newRole;
+    Mle2dRoleInterface *currentRole, *newRole;
 
     MLE_ASSERT(newR);
-    newRole = Mle2dRole::cast(newR);
+    newRole = Mle2dRoleInterface::cast(newR);
 
     if (curR)
     {
         // Attach after "curR" Role.
-        currentRole = Mle2dRole::cast(curR);
+        currentRole = Mle2dRoleInterface::cast(curR);
 
         newRole->m_next = currentRole->m_next;
         newRole->m_prev = currentRole;
@@ -172,10 +172,10 @@ Mle2dSet::attach(MleRole *curR, MleRole *newR)
 void
 Mle2dSet::detach(MleRole *curR)
 {
-    Mle2dRole *role;
+    Mle2dRoleInterface *role;
 
     MLE_ASSERT(curR);
-    role = Mle2dRole::cast(curR);
+    role = Mle2dRoleInterface::cast(curR);
 
     if (role == m_headRole)
     {
@@ -207,7 +207,7 @@ Mle2dSet::render(MleSet *set)
     //qDebug() << "Mle2dSet: rendering the 2D set.";
     Mle2dSet *the2dSet = (Mle2dSet *)set;
 
-    Mle2dRole *next = the2dSet->m_headRole;
+    Mle2dRoleInterface *next = the2dSet->m_headRole;
     while (next)
     {
         // Render the attached Role.

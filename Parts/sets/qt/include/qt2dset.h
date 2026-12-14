@@ -67,6 +67,7 @@
 
 class MleRole;
 class Mle2dRole;
+class Mle2dRoleInterface;
 
 // Type used for viewBoundsCallback routines.
 typedef void (*Mle2dSetViewBoundsCallback)(Mle2dRole *);
@@ -231,7 +232,7 @@ class MLEQTSETSHARED_EXPORT Mle2dSet: public MleSet
      * Roles attached to this Set.  Similiarly, the last Role
      * in this list always appear in the top layer.
      */
-    Mle2dRole *m_headRole;
+    Mle2dRoleInterface *m_headRole;
 
     /** The callback used to calculate the boundary of the view. */
     Mle2dSetViewBoundsCallback m_viewBoundsCallback;
