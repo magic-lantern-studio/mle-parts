@@ -274,9 +274,12 @@ void
 MleIvStage::init(void)
 {
 #else
+#if defined(__linux__) || defined(__APPLE__)
     // There is no parent window yet. A rehearsal stage is given one, if it
-    // has one, between its construction and init.
+    // has one, between its construction and init. On Windows only a
+    // rehearsal stage has this member.
     m_shellParent = NULL;
+#endif /* __linux__ */
 #endif /* MLE_REHEARSAL initialization trickery */
 
 #if defined(__linux__) || defined(__APPLE__)
