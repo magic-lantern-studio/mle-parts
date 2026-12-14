@@ -56,7 +56,7 @@
 #include "mle/mlTypes.h"
 #include "math/vector.h"
 #include "mle/MleMediaRef.h"
-#include "mle/2drole.h"
+#include "mle/Mle2dImgRoleInterface.h"
 
 // Include Magic Lantern Qt header files.
 #include "qtrole_global.h"
@@ -69,7 +69,7 @@ class MleActor;
  * This class defines the interface for a 2D Image Role targeting
  * the Qt platform.
  */
-class MLEQTROLESHARED_EXPORT Mle2dImgRole : public Mle2dRole
+class MLEQTROLESHARED_EXPORT Mle2dImgRole : public Mle2dImgRoleInterface
 {
 
     MLE_ROLE_HEADER(Mle2dImgRole);

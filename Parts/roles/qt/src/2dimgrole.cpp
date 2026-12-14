@@ -61,7 +61,7 @@ MLE_ROLE_SOURCE(Mle2dImgRole, Mle2dRole)
 
 
 Mle2dImgRole::Mle2dImgRole(MleActor *actor)
-  : Mle2dRole(actor)
+  : Mle2dImgRoleInterface(actor)
 {
     // Do nothing extra.
 }
