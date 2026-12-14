@@ -273,6 +273,10 @@ MleIvStage::MleIvStage(void)
 void
 MleIvStage::init(void)
 {
+#else
+    // There is no parent window yet. A rehearsal stage is given one, if it
+    // has one, between its construction and init.
+    m_shellParent = NULL;
 #endif /* MLE_REHEARSAL initialization trickery */
 
 #if defined(__linux__) || defined(__APPLE__)
@@ -1297,7 +1301,7 @@ MleIvStage::edit(void)
 }
 
 #if defined(__linux__) || defined(__APPLE__)
-#if ! defined (MLE_SOQT) || ! defined(MLE_SOGTK)
+#if ! defined (MLE_SOQT) && ! defined(MLE_SOGTK)
 int 
 MleIvStage::getFD()
 {

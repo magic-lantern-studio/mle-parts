@@ -40,6 +40,9 @@
 //
 // COPYRIGHT_END
 
+#ifndef __MLE_MLEIVSTAGE_H_
+#define __MLE_MLEIVSTAGE_H_
+
 /* Precaution to avoid an error easily made by the application programmer. */
 #ifdef MLE_IVSTAGE_API
 #error Leave the internal MLE_IVSTAGE_API define alone.
@@ -72,3 +75,5 @@
 
 
 MLE_IVSTAGE_API void initModule(void *);
+
+#endif /* __MLE_MLEIVSTAGE_H_ */

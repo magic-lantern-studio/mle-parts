@@ -214,7 +214,7 @@ class MLE_IVSTAGE_API MleIvStage : public MleIvStageInterface
     
     // Configuration.
 #if defined(__linux__) || defined(__APPLE__)
-#if ! defined(MLE_SOQT) || ! defined(MLE_SOGTK)
+#if ! defined(MLE_SOQT) && ! defined(MLE_SOGTK)
     virtual int getFD();
 #endif
 #endif /* __linux__ */

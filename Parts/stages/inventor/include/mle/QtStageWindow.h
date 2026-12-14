@@ -56,7 +56,7 @@
  * @brief The QtStageWindow class is used to provide a top-level window that can
  * be used as the parent QWidget for the MleIvStage.
  */
-class REHEARSAL_API QtStageWindow : public QWidget
+class MLE_IVSTAGE_API QtStageWindow : public QWidget
 {
     Q_OBJECT
 
