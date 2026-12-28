@@ -394,10 +394,10 @@ public class Mle2dSet extends MleSet implements I2dSet
 	    
 	    // Copy the Stage's properties.
 	    String[] stageProps = stageBuffer.getPropertyNames();
-	    Hashtable properties = null;
+	    Hashtable<String, Object> properties = null;
 	    if (stageProps != null)
 	    {
-	        properties = new Hashtable();
+	        properties = new Hashtable<String, Object>();
 		    for (int i = 0; i < stageProps.length; i++)
 		    {
 		        properties.put(stageProps[i],stageBuffer.getProperty(stageProps[i]));
