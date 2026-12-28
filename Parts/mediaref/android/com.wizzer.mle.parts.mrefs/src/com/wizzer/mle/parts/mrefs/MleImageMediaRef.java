@@ -86,7 +86,7 @@ public class MleImageMediaRef extends MleMediaRef implements IImageMediaRef
         Bitmap image = null;
         
         // Get the data associated with the media reference.
-        byte[] buffer = m_references.m_buffer;
+        byte[] buffer = (m_references != null) ? m_references.m_buffer : null;
         
         // Read Image from external reference.
         if (buffer != null)
