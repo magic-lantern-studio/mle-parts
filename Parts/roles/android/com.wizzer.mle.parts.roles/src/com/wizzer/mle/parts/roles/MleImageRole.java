@@ -103,6 +103,10 @@ public class MleImageRole extends Mle2dRole
      */
     public void setImage(Bitmap image)
     {
+        // There is nothing to set.
+        if (image == null)
+            return;
+
         // Set the extent of the Role.
         if (image != null)
         {

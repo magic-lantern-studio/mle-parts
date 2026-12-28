@@ -161,6 +161,9 @@ public abstract class Mle2dRole extends MleRole implements I2dRole
 	public synchronized void dispose()
 	{
 	    I2dSet theSet = (I2dSet)m_set;
+	    // A role that is not in a set has nothing to detach from.
+	    if (theSet == null)
+	        return;
 	    try
 	    {
 	        theSet.detach(this);
