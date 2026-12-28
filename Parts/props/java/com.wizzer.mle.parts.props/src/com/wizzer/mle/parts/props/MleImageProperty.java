@@ -145,7 +145,7 @@ public class MleImageProperty implements IImageProperty
         if (property instanceof MleImageProperty)
         {
             MleImageProperty tmp = (MleImageProperty)property;
-            if (tmp.m_image.equals(this.m_image))
+            if ((tmp.m_image == null) ? (this.m_image == null) : tmp.m_image.equals(this.m_image))
                 retValue = true;
         }
         
