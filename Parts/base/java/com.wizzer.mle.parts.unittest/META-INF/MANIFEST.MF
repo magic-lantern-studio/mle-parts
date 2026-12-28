@@ -1,0 +1,14 @@
+Manifest-Version: 2.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Magic Lantern Parts Unittest Plug-in
+Bundle-SymbolicName: com.wizzer.mle.parts.unittest;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: unittest.jar
+Bundle-Activator: com.wizzer.mle.parts.unittest.UnittestPlugin
+Bundle-Vendor: Wizzer Works
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.junit
+Bundle-ActivationPolicy: lazy
+Bundle-RequiredExecutionEnvironment: JavaSE-25
+Automatic-Module-Name: com.wizzer.mle.parts.unittest

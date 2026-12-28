@@ -124,7 +124,7 @@ public class MleBufferedImage extends BufferedImage
      * @see java.awt.image.BufferedImage
      */
     public MleBufferedImage(ColorModel cm, WritableRaster raster, boolean isRasterPremultiplied,
-            Hashtable properties)
+            Hashtable<String, Object> properties)
     {
         super(cm, raster, isRasterPremultiplied, properties);
         
