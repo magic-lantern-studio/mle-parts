@@ -101,7 +101,9 @@ public class MleImageActor extends MleActor implements IImageActor
     public void init() throws MleRuntimeException
     {
         // Update the Role by pushing the property values.
-        filename.push(this);
+        // There is no image to push if the filename was never set.
+        if (filename != null)
+            filename.push(this);
     }
 
     /**
@@ -247,6 +249,9 @@ public class MleImageActor extends MleActor implements IImageActor
      */
     public int getWidth()
     {
+        // There is no image if the filename was never set.
+        if (filename == null)
+            return 0;
         return filename.getWidth(this);
     }
 
@@ -257,6 +262,9 @@ public class MleImageActor extends MleActor implements IImageActor
      */
     public int getHeight()
     {
+        // There is no image if the filename was never set.
+        if (filename == null)
+            return 0;
         return filename.getHeight(this);
     }
 }
