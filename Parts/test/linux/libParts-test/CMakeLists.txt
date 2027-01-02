@@ -158,7 +158,8 @@ set(PARTS_TESTS
   libpartstest/testRole3d.cxx
   libpartstest/testCarriers.cxx
   libpartstest/testSet3d.cxx
-  libpartstest/testSet2d.cxx)
+  libpartstest/testSet2d.cxx
+  libpartstest/testActors3d.cxx)
 if (PARTS_FLAVOR STREQUAL "runtime")
   list(APPEND PARTS_TESTS title/runtime/mltables.cxx)
 endif()

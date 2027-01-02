@@ -2,6 +2,6 @@
 (ActorDef Mle3dTransformActor
     (HeaderFile mle/3dtransa.h)
     (SourceFile 3dtransa.cxx)
-    (Include $MLE_HOME/parts/props/Mle3dTransformProperty.wpp)
+    (PropertyDef transform MlTransform)
     ( RoleSetMapping Mle3dRole Mle3dSet )
 )

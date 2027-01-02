@@ -115,6 +115,21 @@ target_compile_definitions(MleEscapeActor PRIVATE
   MLE_NOT_ESCAPEACTOR_DLL
   MLE_XT)
 
+add_actor(Mle3dModelActor ${ACTORS_COMMON}/src/3dmodela.cxx)
+target_compile_definitions(Mle3dModelActor PRIVATE
+  MLE_NOT_PROPERTY_DLL
+  MLE_NOT_3DTRANSFORMCARRIER_DLL
+  MLE_NOT_3DMODELCARRIER_DLL
+  MLE_NOT_3DCOLORMAPCARRIER_DLL
+  MLE_NOT_3DTEXTUREMAPCARRIER_DLL
+  MLE_NOT_3DROLE_DLL)
+
+add_actor(Mle3dTransformActor ${ACTORS_COMMON}/src/3dtransa.cxx)
+target_compile_definitions(Mle3dTransformActor PRIVATE
+  MLE_NOT_PROPERTY_DLL
+  MLE_NOT_3DTRANSFORMCARRIER_DLL
+  MLE_NOT_3DROLE_DLL)
+
 # Install the header files
 install(
   FILES
@@ -124,6 +139,8 @@ install(
     ../../../../common/include/mle/Mle3dCameraActor.h
     ../../../../common/include/mle/2dimga.h
     ../../../../common/include/mle/Mle2dImageActor.h
+    ../../../../common/include/mle/3dmodela.h
+    ../../../../common/include/mle/3dtransa.h
   DESTINATION
     include/mle)
 
@@ -136,6 +153,10 @@ install(
     ../../../../workprints/MleEscapeActor.wpa
     ../../../../workprints/Mle2dImgActor.wpd
     ../../../../workprints/Mle2dImgActor.wpa
+    ../../../../workprints/Mle3dModelActor.wpd
+    ../../../../workprints/Mle3dModelActor.wpa
+    ../../../../workprints/Mle3dTransformActor.wpd
+    ../../../../workprints/Mle3dTransformActor.wpa
   DESTINATION
     include/Parts/actors/workprints)
 

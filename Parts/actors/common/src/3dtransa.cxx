@@ -46,7 +46,9 @@ Mle3dTransformActor::Mle3dTransformActor()
 }
 
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 void Mle3dTransformActor::initClass()
 {
     // Register parent actor's Members
@@ -61,7 +63,10 @@ void Mle3dTransformActor::initClass()
     //
     mleRegisterActorMemberDataset(Mle3dTransformActor, transform, MLE_PROP_DATASET_TRANSFORM);
 }
+#endif /* MLE_DIGITAL_WORKPRINT */
 
+
+#ifdef MLE_REHEARSAL
 void Mle3dTransformActor::resolveEdit(const char *)
 {
 	update();
@@ -80,3 +85,21 @@ void Mle3dTransformActor::update()
     transform.push(this);
 }
 
+
+void Mle3dTransformActor::getProperty(MleObject *object, const char *name, unsigned char **value)
+{
+    if (strcmp("transform",name) == 0)
+    {
+        Mle3dTransformProperty property = ((Mle3dTransformActor *)object)->getTransformProperty();
+        *((Mle3dTransformProperty *)value) = property;
+    }
+}
+
+
+void Mle3dTransformActor::setProperty(MleObject *object, const char *name, unsigned char *value)
+{
+    if (strcmp("transform",name) == 0)
+    {
+        ((Mle3dTransformActor *)object)->setTransformProperty(*((Mle3dTransformProperty *)value));
+    }
+}

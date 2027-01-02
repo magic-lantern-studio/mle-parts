@@ -53,28 +53,27 @@ class Mle3dModelActor : public MleActor
     
   public:
 
+    static void getProperty(MleObject *object, const char *name, unsigned char **value); // value is an output parameter.
+    static void setProperty(MleObject *object, const char *name, unsigned char *value); // value is an input parameter.
+
     Mle3dModelActor();
 
     void init();
 
     void update();
 
+#ifdef MLE_REHEARSAL
     void resolveEdit(const char *);
-    
+#endif /* MLE_REHEARSAL */
+
 
     // The member properties
-    Mle3dTranslationProperty        position;
-
-    Mle3dQuaternionRotationProperty orientation;
-
-    Mle3dUniformScaleProperty       scale;
-
-    Mle3dModelProperty              model;
-
-    Mle3dTextureMapProperty         textureMap;
-
-    Mle3dColorMapProperty           colorMap;
-
+    MLE_ACTOR_PROPERTY(Mle3dTranslationProperty, position, getPositionProperty, setPositionProperty)
+    MLE_ACTOR_PROPERTY(Mle3dQuaternionRotationProperty, orientation, getOrientationProperty, setOrientationProperty)
+    MLE_ACTOR_PROPERTY(Mle3dUniformScaleProperty, scale, getScaleProperty, setScaleProperty)
+    MLE_ACTOR_PROPERTY(Mle3dModelProperty, model, getModelProperty, setModelProperty)
+    MLE_ACTOR_PROPERTY(Mle3dTextureMapProperty, textureMap, getTextureMapProperty, setTextureMapProperty)
+    MLE_ACTOR_PROPERTY(Mle3dColorMapProperty, colorMap, getColorMapProperty, setColorMapProperty)
 };
 
 

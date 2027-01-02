@@ -45,7 +45,9 @@ Mle3dModelActor::Mle3dModelActor()
 { 
 }
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 void Mle3dModelActor::initClass()
 {
   // Register parent actor's Members
@@ -67,8 +69,10 @@ void Mle3dModelActor::initClass()
   mleRegisterActorMemberDataset(Mle3dModelActor, orientation, MLE_PROP_DATASET_TRANSFORM);
   mleRegisterActorMemberDataset(Mle3dModelActor, scale, MLE_PROP_DATASET_TRANSFORM);
 }
+#endif /* MLE_DIGITAL_WORKPRINT */
 
 
+#ifdef MLE_REHEARSAL
 void Mle3dModelActor::resolveEdit(const char* property)
 { 
     if (property)
@@ -115,3 +119,56 @@ void Mle3dModelActor::update()
     scale.push(this);
 }
 
+
+void Mle3dModelActor::getProperty(MleObject *object, const char *name, unsigned char **value)
+{
+    if (strcmp("position",name) == 0)
+    {
+        Mle3dTranslationProperty property = ((Mle3dModelActor *)object)->getPositionProperty();
+        *((Mle3dTranslationProperty *)value) = property;
+    } else if (strcmp("orientation",name) == 0)
+    {
+        Mle3dQuaternionRotationProperty property = ((Mle3dModelActor *)object)->getOrientationProperty();
+        *((Mle3dQuaternionRotationProperty *)value) = property;
+    } else if (strcmp("scale",name) == 0)
+    {
+        Mle3dUniformScaleProperty property = ((Mle3dModelActor *)object)->getScaleProperty();
+        *((Mle3dUniformScaleProperty *)value) = property;
+    } else if (strcmp("model",name) == 0)
+    {
+        Mle3dModelProperty property = ((Mle3dModelActor *)object)->getModelProperty();
+        *((Mle3dModelProperty *)value) = property;
+    } else if (strcmp("textureMap",name) == 0)
+    {
+        Mle3dTextureMapProperty property = ((Mle3dModelActor *)object)->getTextureMapProperty();
+        *((Mle3dTextureMapProperty *)value) = property;
+    } else if (strcmp("colorMap",name) == 0)
+    {
+        Mle3dColorMapProperty property = ((Mle3dModelActor *)object)->getColorMapProperty();
+        *((Mle3dColorMapProperty *)value) = property;
+    }
+}
+
+
+void Mle3dModelActor::setProperty(MleObject *object, const char *name, unsigned char *value)
+{
+    if (strcmp("position",name) == 0)
+    {
+        ((Mle3dModelActor *)object)->setPositionProperty(*((Mle3dTranslationProperty *)value));
+    } else if (strcmp("orientation",name) == 0)
+    {
+        ((Mle3dModelActor *)object)->setOrientationProperty(*((Mle3dQuaternionRotationProperty *)value));
+    } else if (strcmp("scale",name) == 0)
+    {
+        ((Mle3dModelActor *)object)->setScaleProperty(*((Mle3dUniformScaleProperty *)value));
+    } else if (strcmp("model",name) == 0)
+    {
+        ((Mle3dModelActor *)object)->setModelProperty(*((Mle3dModelProperty *)value));
+    } else if (strcmp("textureMap",name) == 0)
+    {
+        ((Mle3dModelActor *)object)->setTextureMapProperty(*((Mle3dTextureMapProperty *)value));
+    } else if (strcmp("colorMap",name) == 0)
+    {
+        ((Mle3dModelActor *)object)->setColorMapProperty(*((Mle3dColorMapProperty *)value));
+    }
+}

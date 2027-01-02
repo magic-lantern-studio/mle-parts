@@ -46,6 +46,9 @@ class Mle3dTransformActor : public MleActor
     
   public:
 
+    static void getProperty(MleObject *object, const char *name, unsigned char **value); // value is an output parameter.
+    static void setProperty(MleObject *object, const char *name, unsigned char *value); // value is an input parameter.
+
     Mle3dTransformActor();
 
     void init();
@@ -59,9 +62,7 @@ class Mle3dTransformActor : public MleActor
 #endif 
     
     // The member properties
-
-    Mle3dTransformProperty transform;
-
+    MLE_ACTOR_PROPERTY(Mle3dTransformProperty, transform, getTransformProperty, setTransformProperty)
 };
 
 

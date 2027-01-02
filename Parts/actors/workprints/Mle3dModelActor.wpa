@@ -1,5 +1,5 @@
 #DWP 1.0 ascii 
-( Include $MLE_WORKPRINTS/parts/actors/workprints/Mle3dModelActor.wpd ) 
+( Include $MLE_WORKPRINTS/Parts/actors/workprints/Mle3dModelActor.wpd ) 
 ( Actor a0 Mle3dModelActor 
         ( Property position MlVector3 0 0 0 )
         ( Property orientation MlRotation 0 0 0 1 )          
