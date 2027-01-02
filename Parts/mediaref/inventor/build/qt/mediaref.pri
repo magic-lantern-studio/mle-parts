@@ -19,6 +19,8 @@ PART_HEADERS = \
 
 include($$PWD/../../../../parts.pri)
 
-INCLUDEPATH += \
+# The sources come before MLE_ROOT, which may have the headers of an older install.
+INCLUDEPATH = \
     $$PWD/../../../common/include \
-    $$PWD/../..
+    $$PWD/../.. \
+    $$INCLUDEPATH

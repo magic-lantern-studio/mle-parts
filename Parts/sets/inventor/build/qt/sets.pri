@@ -16,8 +16,10 @@ PART_WORKPRINTS = \
 
 include($$PWD/../../../../parts.pri)
 
-INCLUDEPATH += \
+# The sources come before MLE_ROOT, which may have the headers of an older install.
+INCLUDEPATH = \
     $$PWD/../.. \
     $$PWD/../../../../stages/inventor/include \
     $$PWD/../../../../roles/inventor/include \
-    $$PWD/../../../../roles/common/include
+    $$PWD/../../../../roles/common/include \
+    $$INCLUDEPATH
