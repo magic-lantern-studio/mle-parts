@@ -50,16 +50,16 @@ Mle3dTransformActor::Mle3dTransformActor()
 void Mle3dTransformActor::initClass()
 {
     // Register parent actor's Members
-    mlRegisterActorClass(Mle3dTransformActor, MleActor);
+    mleRegisterActorClass(Mle3dTransformActor, MleActor);
 
     // Register the Property Members
-    mlRegisterActorMember(Mle3dTransformActor, transform, MlTransform);
+    mleRegisterActorMember(Mle3dTransformActor, transform, MlTransform);
 
     //
     // Mark all the properties that belongs to the "transform" property
     // data set.
     //
-    mlRegisterActorMemberDataset(Mle3dTransformActor, transform, MLE_PROP_DATASET_TRANSFORM);
+    mleRegisterActorMemberDataset(Mle3dTransformActor, transform, MLE_PROP_DATASET_TRANSFORM);
 }
 
 void Mle3dTransformActor::resolveEdit(const char *)

@@ -35,6 +35,8 @@
 #ifndef __MLE_3DLTAC_H_
 #define __MLE_3DLTAC_H_
 
+#include "math/scalar.h"
+
 class MleRole;
 
 /**

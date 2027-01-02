@@ -47,6 +47,8 @@
 #define __MLE_3DMODELP_H_
 
 // Include Magic Lantern header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 #include "mle/mlTypes.h"
 
 // Include Carrier support.

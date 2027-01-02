@@ -37,6 +37,7 @@
 
 
 #include "mle/mlTypes.h"
+#include "mle/MleMediaRef.h"
 
 class MleRole;
 

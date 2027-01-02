@@ -177,6 +177,23 @@ target_compile_definitions(partstest PRIVATE
   PARTS_POSTFIX="${PARTS_POSTFIX}"
   PARTS_TEST_MEDIA="${CMAKE_CURRENT_SOURCE_DIR}/media")
 
+# Each property header compiles alone, and again with propdef.h after it. These
+# are not checked: the animation and character registries need media references
+# that are not on Linux, the geometry web property uses a function that MleActor
+# no longer has, and the myprop headers are templates to copy and fill in.
+file(GLOB PROPERTY_HEADERS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/../../../props/common/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../../props/common/include/mle/*.h)
+list(REMOVE_ITEM PROPERTY_HEADERS mle/3danimrp.h mle/3dcharrp.h mle/3dgeorwp.h
+  mle/myprop1p.h mle/myprop2p.h mle/myprop3p.h)
+foreach(header ${PROPERTY_HEADERS})
+  get_filename_component(name ${header} NAME_WE)
+  set(source ${CMAKE_CURRENT_BINARY_DIR}/propertyHeaders/${name}.cxx)
+  file(WRITE ${source} "#include \"${header}\"\n#include \"mle/propdef.h\"\n")
+  list(APPEND PROPERTY_HEADER_SOURCES ${source})
+endforeach()
+add_library(propertyHeaders OBJECT ${PROPERTY_HEADER_SOURCES})
+target_include_directories(propertyHeaders PRIVATE $ENV{MLE_ROOT}/include)
+
 # The unit test runner. --no-as-needed keeps the libraries that only the
 # modules use (Coin, SoXt, FreeImage), as a title does.
 add_executable(exampleProgram exampleProgram/exampleProgram.cxx)

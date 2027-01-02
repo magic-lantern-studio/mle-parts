@@ -31,6 +31,9 @@
 //
 // COPYRIGHT_END
 
+#ifndef __MLE_PROPDEF_H_
+#define __MLE_PROPDEF_H_
+
 /* Precaution to avoid an error easily made by the application programmer. */
 #ifdef PROPERTY_API
 #error Leave the internal PROPERTY_API define alone.
@@ -85,3 +88,5 @@
 #ifndef PROPERTY_API
 # define PROPERTY_API
 #endif /* ! PROPERTY_API */
+
+#endif /* __MLE_PROPDEF_H_ */

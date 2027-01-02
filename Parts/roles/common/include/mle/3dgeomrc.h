@@ -36,6 +36,7 @@
 #define __MLE_3DGEOMRC_H_
 
 #include "mle/mlTypes.h"
+#include "mle/MleMediaRef.h"
 
 class MleRole;
 

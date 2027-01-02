@@ -46,6 +46,8 @@
 #define __MLE_3DNSCALP_H_
 
 // Include Magic Lantern Math header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 #include "math/transfrm.h"
 
 // Include Carrier support.

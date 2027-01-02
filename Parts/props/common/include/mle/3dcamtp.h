@@ -49,6 +49,8 @@
 #define __MLE_3DCAMTP_H_
 
 // Include Magic Lantern header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 
 // Include Carrier support.
 #include "mle/3dcamtc.h"

@@ -49,23 +49,23 @@ Mle3dModelActor::Mle3dModelActor()
 void Mle3dModelActor::initClass()
 {
   // Register parent actor's Members
-  mlRegisterActorClass(Mle3dModelActor, MleActor);
+  mleRegisterActorClass(Mle3dModelActor, MleActor);
 
   // Register the Property Members
-  mlRegisterActorMember(Mle3dModelActor, position, MlVector3);
-  mlRegisterActorMember(Mle3dModelActor, orientation, MlRotation);
-  mlRegisterActorMember(Mle3dModelActor, scale, MlScalar);
-  mlRegisterActorMember(Mle3dModelActor, model, MediaRef);
-  mlRegisterActorMember(Mle3dModelActor, colorMap, MediaRef);
-  mlRegisterActorMember(Mle3dModelActor, textureMap, MediaRef);
+  mleRegisterActorMember(Mle3dModelActor, position, MlVector3);
+  mleRegisterActorMember(Mle3dModelActor, orientation, MlRotation);
+  mleRegisterActorMember(Mle3dModelActor, scale, MlScalar);
+  mleRegisterActorMember(Mle3dModelActor, model, MediaRef);
+  mleRegisterActorMember(Mle3dModelActor, colorMap, MediaRef);
+  mleRegisterActorMember(Mle3dModelActor, textureMap, MediaRef);
 
   //
   // Mark all the properties that belongs to the "transform" property
   // data set.
   //
-  mlRegisterActorMemberDataset(Mle3dModelActor, position, MLE_PROP_DATASET_TRANSFORM);
-  mlRegisterActorMemberDataset(Mle3dModelActor, orientation, MLE_PROP_DATASET_TRANSFORM);
-  mlRegisterActorMemberDataset(Mle3dModelActor, scale, MLE_PROP_DATASET_TRANSFORM);
+  mleRegisterActorMemberDataset(Mle3dModelActor, position, MLE_PROP_DATASET_TRANSFORM);
+  mleRegisterActorMemberDataset(Mle3dModelActor, orientation, MLE_PROP_DATASET_TRANSFORM);
+  mleRegisterActorMemberDataset(Mle3dModelActor, scale, MLE_PROP_DATASET_TRANSFORM);
 }
 
 

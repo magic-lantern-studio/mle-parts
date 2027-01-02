@@ -35,6 +35,7 @@
 #ifndef __MLE_3DTEXTRC_H_
 #define __MLE_3DTEXTRC_H_
 
+#include "mle/MleMediaRef.h"
 
 class MleRole;
 

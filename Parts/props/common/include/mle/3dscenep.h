@@ -47,6 +47,8 @@
 #define __MLE_3DSCENEP_H_
 
 // Include Magic Lanter header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 #include "mle/mlTypes.h"
 
 // Include Carrier support.

@@ -48,6 +48,8 @@
 //Title:    3D QUATERNION ROTATION PROPERTY
 
 // Include Magic Lantern Math header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 #include "math/transfrm.h"
 
 // Include Carrier support.

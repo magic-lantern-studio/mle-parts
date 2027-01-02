@@ -46,6 +46,8 @@
 #define __MLE_3DTRANLP_H_
 
 // Include Magic Lantern Math header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 #include "math/scalar.h"
 #include "math/vector.h"
 #include "math/transfrm.h"

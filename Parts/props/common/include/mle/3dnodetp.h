@@ -47,6 +47,7 @@
 #define __MLE_3DNODETP_H_
 
 // Include Magic Lantern Property header files.
+#include "mle/MleActor.h"
 #include "mle/propdef.h"
 
 // Include Carrier support.

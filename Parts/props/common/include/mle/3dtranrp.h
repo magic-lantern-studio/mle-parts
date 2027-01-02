@@ -47,6 +47,8 @@
 #define __MLE_3DTRANRP_H_
 
 // Include Magic Lantern header files.
+#include "mle/MleActor.h"
+#include "mle/propdef.h"
 #include "mle/mlTypes.h"
 
 #include "mle/3dtranrc.h"
@@ -62,7 +64,7 @@ class PROPERTY_API Mle3dTransformRegistryProperty
     unsigned int m_transformCount;
     
     Mle3dTransformRegistryProperty()
-	{ m_transformList = NULL; transformCount=0; }
+	{ m_transformList = NULL; m_transformCount=0; }
 
     MlTransform** operator = ( MlTransform** memberValue )
     { return m_transformList = memberValue; }
@@ -81,7 +83,7 @@ class PROPERTY_API Mle3dTransformRegistryProperty
 
     int pull(MleActor* actor)
 	{
-		return (transformList = Mle3dTransformRegistryCarrier::
+		return (m_transformList = Mle3dTransformRegistryCarrier::
 		    get(actor->getRole(),m_transformCount))!=NULL; 
      }
 };
