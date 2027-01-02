@@ -11,7 +11,9 @@ PART_HEADERS = \
     $$PWD/../../../common/include/mle/2dimga.h \
     $$PWD/../../../common/include/mle/Mle2dImageActor.h \
     $$PWD/../../../common/include/mle/3dmodela.h \
-    $$PWD/../../../common/include/mle/3dtransa.h
+    $$PWD/../../../common/include/mle/3dtransa.h \
+    $$PWD/../../../common/include/mle/3dposa.h \
+    $$PWD/../../../common/include/mle/3dtrsa.h
 
 PART_WORKPRINTS = \
     $$PWD/../../../workprints/Mle3dCameraActor.wpd \
@@ -23,7 +25,11 @@ PART_WORKPRINTS = \
     $$PWD/../../../workprints/Mle3dModelActor.wpd \
     $$PWD/../../../workprints/Mle3dModelActor.wpa \
     $$PWD/../../../workprints/Mle3dTransformActor.wpd \
-    $$PWD/../../../workprints/Mle3dTransformActor.wpa
+    $$PWD/../../../workprints/Mle3dTransformActor.wpa \
+    $$PWD/../../../workprints/Mle3dPOSActor.wpd \
+    $$PWD/../../../workprints/Mle3dPOSActor.wpa \
+    $$PWD/../../../workprints/Mle3dTRSActor.wpd \
+    $$PWD/../../../workprints/Mle3dTRSActor.wpa
 
 include($$PWD/../../../../parts.pri)
 

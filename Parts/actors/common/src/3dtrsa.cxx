@@ -53,27 +53,32 @@ Mle3dTRSActor::~Mle3dTRSActor()
 }
 
 
-#ifdef MLE_REHEARSAL
+// initClass registers the class in a workprint flavor (rehearsal and inventor),
+// where mlLoadDSO calls it.
+#ifdef MLE_DIGITAL_WORKPRINT
 void Mle3dTRSActor::initClass()
 {
     // Register parent actor's Members
-    mlRegisterActorClass(Mle3dTRSActor, MleActor);
+    mleRegisterActorClass(Mle3dTRSActor, MleActor);
 
     // Register the Property Members
-    mlRegisterActorMember(Mle3dTRSActor, nodeType, int);
-    mlRegisterActorMember(Mle3dTRSActor, rotation, MlVector3);
-    mlRegisterActorMember(Mle3dTRSActor, translation, MlVector3);
-    mlRegisterActorMember(Mle3dTRSActor, scale, MlVector3);
+    mleRegisterActorMember(Mle3dTRSActor, nodeType, int);
+    mleRegisterActorMember(Mle3dTRSActor, rotation, MlVector3);
+    mleRegisterActorMember(Mle3dTRSActor, translation, MlVector3);
+    mleRegisterActorMember(Mle3dTRSActor, scale, MlVector3);
 
     //
     // Mark all the properties that belongs to the "transform" property
     // data set.
     //
-    mlRegisterActorMemberDataset(Mle3dTRSActor, rotation, MLE_PROP_DATASET_TRANSFORM);
-    mlRegisterActorMemberDataset(Mle3dTRSActor, translation, MLE_PROP_DATASET_TRANSFORM);
-    mlRegisterActorMemberDataset(Mle3dTRSActor, scale, MLE_PROP_DATASET_TRANSFORM);
+    mleRegisterActorMemberDataset(Mle3dTRSActor, rotation, MLE_PROP_DATASET_TRANSFORM);
+    mleRegisterActorMemberDataset(Mle3dTRSActor, translation, MLE_PROP_DATASET_TRANSFORM);
+    mleRegisterActorMemberDataset(Mle3dTRSActor, scale, MLE_PROP_DATASET_TRANSFORM);
 }
+#endif /* MLE_DIGITAL_WORKPRINT */
 
+
+#ifdef MLE_REHEARSAL
 void Mle3dTRSActor::resolveEdit(const char *)
 {
     update();
@@ -109,3 +114,41 @@ void Mle3dTRSActor::behave(void* /*client*/)
 }
 
 
+void Mle3dTRSActor::getProperty(MleObject *object, const char *name, unsigned char **value)
+{
+    if (strcmp("nodeType",name) == 0)
+    {
+        Mle3dNodeTypeProperty property = ((Mle3dTRSActor *)object)->getNodeTypeProperty();
+        *((Mle3dNodeTypeProperty *)value) = property;
+    } else if (strcmp("translation",name) == 0)
+    {
+        Mle3dTranslationProperty property = ((Mle3dTRSActor *)object)->getTranslationProperty();
+        *((Mle3dTranslationProperty *)value) = property;
+    } else if (strcmp("rotation",name) == 0)
+    {
+        Mle3dEulerAngleRotationProperty property = ((Mle3dTRSActor *)object)->getRotationProperty();
+        *((Mle3dEulerAngleRotationProperty *)value) = property;
+    } else if (strcmp("scale",name) == 0)
+    {
+        Mle3dNonuniformScaleProperty property = ((Mle3dTRSActor *)object)->getScaleProperty();
+        *((Mle3dNonuniformScaleProperty *)value) = property;
+    }
+}
+
+
+void Mle3dTRSActor::setProperty(MleObject *object, const char *name, unsigned char *value)
+{
+    if (strcmp("nodeType",name) == 0)
+    {
+        ((Mle3dTRSActor *)object)->setNodeTypeProperty(*((Mle3dNodeTypeProperty *)value));
+    } else if (strcmp("translation",name) == 0)
+    {
+        ((Mle3dTRSActor *)object)->setTranslationProperty(*((Mle3dTranslationProperty *)value));
+    } else if (strcmp("rotation",name) == 0)
+    {
+        ((Mle3dTRSActor *)object)->setRotationProperty(*((Mle3dEulerAngleRotationProperty *)value));
+    } else if (strcmp("scale",name) == 0)
+    {
+        ((Mle3dTRSActor *)object)->setScaleProperty(*((Mle3dNonuniformScaleProperty *)value));
+    }
+}

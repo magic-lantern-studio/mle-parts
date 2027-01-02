@@ -48,6 +48,9 @@ class Mle3dPOSActor : public MleActor
     
   public:
 
+    static void getProperty(MleObject *object, const char *name, unsigned char **value); // value is an output parameter.
+    static void setProperty(MleObject *object, const char *name, unsigned char *value); // value is an input parameter.
+
     Mle3dPOSActor();
 
     ~Mle3dPOSActor();
@@ -63,15 +66,10 @@ class Mle3dPOSActor : public MleActor
 #endif
     
     // The member properties
-
-    Mle3dNodeTypeProperty           nodeType;
-
-    Mle3dTranslationProperty        position;
-
-    Mle3dQuaternionRotationProperty orientation;
-
-    Mle3dUniformScaleProperty       scale;
-
+    MLE_ACTOR_PROPERTY(Mle3dNodeTypeProperty, nodeType, getNodeTypeProperty, setNodeTypeProperty)
+    MLE_ACTOR_PROPERTY(Mle3dTranslationProperty, position, getPositionProperty, setPositionProperty)
+    MLE_ACTOR_PROPERTY(Mle3dQuaternionRotationProperty, orientation, getOrientationProperty, setOrientationProperty)
+    MLE_ACTOR_PROPERTY(Mle3dUniformScaleProperty, scale, getScaleProperty, setScaleProperty)
 };
 
 

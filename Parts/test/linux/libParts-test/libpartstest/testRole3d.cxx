@@ -208,30 +208,65 @@ TEST_F(Role3dTest, ARoleIsDeletedAfterItsSet)
     deleteRole(role);
 }
 
-TEST_F(Role3dTest, ANewNodeTypeGivesANewRootInThePlaceOfTheOld)
+// The actor of a parent sets the type of its role after the children are
+// attached, so the role keeps its root, and all that is under it.
+TEST_F(Role3dTest, ANewNodeTypeKeepsTheRootAndItsPlace)
 {
     Mle3dRole *parent = newRole();
     Mle3dRole *role = newRole(Mle3dNodeTypeProperty::GEOMETRY);
     parent->addChild(role);
-    SoSeparator *oldRoot = role->getRoot();
-    oldRoot->ref();
+    SoSeparator *root = role->getRoot();
 
     role->setNodeType(Mle3dNodeTypeProperty::CAMERA);
-    SoSeparator *newRoot = role->getRoot();
-    ASSERT_NE(newRoot, oldRoot);
-    ASSERT_EQ(newRoot->getNumChildren(), 2);
-    EXPECT_TRUE(newRoot->getChild(1)->isOfType(SoPerspectiveCamera::getClassTypeId()));
-    EXPECT_EQ(newRoot->getRefCount(), 2);
-    // The parent has the new root where it had the old one.
-    EXPECT_EQ(parent->getRoot()->findChild(oldRoot), -1);
-    EXPECT_EQ(parent->getRoot()->findChild(newRoot), 1);
-    // The role and the parent let go of the old root.
-    EXPECT_EQ(oldRoot->getRefCount(), 1);
-    oldRoot->unref();
+    EXPECT_EQ(role->getRoot(), root);
+    ASSERT_EQ(root->getNumChildren(), 2);
+    EXPECT_TRUE(root->getChild(1)->isOfType(SoPerspectiveCamera::getClassTypeId()));
+    EXPECT_EQ(root->getRefCount(), 2);
+    EXPECT_EQ(parent->getRoot()->findChild(root), 1);
 
     deleteRole(role);
     EXPECT_EQ(parent->getRoot()->getNumChildren(), 1);
     deleteRole(parent);
+}
+
+TEST_F(Role3dTest, ANewNodeTypeReplacesOnlyTheNodeOfTheOldType)
+{
+    Mle3dRole *parent = newRole();
+    Mle3dRole *child = newRole();
+    parent->addChild(child);
+    SoSeparator *root = parent->getRoot();
+    SoTransform *transform = (SoTransform *)root->getChild(0);
+    transform->translation.setValue(1, 2, 3);
+
+    parent->setNodeType(Mle3dNodeTypeProperty::CAMERA);
+    ASSERT_EQ(root->getNumChildren(), 3);
+    EXPECT_TRUE(root->getChild(1)->isOfType(SoPerspectiveCamera::getClassTypeId()));
+    EXPECT_EQ(root->getChild(2), child->getRoot());
+
+    parent->setNodeType(Mle3dNodeTypeProperty::LIGHT);
+    ASSERT_EQ(root->getNumChildren(), 3);
+    EXPECT_TRUE(root->getChild(1)->isOfType(SoDirectionalLight::getClassTypeId()));
+    EXPECT_EQ(root->getChild(2), child->getRoot());
+
+    parent->setNodeType(Mle3dNodeTypeProperty::TRANSFORM);
+    ASSERT_EQ(root->getNumChildren(), 2);
+    EXPECT_EQ(root->getChild(0), transform);
+    EXPECT_TRUE(transform->translation.getValue() == SbVec3f(1, 2, 3));
+    EXPECT_EQ(root->getChild(1), child->getRoot());
+
+    deleteRole(child);
+    EXPECT_EQ(root->getNumChildren(), 1);
+    deleteRole(parent);
+}
+
+TEST_F(Role3dTest, TheSameNodeTypeChangesNothing)
+{
+    Mle3dRole *role = newRole(Mle3dNodeTypeProperty::LIGHT);
+    SoNode *light = role->getRoot()->getChild(1);
+    role->setNodeType(Mle3dNodeTypeProperty::LIGHT);
+    ASSERT_EQ(role->getRoot()->getNumChildren(), 2);
+    EXPECT_EQ(role->getRoot()->getChild(1), light);
+    deleteRole(role);
 }
 
 TEST_F(Role3dTest, ANewNodeTypeLeavesNoGrowthOfTheHeap)
@@ -250,20 +285,16 @@ TEST_F(Role3dTest, ANewNodeTypeLeavesNoGrowthOfTheHeap)
 TEST_F(Role3dTest, ARoleIsInThePickRegistryUntilItIsDeleted)
 {
     Mle3dRole *role = newRole();
-    SoSeparator *oldRoot = role->getRoot();
-    oldRoot->ref();
-    EXPECT_EQ(Mle3dRole::g_pickRegistry.find(oldRoot), (void *)role);
-
-    role->setNodeType(Mle3dNodeTypeProperty::LIGHT);
     SoSeparator *root = role->getRoot();
     root->ref();
-    EXPECT_EQ(Mle3dRole::g_pickRegistry.find(oldRoot), nullptr);
+    EXPECT_EQ(Mle3dRole::g_pickRegistry.find(root), (void *)role);
+
+    role->setNodeType(Mle3dNodeTypeProperty::LIGHT);
     EXPECT_EQ(Mle3dRole::g_pickRegistry.find(root), (void *)role);
 
     deleteRole(role);
     EXPECT_EQ(Mle3dRole::g_pickRegistry.find(root), nullptr);
     root->unref();
-    oldRoot->unref();
 }
 #endif /* MLE_REHEARSAL */
 

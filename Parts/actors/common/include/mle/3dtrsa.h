@@ -50,6 +50,9 @@ class Mle3dTRSActor : public MleActor
     
   public:
 
+    static void getProperty(MleObject *object, const char *name, unsigned char **value); // value is an output parameter.
+    static void setProperty(MleObject *object, const char *name, unsigned char *value); // value is an input parameter.
+
     Mle3dTRSActor();
 
     ~Mle3dTRSActor();
@@ -65,15 +68,10 @@ class Mle3dTRSActor : public MleActor
 #endif
     
     // The member properties
-
-    Mle3dNodeTypeProperty           nodeType;
-
-    Mle3dTranslationProperty        translation;
-
-    Mle3dEulerAngleRotationProperty rotation;
-
-    Mle3dNonuniformScaleProperty    scale;
-
+    MLE_ACTOR_PROPERTY(Mle3dNodeTypeProperty, nodeType, getNodeTypeProperty, setNodeTypeProperty)
+    MLE_ACTOR_PROPERTY(Mle3dTranslationProperty, translation, getTranslationProperty, setTranslationProperty)
+    MLE_ACTOR_PROPERTY(Mle3dEulerAngleRotationProperty, rotation, getRotationProperty, setRotationProperty)
+    MLE_ACTOR_PROPERTY(Mle3dNonuniformScaleProperty, scale, getScaleProperty, setScaleProperty)
 };
 
 

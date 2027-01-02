@@ -31,8 +31,8 @@
 //
 // COPYRIGHT_END
 
-// The actors of a 3D role: Mle3dModelActor and Mle3dTransformActor. The program
-// is not linked with them. As in a title, an actor is made from its library by
+// The actors of a 3D role: Mle3dModelActor, Mle3dTransformActor, Mle3dPOSActor
+// and Mle3dTRSActor. The program is not linked with them. As in a title, an actor is made from its library by
 // the name of its class, and its properties are set by their names: with poke()
 // in a workprint flavor, and with the setProperty of the class in the runtime
 // flavor, where the tables of the title name it.
@@ -52,6 +52,8 @@
 #include <Inventor/SbLinear.h>
 #include <Inventor/nodes/SoSeparator.h>
 #include <Inventor/nodes/SoTransform.h>
+#include <Inventor/nodes/SoPerspectiveCamera.h>
+#include <Inventor/nodes/SoDirectionalLight.h>
 
 // Include Magic Lantern header files.
 #include "math/transfrm.h"
@@ -59,6 +61,8 @@
 #include "math/vector.h"
 #include "mle/MleActor.h"
 #include "mle/MleIv3dRole.h"
+#include "mle/MleSet.h"
+#include "mle/3dnodetp.h"
 #include "mle/3dtransc.h"
 #include "mle/MleDsoLoader.h"
 #include "mle/MleDso.h"
@@ -91,7 +95,8 @@ MlVector3 vec(float x, float y, float z)
     return MlVector3(ML_SCALAR(x), ML_SCALAR(y), ML_SCALAR(z));
 }
 
-class ActorTest : public ::testing::Test
+// Some of the actors schedule a function, so they need the title elements.
+class ActorTest : public DirectorTest
 {
   protected:
     std::string m_class;
@@ -109,6 +114,8 @@ class ActorTest : public ::testing::Test
 
     virtual void SetUp()
     {
+        DirectorTest::SetUp();
+        MleSet::g_currentSet = NULL;
         g_loader.setSearchList(g_actorsPath);
 #ifdef MLE_DIGITAL_WORKPRINT
         ASSERT_EQ(0, mlLoadDSO(m_class.c_str()));
@@ -132,6 +139,7 @@ class ActorTest : public ::testing::Test
         delete m_role;
         delete m_actor;
         g_loader.setSearchList(NULL);
+        DirectorTest::TearDown();
     }
 
     /** Sets a property by its name, as the loader of a title does. */
@@ -444,6 +452,257 @@ TEST_F(TransformActorTest, AnEditSetsTheTransform)
     m_actor->init();
     setTransform();
     m_actor->resolveEdit("transform");
+    expectTheTransform();
+}
+
+#endif /* MLE_REHEARSAL */
+
+// Mle3dPOSActor and Mle3dTRSActor: the type of the node, and a transform in
+// parts. They are also the parents of other roles.
+
+class NodeActorTest : public ActorTest
+{
+  protected:
+    NodeActorTest(const char *actorClass) : ActorTest(actorClass) {}
+
+    virtual void setTransform() = 0;
+
+#ifdef MLE_DEBUG
+    /** Is a function of the actor scheduled? Only a Debug scheduler can tell. */
+    bool isScheduled(const void *actor) const
+    {
+        char tag[32];
+        snprintf(tag, sizeof(tag), "%p", actor);
+        testing::internal::CaptureStdout();
+        m_director->m_theScheduler->dump();
+        fflush(stdout);
+        return testing::internal::GetCapturedStdout().find(tag) != std::string::npos;
+    }
+#endif /* MLE_DEBUG */
+
+    /** Each type makes its node, and the last one leaves a transform only. */
+    void expectTheNodeTypeSetsTheNode()
+    {
+        SoSeparator *root = m_role->getRoot();
+        setTransform();
+        set("nodeType", (int)Mle3dNodeTypeProperty::CAMERA);
+        m_actor->init();
+        ASSERT_EQ(root, m_role->getRoot());
+        ASSERT_EQ(root->getNumChildren(), 2);
+        EXPECT_TRUE(root->getChild(1)->isOfType(SoPerspectiveCamera::getClassTypeId()));
+        set("nodeType", (int)Mle3dNodeTypeProperty::LIGHT);
+        m_actor->init();
+        ASSERT_EQ(root->getNumChildren(), 2);
+        EXPECT_TRUE(root->getChild(1)->isOfType(SoDirectionalLight::getClassTypeId()));
+        set("nodeType", (int)Mle3dNodeTypeProperty::TRANSFORM);
+        m_actor->init();
+        EXPECT_EQ(root->getNumChildren(), 1);
+    }
+};
+
+class POSActorTest : public NodeActorTest
+{
+  protected:
+    POSActorTest() : NodeActorTest("Mle3dPOSActor") {}
+
+    virtual void setTransform()
+    {
+        set("position", vec(1, 2, 3));
+        set("orientation", MlRotation(vec(0, 1, 0), ML_SCALAR(M_PI / 3)));
+        set("scale", (MlScalar)ML_SCALAR(2));
+    }
+
+    void expectTheTransform() const
+    {
+        expectTransform(SbVec3f(1, 2, 3), SbRotation(SbVec3f(0, 1, 0), M_PI / 3), SbVec3f(2, 2, 2));
+    }
+};
+
+TEST_F(POSActorTest, ANewActorDoesNotMoveItsRole)
+{
+    m_actor->init();
+    expectTransform(SbVec3f(0, 0, 0), kNoRotation, SbVec3f(1, 1, 1));
+}
+
+TEST_F(POSActorTest, ThePropertiesSetTheTransformOfTheRole)
+{
+    setTransform();
+    m_actor->init();
+    expectTheTransform();
+}
+
+TEST_F(POSActorTest, TheNodeTypeSetsTheNodeOfTheRole)
+{
+    expectTheNodeTypeSetsTheNode();
+    expectTheTransform();
+}
+
+TEST_F(POSActorTest, ARoleAttachedToTheRoleStays)
+{
+    MleActor childActor;
+    Mle3dRole *child = new Mle3dRole(&childActor);
+    m_role->addChild(child);
+    set("nodeType", (int)Mle3dNodeTypeProperty::LIGHT);
+    m_actor->init();
+    ASSERT_EQ(m_role->getRoot()->getNumChildren(), 3);
+    EXPECT_EQ(m_role->getRoot()->getChild(2), child->getRoot());
+    delete child;
+    EXPECT_EQ(m_role->getRoot()->getNumChildren(), 2);
+}
+
+TEST_F(POSActorTest, AnActorWithNoRoleDoesNotCrash)
+{
+    delete m_role;
+    m_role = NULL;
+    setTransform();
+    m_actor->init();
+}
+
+#ifdef MLE_DEBUG
+TEST_F(POSActorTest, TheScheduledFunctionEndsWithTheActor)
+{
+    const void *actor = m_actor;
+    EXPECT_FALSE(isScheduled(actor));
+    m_actor->init();
+    EXPECT_TRUE(isScheduled(actor));
+    delete m_role;
+    m_role = NULL;
+    delete m_actor;
+    m_actor = NULL;
+    EXPECT_FALSE(isScheduled(actor));
+}
+#endif /* MLE_DEBUG */
+
+#ifdef MLE_DIGITAL_WORKPRINT
+
+TEST_F(POSActorTest, TheWorkprintHasTheRegisteredProperties)
+{
+    expectTheWorkprintHasTheRegisteredProperties();
+}
+
+TEST_F(POSActorTest, TheExampleWorkprintLoads)
+{
+    setTransform();
+    loadTheExample();
+    m_actor->init();
+    expectTransform(SbVec3f(0, 0, 0), kNoRotation, SbVec3f(1, 1, 1));
+}
+
+#endif /* MLE_DIGITAL_WORKPRINT */
+
+#ifdef MLE_REHEARSAL
+
+TEST_F(POSActorTest, AnEditSetsTheProperties)
+{
+    m_actor->init();
+    setTransform();
+    m_actor->resolveEdit(NULL);
+    expectTheTransform();
+}
+
+#endif /* MLE_REHEARSAL */
+
+// The rotation of Mle3dTRSActor is three angles in degrees, about X, Y and Z. The
+// one about Z is applied first, and the one about X last.
+class TRSActorTest : public NodeActorTest
+{
+  protected:
+    TRSActorTest() : NodeActorTest("Mle3dTRSActor") {}
+
+    virtual void setTransform()
+    {
+        set("translation", vec(1, 2, 3));
+        set("rotation", vec(90, 0, 90));
+        set("scale", vec(1, 2, 4));
+    }
+
+    void expectTheTransform() const
+    {
+        expectTransform(SbVec3f(1, 2, 3),
+            SbRotation(SbVec3f(0, 0, 1), M_PI / 2) * SbRotation(SbVec3f(1, 0, 0), M_PI / 2),
+            SbVec3f(1, 2, 4));
+    }
+};
+
+TEST_F(TRSActorTest, ANewActorDoesNotMoveItsRole)
+{
+    m_actor->init();
+    expectTransform(SbVec3f(0, 0, 0), kNoRotation, SbVec3f(1, 1, 1));
+}
+
+TEST_F(TRSActorTest, ThePropertiesSetTheTransformOfTheRole)
+{
+    setTransform();
+    m_actor->init();
+    expectTheTransform();
+}
+
+TEST_F(TRSActorTest, TheNodeTypeSetsTheNodeOfTheRole)
+{
+    expectTheNodeTypeSetsTheNode();
+    expectTheTransform();
+}
+
+TEST_F(TRSActorTest, ARoleAttachedToTheRoleStays)
+{
+    MleActor childActor;
+    Mle3dRole *child = new Mle3dRole(&childActor);
+    m_role->addChild(child);
+    set("nodeType", (int)Mle3dNodeTypeProperty::LIGHT);
+    m_actor->init();
+    ASSERT_EQ(m_role->getRoot()->getNumChildren(), 3);
+    EXPECT_EQ(m_role->getRoot()->getChild(2), child->getRoot());
+    delete child;
+    EXPECT_EQ(m_role->getRoot()->getNumChildren(), 2);
+}
+
+TEST_F(TRSActorTest, AnActorWithNoRoleDoesNotCrash)
+{
+    delete m_role;
+    m_role = NULL;
+    setTransform();
+    m_actor->init();
+}
+
+#ifdef MLE_DEBUG
+TEST_F(TRSActorTest, TheScheduledFunctionEndsWithTheActor)
+{
+    const void *actor = m_actor;
+    EXPECT_FALSE(isScheduled(actor));
+    m_actor->init();
+    EXPECT_TRUE(isScheduled(actor));
+    delete m_role;
+    m_role = NULL;
+    delete m_actor;
+    m_actor = NULL;
+    EXPECT_FALSE(isScheduled(actor));
+}
+#endif /* MLE_DEBUG */
+
+#ifdef MLE_DIGITAL_WORKPRINT
+
+TEST_F(TRSActorTest, TheWorkprintHasTheRegisteredProperties)
+{
+    expectTheWorkprintHasTheRegisteredProperties();
+}
+
+TEST_F(TRSActorTest, TheExampleWorkprintLoads)
+{
+    setTransform();
+    loadTheExample();
+    m_actor->init();
+    expectTransform(SbVec3f(0, 0, 0), kNoRotation, SbVec3f(1, 1, 1));
+}
+
+#endif /* MLE_DIGITAL_WORKPRINT */
+
+#ifdef MLE_REHEARSAL
+
+TEST_F(TRSActorTest, AnEditSetsTheProperties)
+{
+    m_actor->init();
+    setTransform();
+    m_actor->resolveEdit(NULL);
     expectTheTransform();
 }
 

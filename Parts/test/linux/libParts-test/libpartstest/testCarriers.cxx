@@ -65,6 +65,7 @@
 #include "mle/2dimgd.h"
 #include "mle/3dtransc.h"
 #include "mle/3dmodelc.h"
+#include "mle/3dnodetc.h"
 #include "mle/3dcomapc.h"
 #include "mle/3dtexmpc.h"
 #include "mle/3dcamc.h"
@@ -197,10 +198,35 @@ TEST_F(CarrierTest, TheCarriersDoNothingToARoleThatIsNotA3dRole)
     EXPECT_FALSE(Mle3dTransformCarrier::set(role, MlTransform::identity()));
     EXPECT_FALSE(Mle3dTransformCarrier::get(role, got));
     EXPECT_FALSE(Mle3dModelCarrier::set(role, MLE_NO_MEDIA));
+    int nodeType = -1;
+    EXPECT_FALSE(Mle3dNodeTypeCarrier::set(role, Mle3dNodeTypeProperty::CAMERA));
+    EXPECT_FALSE(Mle3dNodeTypeCarrier::get(role, nodeType));
     delete role;
     delete actor;
 }
 #endif /* MLE_DIGITAL_WORKPRINT */
+
+// Mle3dNodeTypeCarrier.
+
+TEST_F(CarrierTest, ANodeTypeIsGotAsItWasSet)
+{
+    for (int type = Mle3dNodeTypeProperty::TRANSFORM;
+         type <= Mle3dNodeTypeProperty::CLIPPING_PLANE; type++)
+    {
+        int got = -1;
+        EXPECT_TRUE(Mle3dNodeTypeCarrier::set(m_role, type));
+        EXPECT_TRUE(Mle3dNodeTypeCarrier::get(m_role, got));
+        EXPECT_EQ(got, type);
+    }
+}
+
+TEST_F(CarrierTest, ANodeTypeIsNotSetOnNoRole)
+{
+    int got = -1;
+    EXPECT_FALSE(Mle3dNodeTypeCarrier::set(NULL, Mle3dNodeTypeProperty::CAMERA));
+    EXPECT_FALSE(Mle3dNodeTypeCarrier::get(NULL, got));
+    EXPECT_EQ(got, -1);
+}
 
 // Mle3dModelCarrier.
 

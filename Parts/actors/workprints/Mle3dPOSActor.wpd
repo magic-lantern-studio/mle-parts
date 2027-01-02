@@ -2,9 +2,9 @@
 (ActorDef Mle3dPOSActor
     (HeaderFile mle/3dposa.h)
     (SourceFile 3dposa.cxx)
-    (Include $MLE_HOME/parts/props/Mle3dNodeTypeProperty.wpp)
-    (Include $MLE_HOME/parts/props/Mle3dPositionProperty.wpp)
-    (Include $MLE_HOME/parts/props/Mle3dOrientationProperty.wpp)
-    (Include $MLE_HOME/parts/props/Mle3dUniformScaleProperty.wpp)
+    (PropertyDef nodeType int)
+    (PropertyDef position MlVector3)
+    (PropertyDef orientation MlRotation)
+    (PropertyDef scale MlScalar)
     ( RoleSetMapping Mle3dRole Mle3dSet )
 )

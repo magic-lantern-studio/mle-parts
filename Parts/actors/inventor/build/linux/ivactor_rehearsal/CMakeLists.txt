@@ -130,6 +130,18 @@ target_compile_definitions(Mle3dTransformActor PRIVATE
   MLE_NOT_3DTRANSFORMCARRIER_DLL
   MLE_NOT_3DROLE_DLL)
 
+add_actor(Mle3dPOSActor ${ACTORS_COMMON}/src/3dposa.cxx)
+target_compile_definitions(Mle3dPOSActor PRIVATE
+  MLE_NOT_PROPERTY_DLL
+  MLE_NOT_3DTRANSFORMCARRIER_DLL
+  MLE_NOT_3DROLE_DLL)
+
+add_actor(Mle3dTRSActor ${ACTORS_COMMON}/src/3dtrsa.cxx)
+target_compile_definitions(Mle3dTRSActor PRIVATE
+  MLE_NOT_PROPERTY_DLL
+  MLE_NOT_3DTRANSFORMCARRIER_DLL
+  MLE_NOT_3DROLE_DLL)
+
 # Install the header files
 install(
   FILES
@@ -141,6 +153,8 @@ install(
     ../../../../common/include/mle/Mle2dImageActor.h
     ../../../../common/include/mle/3dmodela.h
     ../../../../common/include/mle/3dtransa.h
+    ../../../../common/include/mle/3dposa.h
+    ../../../../common/include/mle/3dtrsa.h
   DESTINATION
     include/mle)
 
@@ -157,6 +171,10 @@ install(
     ../../../../workprints/Mle3dModelActor.wpa
     ../../../../workprints/Mle3dTransformActor.wpd
     ../../../../workprints/Mle3dTransformActor.wpa
+    ../../../../workprints/Mle3dPOSActor.wpd
+    ../../../../workprints/Mle3dPOSActor.wpa
+    ../../../../workprints/Mle3dTRSActor.wpd
+    ../../../../workprints/Mle3dTRSActor.wpa
   DESTINATION
     include/Parts/actors/workprints)
 

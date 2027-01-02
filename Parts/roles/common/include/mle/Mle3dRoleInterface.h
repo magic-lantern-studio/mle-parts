@@ -52,8 +52,8 @@ class MlTransform;
 
 /**
  * @brief The interface of a 3D role: what the carriers of a 3D role
- * (Mle3dTransformCarrier, Mle3dModelCarrier, Mle3dColorMapCarrier and
- * Mle3dTextureMapCarrier) do to it.
+ * (Mle3dTransformCarrier, Mle3dModelCarrier, Mle3dColorMapCarrier,
+ * Mle3dTextureMapCarrier and Mle3dNodeTypeCarrier) do to it.
  *
  * It is only a header: a part that uses it needs no library of the part
  * that implements it (a virtual function needs no symbol to be linked), so
@@ -82,6 +82,16 @@ class Mle3dRoleInterface : public MleRole
 
     virtual int setColorMap(MlMediaRef colorMap) = 0;
     virtual int setTextureMap(MlMediaRef textureMap) = 0;
+
+    // A 3D role that does not have what these functions set need not
+    // implement them.
+
+    /**
+     * @brief Set the type of the node of the role, one of
+     * Mle3dNodeTypeProperty::Mle3dNodeType.
+     */
+    virtual int setNodeType(int /*nodeType*/) { return FALSE; }
+    virtual int getNodeType(int & /*nodeType*/) { return FALSE; }
 
     /**
      * @brief The 3D role of a role: NULL for no role and, in a workprint

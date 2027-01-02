@@ -90,6 +90,8 @@ static const PartClass kParts[] = {
     { "MleEscapeActor", "MleEscapeActor", ACTOR, false, "_Z23_mlCreateMleEscapeActorv" },
     { "Mle3dModelActor", "Mle3dModelActor", ACTOR, false, "_Z24_mlCreateMle3dModelActorv" },
     { "Mle3dTransformActor", "Mle3dTransformActor", ACTOR, false, "_Z28_mlCreateMle3dTransformActorv" },
+    { "Mle3dPOSActor", "Mle3dPOSActor", ACTOR, false, "_Z22_mlCreateMle3dPOSActorv" },
+    { "Mle3dTRSActor", "Mle3dTRSActor", ACTOR, false, "_Z22_mlCreateMle3dTRSActorv" },
 };
 
 static char *g_partsPath[] = { (char *)PARTS_LIB_DIR "/", NULL };

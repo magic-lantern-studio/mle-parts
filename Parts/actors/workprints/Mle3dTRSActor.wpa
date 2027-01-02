@@ -1,5 +1,5 @@
 #DWP 1.0 ascii 
-( Include $MLE_WORKPRINTS/parts/actors/workprints/Mle3dTRSActor.wpd ) 
+( Include $MLE_WORKPRINTS/Parts/actors/workprints/Mle3dTRSActor.wpd ) 
 ( Actor myTRSActor Mle3dTRSActor 
 	( Property nodeType int 0 )
 	( Property translation MlVector3 0 0 0 ) 

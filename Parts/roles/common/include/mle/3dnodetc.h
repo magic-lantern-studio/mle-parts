@@ -47,23 +47,37 @@
 #define __MLE_3DNODETC_H_
 
 
-class MleRole;
+// Include Magic Lantern header files.
+#include "mle/Mle3dRoleInterface.h"
 
 /**
  * @brief 3d Node Type property carrier.
  *
- * This sets the node type on an Mle3dRole.
+ * This sets the node type on a 3D role. Each function returns FALSE for no
+ * role, for a 3D role that has no node types and, in a workprint flavor, for
+ * a role that is not a 3D role.
  *
- * @see Mle3dRole
+ * The carrier is only a header: it forwards to the 3D role through
+ * Mle3dRoleInterface, so that a part that uses it needs no library of the
+ * roles.
+ *
+ * @see Mle3dRoleInterface
  */
 class Mle3dNodeTypeCarrier 
 {
    public:
 
-    static int set(MleRole *role, int nodeType);
+    static int set(MleRole *role, int nodeType)
+    {
+        Mle3dRoleInterface *r = Mle3dRoleInterface::of(role);
+        return r ? r->setNodeType(nodeType) : FALSE;
+    }
 
-    static int get(MleRole *role, int& nodeType);
+    static int get(MleRole *role, int& nodeType)
+    {
+        Mle3dRoleInterface *r = Mle3dRoleInterface::of(role);
+        return r ? r->getNodeType(nodeType) : FALSE;
+    }
 };
-
 
 #endif /* __MLE_3DNODETC_H_ */

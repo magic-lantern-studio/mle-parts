@@ -83,9 +83,6 @@ class MLE_3DROLE_API Mle3dRole : public MleIv3dRoleInterface
     
     virtual void addChild(MleIv3dRoleInterface *child);
 
-    // XXX - should this be a private API?
-    int setNodeType(int nodeType);
-
     virtual SoSeparator *getRoot(void) const { return m_root; }
 
     // The functions of the carriers of a 3D role (Mle3dRoleInterface).
@@ -94,10 +91,11 @@ class MLE_3DROLE_API Mle3dRole : public MleIv3dRoleInterface
     virtual int setModel(MlMediaRef model);
     virtual int setColorMap(MlMediaRef colorMap);
     virtual int setTextureMap(MlMediaRef textureMap);
+    virtual int setNodeType(int nodeType);
+    virtual int getNodeType(int &nodeType);
 
     // Our inventor parent, set by Set or by the parent role, used for
-    // removing our scenegraph from it on destruction, and for putting a
-    // new root in the place of the old one. NULL if we have none.
+    // removing our scenegraph from it on destruction. NULL if we have none.
     SoGroup *m_ivParent;
 
     // The role holds a reference to its parent, so that a role deleted
@@ -142,6 +140,9 @@ class MLE_3DROLE_API Mle3dRole : public MleIv3dRoleInterface
 	// The root of the scenegraph of the role, which the role holds a
 	// reference to.
 	SoSeparator *m_root;
+
+	// The type of the node, one of Mle3dNodeTypeProperty::Mle3dNodeType.
+	int m_nodeType;
 };
 
 #endif /* __MLE_IV3DROLE_H_ */

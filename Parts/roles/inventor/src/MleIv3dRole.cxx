@@ -98,28 +98,37 @@ Mle3dRole::~Mle3dRole()
 
 int Mle3dRole::setNodeType(int nodeType)
 {
-    // A role that has a root already gets a new one.
-    SoSeparator *oldRoot = m_root;
+    if ( m_root == NULL )
+    {
+		m_root = new SoSeparator;
+		m_root->ref();
+		// The first child is always the transform.
+		m_root->addChild(new SoTransform);
 
-    m_root = new SoSeparator;
-    m_root->ref();
+#if defined(MLE_REHEARSAL)
+		// Default is to set picking on.
+		g_pickRegistry.set(m_root,this);
+#endif /* MLE_REHEARSAL */
+    }
+    else if ( nodeType == m_nodeType )
+		return TRUE;
+    else if ( m_root->getNumChildren() > 1 &&
+		(m_root->getChild(1)->isOfType(SoCamera::getClassTypeId()) ||
+		 m_root->getChild(1)->isOfType(SoLight::getClassTypeId())) )
+    {
+		// Remove only the node of the old type. The role keeps its root:
+		// its parent, its child roles and its model are attached to it.
+		m_root->removeChild(1);
+    }
+    m_nodeType = nodeType;
 
-    SoTransform *xform = new SoTransform;
-    m_root->addChild(xform);
-    
     switch (nodeType)
     { 
 		case Mle3dNodeTypeProperty::CAMERA:
-			{
-			SoPerspectiveCamera *cam = new SoPerspectiveCamera;
-			m_root->addChild(cam);
-			}
+			m_root->insertChild(new SoPerspectiveCamera, 1);
 			break;
 		case Mle3dNodeTypeProperty::LIGHT:
-			{
-			SoDirectionalLight *light = new SoDirectionalLight;
-			m_root->addChild(light);
-			}
+			m_root->insertChild(new SoDirectionalLight, 1);
 			break;
 		case Mle3dNodeTypeProperty::TRANSFORM:
 		case Mle3dNodeTypeProperty::GEOMETRY:
@@ -128,32 +137,14 @@ int Mle3dRole::setNodeType(int nodeType)
 		default:
 			break;
     }
-    
-    setTransform(MlTransform::identity());
-
-#if defined(MLE_REHEARSAL)
-    // Default is to set picking on.
-    g_pickRegistry.set(m_root,this);
-#endif /* MLE_REHEARSAL */
-
-    if ( oldRoot )
-    {
-#if defined(MLE_REHEARSAL)
-		g_pickRegistry.remove(oldRoot);
-#endif /* MLE_REHEARSAL */
-
-		// Put the new root in the place of the old one, and let go of
-		// the old one.
-		if ( m_ivParent )
-		{
-			int index = m_ivParent->findChild(oldRoot);
-			if ( index >= 0 )
-				m_ivParent->replaceChild(index, m_root);
-		}
-		oldRoot->unref();
-    }
 
     return TRUE; 
+}
+
+int Mle3dRole::getNodeType(int &nodeType)
+{
+    nodeType = m_nodeType;
+    return TRUE;
 }
 
 
