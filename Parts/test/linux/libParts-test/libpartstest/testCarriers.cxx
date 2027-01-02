@@ -395,6 +395,49 @@ TEST_F(MediaCarrierTest, NoMediaRemovesTheModel)
     EXPECT_EQ(m_role->getRoot()->getNumChildren(), 1);
 }
 
+// The runtime attaches the child roles before an actor sets its model.
+TEST_F(MediaCarrierTest, TheModelIsSetWithoutTheChildRoles)
+{
+    MleActor childActor;
+    Mle3dRole *child = new Mle3dRole(&childActor);
+    m_role->addChild(child);
+    SoSeparator *root = m_role->getRoot();
+
+    EXPECT_TRUE(Mle3dModelCarrier::set(m_role, "testModel"));
+    ASSERT_EQ(root->getNumChildren(), 3);
+    EXPECT_EQ(root->getChild(2), child->getRoot());
+    SoNode *first = root->getChild(1);
+
+    EXPECT_TRUE(Mle3dModelCarrier::set(m_role, "testModel"));
+    ASSERT_EQ(root->getNumChildren(), 3);
+    EXPECT_NE(root->getChild(1), first);
+    EXPECT_EQ(root->getChild(2), child->getRoot());
+
+    EXPECT_FALSE(Mle3dModelCarrier::set(m_role, MLE_NO_MEDIA));
+    ASSERT_EQ(root->getNumChildren(), 2);
+    EXPECT_EQ(root->getChild(1), child->getRoot());
+
+    delete child;
+    EXPECT_EQ(root->getNumChildren(), 1);
+}
+
+TEST_F(MediaCarrierTest, TheModelAndTheNodeOfTheTypeAreKeptApart)
+{
+    SoSeparator *root = m_role->getRoot();
+    EXPECT_TRUE(Mle3dNodeTypeCarrier::set(m_role, Mle3dNodeTypeProperty::CAMERA));
+    EXPECT_TRUE(Mle3dModelCarrier::set(m_role, "testModel"));
+    ASSERT_EQ(root->getNumChildren(), 3);
+    EXPECT_TRUE(root->getChild(1)->isOfType(SoPerspectiveCamera::getClassTypeId()));
+    SoNode *model = root->getChild(2);
+
+    EXPECT_TRUE(Mle3dNodeTypeCarrier::set(m_role, Mle3dNodeTypeProperty::GEOMETRY));
+    ASSERT_EQ(root->getNumChildren(), 2);
+    EXPECT_EQ(root->getChild(1), model);
+
+    EXPECT_FALSE(Mle3dModelCarrier::set(m_role, MLE_NO_MEDIA));
+    EXPECT_EQ(root->getNumChildren(), 1);
+}
+
 TEST_F(MediaCarrierTest, AModelThatIsNotReadIsNotSet)
 {
     EXPECT_FALSE(Mle3dModelCarrier::set(m_role, "missingModel"));

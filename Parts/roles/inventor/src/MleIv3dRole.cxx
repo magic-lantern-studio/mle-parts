@@ -73,6 +73,7 @@ Mle3dRole::Mle3dRole(MleActor *actor, int nodeType)
 {
     m_root = NULL;
     m_ivParent = NULL;
+    m_model = NULL;
     setNodeType(nodeType);
 }
 
@@ -96,6 +97,14 @@ Mle3dRole::~Mle3dRole()
     }
 }
 
+// Is the second child of the root the camera or light of the node type?
+static bool hasTypeNode(SoSeparator *root)
+{
+    return root->getNumChildren() > 1 &&
+		(root->getChild(1)->isOfType(SoCamera::getClassTypeId()) ||
+		 root->getChild(1)->isOfType(SoLight::getClassTypeId()));
+}
+
 int Mle3dRole::setNodeType(int nodeType)
 {
     if ( m_root == NULL )
@@ -112,9 +121,7 @@ int Mle3dRole::setNodeType(int nodeType)
     }
     else if ( nodeType == m_nodeType )
 		return TRUE;
-    else if ( m_root->getNumChildren() > 1 &&
-		(m_root->getChild(1)->isOfType(SoCamera::getClassTypeId()) ||
-		 m_root->getChild(1)->isOfType(SoLight::getClassTypeId())) )
+    else if ( hasTypeNode(m_root) )
     {
 		// Remove only the node of the old type. The role keeps its root:
 		// its parent, its child roles and its model are attached to it.
@@ -257,10 +264,12 @@ Mle3dRole::setModel(MlMediaRef model)
     
     if (m_root)
     {	
-		// Remove any old scene graph, then
-		// remove all kids except initial xform.
-		while (m_root->getNumChildren() > 1)
-		    m_root->removeChild(1);
+		// Remove only the old model: the root also has the transform, the
+		// camera or light of the node type, and the child roles.
+		int index = m_model ? m_root->findChild(m_model) : -1;
+		if (index >= 0)
+		    m_root->removeChild(index);
+		m_model = NULL;
 
 		// Load the new model.
 		if (model != MLE_NO_MEDIA)
@@ -273,8 +282,9 @@ Mle3dRole::setModel(MlMediaRef model)
 				SoNode* graph = (SoNode*)geometryMedia->read();
 				if (graph)
 				{
-					// Add the actor to the scene graph.
-					m_root->addChild(graph);
+					// Add the model to the scene graph, before the child roles.
+					m_root->insertChild(graph, hasTypeNode(m_root) ? 2 : 1);
+					m_model = graph;
     
 					result=TRUE;
 				}

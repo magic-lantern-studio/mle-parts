@@ -143,6 +143,9 @@ class MLE_3DROLE_API Mle3dRole : public MleIv3dRoleInterface
 
 	// The type of the node, one of Mle3dNodeTypeProperty::Mle3dNodeType.
 	int m_nodeType;
+
+	// The model, a child of the root. NULL if there is none.
+	SoNode *m_model;
 };
 
 #endif /* __MLE_IV3DROLE_H_ */
